@@ -87,7 +87,7 @@ Follow the analysis from source inputs to model components and available results
 </tr>
 </table>
 
-GitHub hosts the model, publication figures and Tables G1–G7. Zenodo hosts the large New England inputs and study results. The model generates its own results from the inputs.
+GitHub hosts the model, publication figures and Tables G1–G7. The [data catalogue](https://amirgazar.github.io/us-powerplants-phased/model-inputs.html) lists the Zenodo archives as they become available. The model generates its own results from the inputs.
 
 ## What the model does
 
@@ -137,17 +137,19 @@ The launcher finds `.venv/bin/python3` automatically. To use another environment
 #### 2. Check the setup and run a short example
 
 ```bash
-bash PHASED.command inputs --verify
 bash PHASED.command check
+bash PHASED.command inputs --verify
 bash PHASED.command local
 bash PHASED.command costs --check-inputs
 ```
 
-The first command downloads `PHASED_inputs.zip` (605 MB) from Zenodo and restores 224 input files (1.10 GB) in their original folders. [Prepare_inputs.py](Prepare_inputs.py) verifies the ZIP and the restored files using the SHA-256 checksums in [Input_archive.json](Input_archive.json). Existing files stay in place. Use `--verify` to detect changes to those files.
+The first command tests emissions, weather sampling and dispatch offline. It creates temporary weather, fleet limits and demand data. The check leaves study files unchanged and does not run the study.
+
+The other commands require `PHASED_inputs.zip` (605 MB). Until the matching ZIP is listed in the public catalogue, supply a local copy as described below. Once listed, `inputs --verify` can download it from Zenodo automatically. It restores 224 input files (1.10 GB) in their original folders. [Prepare_inputs.py](Prepare_inputs.py) verifies the ZIP and the restored files using the SHA-256 checksums in [Input_archive.json](Input_archive.json). Existing files stay in place. Use `--verify` to detect changes to those files.
 
 For offline use, put `PHASED_inputs.zip` in the repository root or set `PHASED_INPUT_ARCHIVE` to the path of a local copy. No Zenodo account or access token is needed for public downloads.
 
-The remaining commands test emissions, weather sampling and dispatch, run the first 2,000 hours of 2025 for B1 in simulation 1, then check the cost inputs. Hourly files go to `../Results/PHASED/Local/`. A complete dispatch is required for costs.
+The last two commands run the first 2,000 hours of 2025 for B1 in simulation 1, then check the cost inputs. Hourly files go to `../Results/PHASED/Local/`. A complete dispatch is required for costs.
 
 #### 3. Run the full study
 

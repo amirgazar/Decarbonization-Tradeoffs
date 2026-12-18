@@ -29,7 +29,7 @@ case "$mode" in
     exec Rscript --vanilla "3 Total Costs/9 Finalizing Costs/1 Run costs.R" --results "$results" "$@" ;;
   figures|ecology) "$py" -B Prepare_inputs.py ;;
   tables) exec "$py" -B "7 Supplemental tables/Generate_tables.py" "$results" ;;
-  check) Rscript --vanilla Check_packages.R local; "$py" -B Prepare_inputs.py ;;
+  check) Rscript --vanilla Check_packages.R local ;;
   *) echo 'Usage: bash PHASED.command [inputs [--verify]|local [--full]|costs [--check-inputs]|ecology|figures|tables|check]' >&2; exit 2 ;;
 esac
 if [[ "$mode" == figures || "$mode" == ecology ]]; then
@@ -70,7 +70,8 @@ fi
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
 Rscript --vanilla "$tests/Test operating emission models.R" "$dispatch/Operating emission models.R" "$work/emissions.txt"
-cd "$tests"
+Rscript --vanilla "$tests/check_inputs.R" "$work"
+cd "$work/$tests"
 "$py" -B check_weather.py
 Rscript --vanilla check_order.R
 Rscript --vanilla check_proxy.R
