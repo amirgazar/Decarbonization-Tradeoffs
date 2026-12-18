@@ -41,7 +41,8 @@ def download(info, target):
     record = record_number(info)
     url = f"https://zenodo.org/records/{record}/files/{info['archive']}?download=1"
     print(f"Downloading {info['archive']} from Zenodo record {record}", flush=True)
-    with urlopen(url, timeout=180) as source, target.open("xb") as output:
+    request = Request(url, headers={"User-Agent": "PHASED/1.0 (+https://github.com/amirgazar/Decarbonization-Tradeoffs)"})
+    with urlopen(request, timeout=180) as source, target.open("xb") as output:
         for block in iter(lambda: source.read(CHUNK), b""):
             output.write(block)
             if output.tell() > info["size"]:

@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -42,3 +44,13 @@ jobs:
           if large:
               raise SystemExit('Files exceed the upload limit: ' + ', '.join(large))
           PYTHON
+
+      - name: Verify changes to the public study archive or its downloader
+        if: github.event_name == 'pull_request'
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- Input_archive.json Prepare_inputs.py; then
+            echo "The archive and downloader are unchanged."
+          else
+            bash PHASED.command inputs --verify
+            bash PHASED.command local
+          fi

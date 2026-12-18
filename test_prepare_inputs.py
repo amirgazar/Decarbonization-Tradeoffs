@@ -48,7 +48,7 @@ class TestInputs(unittest.TestCase):
         request.side_effect = [self.catalogue(self.entry), BytesIO(self.archive.read_bytes())]
         self.archive.unlink()
         inputs.prepare(verify=True)
-        self.assertEqual(request.call_args.args[0], "https://zenodo.org/records/123/files/sample.zip?download=1")
+        self.assertEqual(request.call_args.args[0].full_url, "https://zenodo.org/records/123/files/sample.zip?download=1")
         self.assertEqual(self.path.read_bytes(), b"example\n")
 
     @patch.object(inputs, "urlopen")
@@ -62,6 +62,12 @@ class TestInputs(unittest.TestCase):
                 inputs.prepare()
             self.assertFalse(self.path.exists())
         self.assertEqual(request.call_count, 3)
+
+    @patch.object(inputs, "urlopen")
+    def test_pinned_record_is_independent_of_catalogue(self, request):
+        info = dict(self.info, zenodo_record="456")
+        self.assertEqual(inputs.record_number(info), "456")
+        request.assert_not_called()
 
     def test_bad_archive_and_modified_inputs(self):
         self.archive.write_bytes(b"x" * self.info["size"])
