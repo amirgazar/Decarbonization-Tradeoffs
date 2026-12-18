@@ -1,0 +1,177 @@
+Pathway,Measure,Component,Period,Unit,Simulations,Mean,P05,P95,Minimum,Maximum
+A,Land area,Solar,2050,million ha,1000,0,0,0,0,0
+A,Land area,Onshore wind,2050,million ha,1000,0,0,0,0,0
+A,Land area,SMRs,2050,million ha,1000,0,0,0,0,0
+A,Land area,New gas,2050,million ha,1000,0,0,0,0,0
+A,Land area,Québec reservoirs,2050,million ha,1000,0,0,0,0,0
+A,Land area,Total,2050,million ha,1000,0,0,0,0,0
+B1,Land area,Solar,2050,million ha,1000,0.2232962798,0.0796141758,0.4237284477,0.0085237282,0.6471186825
+B1,Land area,Onshore wind,2050,million ha,1000,0.4115271627,0.1308555429,0.8185167941,0.0263397238,1.427107635
+B1,Land area,SMRs,2050,million ha,1000,0,0,0,0,0
+B1,Land area,New gas,2050,million ha,1000,0,0,0,0,0
+B1,Land area,Québec reservoirs,2050,million ha,1000,0,0,0,0,0
+B1,Land area,Total,2050,million ha,1000,0.6348234426,0.289777072,1.0857593598,0.1476052187,1.5328246021
+B2,Land area,Solar,2050,million ha,1000,0.2232962798,0.0796141758,0.4237284477,0.0085237282,0.6471186825
+B2,Land area,Onshore wind,2050,million ha,1000,0.4115271627,0.1308555429,0.8185167941,0.0263397238,1.427107635
+B2,Land area,SMRs,2050,million ha,1000,0,0,0,0,0
+B2,Land area,New gas,2050,million ha,1000,0,0,0,0,0
+B2,Land area,Québec reservoirs,2050,million ha,1000,0,0,0,0,0
+B2,Land area,Total,2050,million ha,1000,0.6348234426,0.289777072,1.0857593598,0.1476052187,1.5328246021
+B3,Land area,Solar,2050,million ha,1000,0.2232962798,0.0796141758,0.4237284477,0.0085237282,0.6471186825
+B3,Land area,Onshore wind,2050,million ha,1000,0.4115271627,0.1308555429,0.8185167941,0.0263397238,1.427107635
+B3,Land area,SMRs,2050,million ha,1000,0,0,0,0,0
+B3,Land area,New gas,2050,million ha,1000,0,0,0,0,0
+B3,Land area,Québec reservoirs,2050,million ha,1000,0.1871093013,0.0966796095,0.2799753975,0.0897676265,0.2915332286
+B3,Land area,Total,2050,million ha,1000,0.8219327439,0.46709334,1.2668444808,0.2438603351,1.8093532181
+C1,Land area,Solar,2050,million ha,1000,0,0,0,0,0
+C1,Land area,Onshore wind,2050,million ha,1000,0,0,0,0,0
+C1,Land area,SMRs,2050,million ha,1000,0.0013123705,0.000459687,0.0021081513,0.000373508,0.0021915788
+C1,Land area,New gas,2050,million ha,1000,0,0,0,0,0
+C1,Land area,Québec reservoirs,2050,million ha,1000,0,0,0,0,0
+C1,Land area,Total,2050,million ha,1000,0.0013123705,0.000459687,0.0021081513,0.000373508,0.0021915788
+C2,Land area,Solar,2050,million ha,1000,0.2232962798,0.0796141758,0.4237284477,0.0085237282,0.6471186825
+C2,Land area,Onshore wind,2050,million ha,1000,0.4115271627,0.1308555429,0.8185167941,0.0263397238,1.427107635
+C2,Land area,SMRs,2050,million ha,1000,0.000131237,0.0000459687,0.0002108151,0.0000373508,0.0002191579
+C2,Land area,New gas,2050,million ha,1000,0,0,0,0,0
+C2,Land area,Québec reservoirs,2050,million ha,1000,0,0,0,0,0
+C2,Land area,Total,2050,million ha,1000,0.6349546796,0.2899253486,1.085850398,0.1477225603,1.5330031156
+C3,Land area,Solar,2050,million ha,1000,0.2232962798,0.0796141758,0.4237284477,0.0085237282,0.6471186825
+C3,Land area,Onshore wind,2050,million ha,1000,0.4115271627,0.1308555429,0.8185167941,0.0263397238,1.427107635
+C3,Land area,SMRs,2050,million ha,1000,0.0000656185,0.0000229843,0.0001054076,0.0000186754,0.0001095789
+C3,Land area,New gas,2050,million ha,1000,0,0,0,0,0
+C3,Land area,Québec reservoirs,2050,million ha,1000,0,0,0,0,0
+C3,Land area,Total,2050,million ha,1000,0.6348890611,0.2898512103,1.0858048789,0.1476638895,1.5329138588
+D,Land area,Solar,2050,million ha,1000,0.0492751782,0.0175685985,0.0935048931,0.0018809459,0.1428008045
+D,Land area,Onshore wind,2050,million ha,1000,0.1736306385,0.0552102839,0.3453468117,0.0111131985,0.6021221254
+D,Land area,SMRs,2050,million ha,1000,0,0,0,0,0
+D,Land area,New gas,2050,million ha,1000,0.0006590872,0.0006590872,0.0006590872,0.0006590872,0.0006590872
+D,Land area,Québec reservoirs,2050,million ha,1000,0,0,0,0,0
+D,Land area,Total,2050,million ha,1000,0.2235649039,0.0983139084,0.3980242336,0.0499110537,0.6261099596
+A,Bird and bat mortality,Birds at solar sites,2050,million deaths per year,1000,0,0,0,0,0
+A,Bird and bat mortality,Birds at onshore wind sites,2050,million deaths per year,1000,0,0,0,0,0
+A,Bird and bat mortality,Bats at onshore wind sites,2050,million deaths per year,1000,0,0,0,0,0
+A,Bird and bat mortality,Total,2050,million deaths per year,1000,0,0,0,0,0
+B1,Bird and bat mortality,Birds at solar sites,2050,million deaths per year,1000,0.2063031387,0.008049249,0.7474788166,0.0011159805,7.1500261614
+B1,Bird and bat mortality,Birds at onshore wind sites,2050,million deaths per year,1000,0.0214714788,0.004104369,0.0608490377,0.0006588728,0.2586046812
+B1,Bird and bat mortality,Bats at onshore wind sites,2050,million deaths per year,1000,0.0767679024,0.0097810058,0.1827081804,0.0009203735,0.4540647521
+B1,Bird and bat mortality,Total,2050,million deaths per year,1000,0.3045425199,0.0639779444,0.8066794951,0.0179288793,7.2036284407
+B2,Bird and bat mortality,Birds at solar sites,2050,million deaths per year,1000,0.2063031387,0.008049249,0.7474788166,0.0011159805,7.1500261614
+B2,Bird and bat mortality,Birds at onshore wind sites,2050,million deaths per year,1000,0.0214714788,0.004104369,0.0608490377,0.0006588728,0.2586046812
+B2,Bird and bat mortality,Bats at onshore wind sites,2050,million deaths per year,1000,0.0767679024,0.0097810058,0.1827081804,0.0009203735,0.4540647521
+B2,Bird and bat mortality,Total,2050,million deaths per year,1000,0.3045425199,0.0639779444,0.8066794951,0.0179288793,7.2036284407
+B3,Bird and bat mortality,Birds at solar sites,2050,million deaths per year,1000,0.2063031387,0.008049249,0.7474788166,0.0011159805,7.1500261614
+B3,Bird and bat mortality,Birds at onshore wind sites,2050,million deaths per year,1000,0.0214714788,0.004104369,0.0608490377,0.0006588728,0.2586046812
+B3,Bird and bat mortality,Bats at onshore wind sites,2050,million deaths per year,1000,0.0767679024,0.0097810058,0.1827081804,0.0009203735,0.4540647521
+B3,Bird and bat mortality,Total,2050,million deaths per year,1000,0.3045425199,0.0639779444,0.8066794951,0.0179288793,7.2036284407
+C1,Bird and bat mortality,Birds at solar sites,2050,million deaths per year,1000,0,0,0,0,0
+C1,Bird and bat mortality,Birds at onshore wind sites,2050,million deaths per year,1000,0,0,0,0,0
+C1,Bird and bat mortality,Bats at onshore wind sites,2050,million deaths per year,1000,0,0,0,0,0
+C1,Bird and bat mortality,Total,2050,million deaths per year,1000,0,0,0,0,0
+C2,Bird and bat mortality,Birds at solar sites,2050,million deaths per year,1000,0.2063031387,0.008049249,0.7474788166,0.0011159805,7.1500261614
+C2,Bird and bat mortality,Birds at onshore wind sites,2050,million deaths per year,1000,0.0214714788,0.004104369,0.0608490377,0.0006588728,0.2586046812
+C2,Bird and bat mortality,Bats at onshore wind sites,2050,million deaths per year,1000,0.0767679024,0.0097810058,0.1827081804,0.0009203735,0.4540647521
+C2,Bird and bat mortality,Total,2050,million deaths per year,1000,0.3045425199,0.0639779444,0.8066794951,0.0179288793,7.2036284407
+C3,Bird and bat mortality,Birds at solar sites,2050,million deaths per year,1000,0.2063031387,0.008049249,0.7474788166,0.0011159805,7.1500261614
+C3,Bird and bat mortality,Birds at onshore wind sites,2050,million deaths per year,1000,0.0214714788,0.004104369,0.0608490377,0.0006588728,0.2586046812
+C3,Bird and bat mortality,Bats at onshore wind sites,2050,million deaths per year,1000,0.0767679024,0.0097810058,0.1827081804,0.0009203735,0.4540647521
+C3,Bird and bat mortality,Total,2050,million deaths per year,1000,0.3045425199,0.0639779444,0.8066794951,0.0179288793,7.2036284407
+D,Bird and bat mortality,Birds at solar sites,2050,million deaths per year,1000,0.0455252722,0.0017762418,0.1649474497,0.0002462654,1.5778087008
+D,Bird and bat mortality,Birds at onshore wind sites,2050,million deaths per year,1000,0.0090591993,0.0017317064,0.0256732926,0.0002779902,0.1091099203
+D,Bird and bat mortality,Bats at onshore wind sites,2050,million deaths per year,1000,0.0323897451,0.0041267805,0.077087835,0.000388322,0.191578005
+D,Bird and bat mortality,Total,2050,million deaths per year,1000,0.0869742166,0.0215373804,0.1984164878,0.0055629167,1.600424457
+A,Daytime population in project buffers,Solar only,2050,million people,1000,0,0,0,0,0
+A,Daytime population in project buffers,Offshore wind only,2050,million people,1000,0,0,0,0,0
+A,Daytime population in project buffers,Québec transmission only,2050,million people,1000,0,0,0,0,0
+A,Daytime population in project buffers,New York transmission only,2050,million people,1000,0,0,0,0,0
+A,Daytime population in project buffers,Multiple project types,2050,million people,1000,0,0,0,0,0
+A,Daytime population in project buffers,Total,2050,million people,1000,0,0,0,0,0
+B1,Daytime population in project buffers,Solar only,2050,million people,1000,9.148058941,7.37461135,10.71609275,6.294751,11.741664
+B1,Daytime population in project buffers,Offshore wind only,2050,million people,1000,0.069721525,0.00781705,0.2169424,0.001341,0.371683
+B1,Daytime population in project buffers,Québec transmission only,2050,million people,1000,0.151811307,0.0505917,0.2924253,0.012622,0.418968
+B1,Daytime population in project buffers,New York transmission only,2050,million people,1000,0.071705566,0.00848945,0.1639842,0.000092,0.250542
+B1,Daytime population in project buffers,Multiple project types,2050,million people,1000,0.526954783,0.29955115,0.78275765,0.170245,0.987959
+B1,Daytime population in project buffers,Total,2050,million people,1000,9.968252122,8.2139112,11.45381595,7.159699,12.269544
+B2,Daytime population in project buffers,Solar only,2050,million people,1000,9.44395942,7.6549635,10.93701735,6.618049,11.988444
+B2,Daytime population in project buffers,Offshore wind only,2050,million people,1000,0.080669118,0.0122127,0.2293601,0.001908,0.372682
+B2,Daytime population in project buffers,Québec transmission only,2050,million people,1000,0,0,0,0,0
+B2,Daytime population in project buffers,New York transmission only,2050,million people,1000,0.071705566,0.00848945,0.1639842,0.000092,0.250542
+B2,Daytime population in project buffers,Multiple project types,2050,million people,1000,0.231054288,0.08211595,0.41361765,0.015513,0.548304
+B2,Daytime population in project buffers,Total,2050,million people,1000,9.827388392,8.0772169,11.33154305,7.050143,12.210104
+B3,Daytime population in project buffers,Solar only,2050,million people,1000,9.126751639,7.3080053,10.6477804,6.156238,11.741664
+B3,Daytime population in project buffers,Offshore wind only,2050,million people,1000,0.06204859,0.0065022,0.2099589,0.001341,0.371683
+B3,Daytime population in project buffers,Québec transmission only,2050,million people,1000,0.165277353,0.06490855,0.3036886,0.014302,0.432396
+B3,Daytime population in project buffers,New York transmission only,2050,million people,1000,0.071705566,0.00848945,0.1639842,0.000092,0.250542
+B3,Daytime population in project buffers,Multiple project types,2050,million people,1000,0.548262085,0.3238803,0.7971524,0.18408,1.003218
+B3,Daytime population in project buffers,Total,2050,million people,1000,9.974045233,8.22945415,11.4841345,7.219721,12.269544
+C1,Daytime population in project buffers,Solar only,2050,million people,1000,0,0,0,0,0
+C1,Daytime population in project buffers,Offshore wind only,2050,million people,1000,0,0,0,0,0
+C1,Daytime population in project buffers,Québec transmission only,2050,million people,1000,0,0,0,0,0
+C1,Daytime population in project buffers,New York transmission only,2050,million people,1000,0,0,0,0,0
+C1,Daytime population in project buffers,Multiple project types,2050,million people,1000,0,0,0,0,0
+C1,Daytime population in project buffers,Total,2050,million people,1000,0,0,0,0,0
+C2,Daytime population in project buffers,Solar only,2050,million people,1000,9.458271224,7.69877615,10.95765255,6.618049,11.988771
+C2,Daytime population in project buffers,Offshore wind only,2050,million people,1000,0.069721541,0.00781705,0.2169424,0.001341,0.371683
+C2,Daytime population in project buffers,Québec transmission only,2050,million people,1000,0,0,0,0,0
+C2,Daytime population in project buffers,New York transmission only,2050,million people,1000,0.071705566,0.00848945,0.1639842,0.000092,0.250542
+C2,Daytime population in project buffers,Multiple project types,2050,million people,1000,0.216742484,0.07776335,0.40004745,0.010008,0.54805
+C2,Daytime population in project buffers,Total,2050,million people,1000,9.816440815,8.06802365,11.30405515,7.050143,12.209862
+C3,Daytime population in project buffers,Solar only,2050,million people,1000,9.158056248,7.3747093,10.7169792,6.29591,11.741664
+C3,Daytime population in project buffers,Offshore wind only,2050,million people,1000,0.06204859,0.0065022,0.2099589,0.001341,0.371683
+C3,Daytime population in project buffers,Québec transmission only,2050,million people,1000,0.151811307,0.0505917,0.2924253,0.012622,0.418968
+C3,Daytime population in project buffers,New York transmission only,2050,million people,1000,0.071705566,0.00848945,0.1639842,0.000092,0.250542
+C3,Daytime population in project buffers,Multiple project types,2050,million people,1000,0.516957476,0.2927059,0.7658937,0.170245,0.987959
+C3,Daytime population in project buffers,Total,2050,million people,1000,9.960579187,8.21054315,11.4473866,7.057763,12.269544
+D,Daytime population in project buffers,Solar only,2050,million people,1000,2.91282828,1.7158375,4.61184995,1.013066,6.389738
+D,Daytime population in project buffers,Offshore wind only,2050,million people,1000,0.009165047,0,0.0458926,0,0.277003
+D,Daytime population in project buffers,Québec transmission only,2050,million people,1000,0.360299065,0.1615297,0.5645374,0.071787,0.773594
+D,Daytime population in project buffers,New York transmission only,2050,million people,1000,0.163747242,0.0489889,0.2709486,0.006592,0.29426
+D,Daytime population in project buffers,Multiple project types,2050,million people,1000,0.149018799,0.04350345,0.2923106,0.006745,0.490973
+D,Daytime population in project buffers,Total,2050,million people,1000,3.595058433,2.362195,5.3573033,1.663425,6.99541
+A,Cooling water withdrawals,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+A,Cooling water withdrawals,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+A,Cooling water withdrawals,Total,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B1,Cooling water withdrawals,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B1,Cooling water withdrawals,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B1,Cooling water withdrawals,Total,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B2,Cooling water withdrawals,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B2,Cooling water withdrawals,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B2,Cooling water withdrawals,Total,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B3,Cooling water withdrawals,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B3,Cooling water withdrawals,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B3,Cooling water withdrawals,Total,2025-2050,trillion US gallons,1000,0,0,0,0,0
+C1,Cooling water withdrawals,SMRs,2025-2050,trillion US gallons,1000,5.2294669598,3.412182514,7.7273492962,2.9318979612,8.9250045462
+C1,Cooling water withdrawals,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+C1,Cooling water withdrawals,Total,2025-2050,trillion US gallons,1000,5.2294669598,3.412182514,7.7273492962,2.9318979612,8.9250045462
+C2,Cooling water withdrawals,SMRs,2025-2050,trillion US gallons,1000,0.6723697778,0.4387155357,0.9935307306,0.3769637701,1.1475172077
+C2,Cooling water withdrawals,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+C2,Cooling water withdrawals,Total,2025-2050,trillion US gallons,1000,0.6723697778,0.4387155357,0.9935307306,0.3769637701,1.1475172077
+C3,Cooling water withdrawals,SMRs,2025-2050,trillion US gallons,1000,0.4233442949,0.2762285356,0.625556919,0.2373477612,0.7225114502
+C3,Cooling water withdrawals,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+C3,Cooling water withdrawals,Total,2025-2050,trillion US gallons,1000,0.4233442949,0.2762285356,0.625556919,0.2373477612,0.7225114502
+D,Cooling water withdrawals,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+D,Cooling water withdrawals,New gas,2025-2050,trillion US gallons,1000,0.0017575172,0.0005379508,0.0029479354,0.0000362564,0.0034233361
+D,Cooling water withdrawals,Total,2025-2050,trillion US gallons,1000,0.0017575172,0.0005379508,0.0029479354,0.0000362564,0.0034233361
+A,Cooling water consumption,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+A,Cooling water consumption,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+A,Cooling water consumption,Total,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B1,Cooling water consumption,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B1,Cooling water consumption,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B1,Cooling water consumption,Total,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B2,Cooling water consumption,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B2,Cooling water consumption,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B2,Cooling water consumption,Total,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B3,Cooling water consumption,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B3,Cooling water consumption,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+B3,Cooling water consumption,Total,2025-2050,trillion US gallons,1000,0,0,0,0,0
+C1,Cooling water consumption,SMRs,2025-2050,trillion US gallons,1000,2.4350253662,2.1537920843,2.7683291525,2.0526570147,2.9241479213
+C1,Cooling water consumption,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+C1,Cooling water consumption,Total,2025-2050,trillion US gallons,1000,2.4350253662,2.1537920843,2.7683291525,2.0526570147,2.9241479213
+C2,Cooling water consumption,SMRs,2025-2050,trillion US gallons,1000,0.3130792253,0.2769201367,0.35593319,0.2639168679,0.375967322
+C2,Cooling water consumption,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+C2,Cooling water consumption,Total,2025-2050,trillion US gallons,1000,0.3130792253,0.2769201367,0.35593319,0.2639168679,0.375967322
+C3,Cooling water consumption,SMRs,2025-2050,trillion US gallons,1000,0.1971241246,0.1743572717,0.2241062736,0.1661700214,0.2367203674
+C3,Cooling water consumption,New gas,2025-2050,trillion US gallons,1000,0,0,0,0,0
+C3,Cooling water consumption,Total,2025-2050,trillion US gallons,1000,0.1971241246,0.1743572717,0.2241062736,0.1661700214,0.2367203674
+D,Cooling water consumption,SMRs,2025-2050,trillion US gallons,1000,0,0,0,0,0
+D,Cooling water consumption,New gas,2025-2050,trillion US gallons,1000,0.0017575172,0.0005379508,0.0029479354,0.0000362564,0.0034233361
+D,Cooling water consumption,Total,2025-2050,trillion US gallons,1000,0.0017575172,0.0005379508,0.0029479354,0.0000362564,0.0034233361

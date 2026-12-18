@@ -1,11 +1,11 @@
-if (!isTRUE(getOption("phased.r1.cost_runner", FALSE))) stop("Source 1 Run full cost pipeline_R1.R, not individual cost components")
-# Load libraries
+if (!isTRUE(getOption("phased.cost_runner", FALSE))) stop("Start with 1 Run costs.R.")
+# 1. We load the packages for fossil plant costs.
 library(data.table)
 library(readxl)
 library(dplyr)
 library(lubridate)
 
-# NPV Calculator
+# 2. We discount each annual cost to the base year.
 calculate_npv <- function(dt, rate, base_year) {
   npv <- sum(dt[,2] / (1 + rate)^(dt[,1] - base_year))
   return(npv)
@@ -14,15 +14,13 @@ calculate_npv <- function(dt, rate, base_year) {
 discount_rate <- 0.025
 base_year <- 2024
 
-# Load ATB Costs
+# 3. We read the ATB cost estimates.
 ATBe <- fread("__PROJECT_ROOT__/4 External Data/NREL ATB/ATBe_2024.csv")
 ATB_scenarios <- c("Advanced", "Moderate", "Conservative")
 
-# Load Fossil Fuels data
-# Old fossil
+# 4. We group existing plants by fuel and separate the two gas technologies.
 Fossil_Fuels_NPC <- fread("__PROJECT_ROOT__/2 Generation Expansion Model/2 Generation/2 Fossil Generation/1 Existing Fossil Fuels/1 Fossil Fuels Facilities Data/Fossil_Fuel_Facilities_Data.csv")
-# Filter the starting fleet to match the units represented in dispatch.
-# Retired-before-2025 facilities must not incur recurring FOM in A/D.
+# 5. We exclude units that retired before 2025 from every pathway.
 Fossil_Fuels_NPC <- Fossil_Fuels_NPC[Retirement_year >= 2025]
 
 Coal_NPC <- Fossil_Fuels_NPC[grepl("Coal", Primary_Fuel_Type, ignore.case = TRUE)]
@@ -33,10 +31,10 @@ Gas_CC_NPC <- Fossil_Fuels_NPC[grepl("Gas", Fossil_Fuels_NPC$Primary_Fuel_Type, 
 Gas_CT_NPC <-  Fossil_Fuels_NPC[grepl("Gas", Fossil_Fuels_NPC$Primary_Fuel_Type, ignore.case = TRUE) &
                                   !grepl("Combined Cycle", Fossil_Fuels_NPC$Unit_Type, ignore.case = TRUE), ]
 
-# New fossil (Note this is all new NG CC)
+# 6. We model all new fossil plants as combined-cycle gas plants.
 New_Fossil_Fuels_NPC <- fread("__PROJECT_ROOT__/2 Generation Expansion Model/2 Generation/2 Fossil Generation/2 New Fossil Fuels/1 New Fossil Fuels Facilities Data/New_Fossil_Fuel_Facilities_Data.csv")
 
-# Create annual data tables for each fuel type
+# 7. We create an annual capacity table for each fuel group.
 create_annual_data_table <- function(start_year, end_year) {
   data.table(Year = start_year:end_year, Estimated_NameplateCapacity_MW = 0)
 }
@@ -47,23 +45,25 @@ Gas_CC_NPC_annual <- create_annual_data_table(2025, 2050)
 Gas_CT_NPC_annual <- create_annual_data_table(2025, 2050)
 Oil_NPC_annual <- create_annual_data_table(2025, 2050)
 
-# Function to calculate total capacity considering retirement for each year
+# 8. We calculate capacity with and without scheduled retirements.
 calculate_capacity <- function(fuel_subset, result_table) {
+  retirement_timing <- Sys.getenv("PHASED_RETIREMENT_TIMING", "end_of_year_BC")
+  stopifnot(retirement_timing %in% c("start_of_year_BC","end_of_year_BC","legacy_end"))
   for (year in start_year:end_year) {
-    # Calculate total capacity without considering retirements
+    # 9. We keep the starting fleet in A and D.
     total_capacity_no_retirements <- sum(fuel_subset$Estimated_NameplateCapacity_MW, na.rm = TRUE)
 
-    # Calculate total capacity considering retirements for the current year
-    total_capacity <- sum(fuel_subset[Retirement_year >= year, ]$Estimated_NameplateCapacity_MW, na.rm = TRUE)
+    # 10. We include fixed O&M through December 31 of the retirement year in B and C.
+    cutoff <- year - as.integer(retirement_timing != "start_of_year_BC")
+    total_capacity <- sum(fuel_subset[Retirement_year > cutoff, Estimated_NameplateCapacity_MW], na.rm = TRUE)
 
-    # Update the result_table for the current year
+    # 11. We save both capacity estimates for this year.
     result_table[Year == as.integer(year), `:=`(
       Estimated_NameplateCapacity_MW = total_capacity,
       Estimated_NameplateCapacity_MW_no_retirements = total_capacity_no_retirements
     )]
   }
 }
-
 
 start_year <- 2025
 end_year <- 2050
@@ -74,15 +74,15 @@ calculate_capacity(Gas_CC_NPC, Gas_CC_NPC_annual)
 calculate_capacity(Gas_CT_NPC, Gas_CT_NPC_annual)
 calculate_capacity(Oil_NPC, Oil_NPC_annual)
 
-# New natural gas capacity, based on operating start years
+# 12. We count new gas capacity from the year each plant starts operating.
 New_Fossil_Fuels_NPC[, Year := as.integer(format(Commercial_Operation_Date, "%Y"))]
 New_Fossil_Fuels_NPC <- New_Fossil_Fuels_NPC[, .(NewNGCC_NameplateCapacity_MW = sum(Estimated_NameplateCapacity_MW, na.rm = TRUE)), by = Year]
 New_Fossil_Fuels_NPC[, Total.NewNGCC_NameplateCapacity_MW := (cumsum(NewNGCC_NameplateCapacity_MW))]
 
-# Add in to existing natural gas Gas_CC_NPC
+# 13. We join annual additions and cumulative capacity to the existing fleet.
 Gas_CC_NPC_annual <- merge(Gas_CC_NPC_annual, New_Fossil_Fuels_NPC, by = "Year", all.x = TRUE)
 
-# Integrating pathways retirement schedule
+# 14. We include new gas plants in D and apply scheduled retirements in B and C.
 Gas_CC_NPC_annual <- Gas_CC_NPC_annual %>%
   dplyr::select(Year,
                 Estimated_NameplateCapacity_MW,
@@ -96,47 +96,43 @@ Gas_CC_NPC_annual <- Gas_CC_NPC_annual %>%
     D_CAPEX = NewNGCC_NameplateCapacity_MW
   )
 
-# Calculate new installed capacities for new Natural Gas
+# 15. We keep operating capacity for fixed O&M and new capacity for capital costs.
 Gas_CC_NPC_annual <- Gas_CC_NPC_annual %>%
-  # Keep only 'Year' and the specified columns
   dplyr::select(Year, B_C_FOM, A_FOM, D_FOM, D_CAPEX) %>%
-  # Replace NA in D_CAPEX with 0
+  # 16. We set additions to zero in years with no new gas plants.
   mutate(D_CAPEX = if_else(is.na(D_CAPEX), 0, D_CAPEX))
 
-# Calculate CAPEX, Fixed O&M and NPV for each fuel type and scenario
+# 17. We calculate the present value of fixed O&M for each ATB scenario.
 calculate_fixed_om_npv <- function(fuel_data, atb_data, atb_scenarios, discount_rate, base_year) {
-  # Initialize an empty data table to store results
   fixed_npv <- data.table(Scenario = character(), Pathway = character(), NPV = numeric())
 
   for (i in seq_along(atb_scenarios)) {
-    # Merge data for the current scenario
+    # 18. We match the annual O&M rates to installed capacity.
     scenario_data <- merge(atb_data[scenario == atb_scenarios[i]], fuel_data, by.x = "core_metric_variable", by.y = "Year")
 
-    # Calculate fixed O&M costs
-    scenario_data[, B_C_Fixed_OM := Estimated_NameplateCapacity_MW * value * 1000] # KW to MW
-    scenario_data[, A_D_Fixed_OM := Estimated_NameplateCapacity_MW_no_retirements * value * 1000] # KW to MW
+    # 19. We convert MW to kW before applying the annual rate per kW.
+    scenario_data[, B_C_Fixed_OM := Estimated_NameplateCapacity_MW * value * 1000]
+    scenario_data[, A_D_Fixed_OM := Estimated_NameplateCapacity_MW_no_retirements * value * 1000]
 
-    # Calculate NPV for each pathway
+    # 20. We discount fixed O&M for both retirement schedules.
     B_C_npv <- calculate_npv(scenario_data[, .(core_metric_variable, B_C_Fixed_OM)], discount_rate, base_year)
     A_D_npv <- calculate_npv(scenario_data[, .(core_metric_variable, A_D_Fixed_OM)], discount_rate, base_year)
 
-    # Append results for each pathway
+    # 21. We record each pathway group separately.
     fixed_npv <- rbind(fixed_npv,
                        data.table(Scenario = atb_scenarios[i], Pathway = "B_C", NPV = B_C_npv))
     fixed_npv <- rbind(fixed_npv,
                        data.table(Scenario = atb_scenarios[i], Pathway = "A_D", NPV = A_D_npv))
   }
 
-  # Return the results
   return(fixed_npv)
 }
 
-
-# Every fuel except NGCC FOM
+# 22. We calculate fixed O&M for coal, wood, gas turbines and oil.
 fuel_types <- c("Coal", "Wood", "Gas_CT", "Oil")
 npv_results <- list()
 for (fuel in fuel_types) {
-  # Define the filtering criteria based on the switch cases
+  # 23. We use the gas turbine rate for oil plants only for fixed O&M.
   technology_filter <- switch(fuel,
                               Coal = "Coal_FE",
                               Wood = "Biopower",
@@ -155,7 +151,7 @@ for (fuel in fuel_types) {
   maturity_filter <- "Y"
   core_metric_parameter_filter <- "Fixed O&M"
 
-  # Apply all filters simultaneously
+  # 24. We select the fixed O&M rates for this fuel.
   atb_data_FOM <- ATBe[
     technology == technology_filter &
       techdetail == techdetail_filter &
@@ -171,7 +167,7 @@ for (fuel in fuel_types) {
   npv_results[[paste0(fuel, "_fixed_NPV")]] <- fixed_npv
 }
 
-# NGCC FOM and CAPEX
+# 25. We calculate fixed O&M and capital costs for combined-cycle gas plants.
 core_metric_case_filter <- "Market"
 crpyears_filter <- 30
 core_metric_variable_filter <- 2025
@@ -180,7 +176,7 @@ core_metric_parameter_filter <- "Fixed O&M"
 technology_filter <- "NaturalGas_FE"
 techdetail_filter <- "NG 1-on-1 Combined Cycle (H-Frame)"
 
-# Apply all filters simultaneously
+# 26. We select separate ATB rates for operating capacity and new capacity.
 atb_data_FOM <- ATBe[
   technology == technology_filter &
     techdetail == techdetail_filter &
@@ -201,30 +197,28 @@ atb_data_CAPEX <- ATBe[
     core_metric_parameter == core_metric_parameter_filter
 ]
 
-# Initialize an empty data frame to store results
 gas_CC_npv <- data.table(Scenario = character(), Cost_Type =  character(), Pathway = character(), Fuel = character(), NPV = numeric())
 
 for (i in seq_along(ATB_scenarios)) {
-  # Merge data for the current scenario
+  # 27. We match the annual rates to the capacity schedule.
   scenario_data <- merge(atb_data_FOM[scenario == ATB_scenarios[i]], Gas_CC_NPC_annual, by.x = "core_metric_variable", by.y = "Year")
 
-  # Calculate fixed O&M costs
-  scenario_data[, B_C_Fixed_OM := B_C_FOM * value * 1000] # KW to MW
-  scenario_data[, A_Fixed_OM := A_FOM * value * 1000]     # KW to MW
-  scenario_data[, D_Fixed_OM := D_FOM * value * 1000]     # KW to MW
+  # 28. We convert MW to kW before applying annual fixed O&M rates.
+  scenario_data[, B_C_Fixed_OM := B_C_FOM * value * 1000]
+  scenario_data[, A_Fixed_OM := A_FOM * value * 1000]
+  scenario_data[, D_Fixed_OM := D_FOM * value * 1000]
 
-
-  # Calculate FOM NPV for each pathway
+  # 29. We discount fixed O&M for each pathway group.
   B_C_npv <- calculate_npv(scenario_data[, .(core_metric_variable, B_C_Fixed_OM)], discount_rate, base_year)
   A_npv <- calculate_npv(scenario_data[, .(core_metric_variable, A_Fixed_OM)], discount_rate, base_year)
   D_npv <- calculate_npv(scenario_data[, .(core_metric_variable, D_Fixed_OM)], discount_rate, base_year)
 
-  # CAPEX NPV
+  # 30. We charge D for each new plant in its first operating year.
   scenario_data <- merge(atb_data_CAPEX[scenario == ATB_scenarios[i]], Gas_CC_NPC_annual, by.x = "core_metric_variable", by.y = "Year")
-  scenario_data[, D_CAPEX := D_CAPEX * value * 1000]     # KW to MW
+  scenario_data[, D_CAPEX := D_CAPEX * value * 1000]
   D_CAPEX_npv <- calculate_npv(scenario_data[, .(core_metric_variable, D_CAPEX)], discount_rate, base_year)
 
-  # Append results for each pathway
+  # 31. We record combined-cycle gas costs by pathway and cost type.
   gas_CC_npv <- rbind(gas_CC_npv,
                           data.table(Scenario = ATB_scenarios[i], Pathway = "B_C", Cost_Type = "FOM", Fuel = "Gas_CC", NPV = B_C_npv))
   gas_CC_npv <- rbind(gas_CC_npv,
@@ -235,14 +229,14 @@ for (i in seq_along(ATB_scenarios)) {
                       data.table(Scenario = ATB_scenarios[i], Pathway = "D", Cost_Type = "CAPEX", Fuel = "Gas_CC", NPV = D_CAPEX_npv))
 }
 
-# Define the mapping of pathway expansions
+# 32. We identify pathways that share the same combined-cycle capacity.
 pathway_expansion <- list(
   "A" = c("A"),
   "D" = c("D"),
   "B_C" = c("B1", "B2", "B3", "C1", "C2", "C3")
 )
 
-# Expand the pathways
+# 33. We give each pathway its group estimate.
 expanded_gas_CC_npv <- gas_CC_npv[, .(
   Pathway = unlist(pathway_expansion[Pathway]),
   Scenario,
@@ -251,16 +245,14 @@ expanded_gas_CC_npv <- gas_CC_npv[, .(
   Fuel
 ), by = .(rowid = .I)]
 
-# Remove the temporary rowid column
 expanded_gas_CC_npv[, I := NULL]
 
-# Process the NPV results
+# 34. We collect fixed O&M for the other fuel groups.
 combined_npvs <- rbindlist(lapply(names(npv_results), function(fuel) {
   base_fuel <- sub("_.*$", "", fuel)
-  # Conditionally change "Gas" to "Gas_CT"
+  # 35. We label gas turbines separately from combined-cycle gas plants.
   base_fuel <- ifelse(base_fuel == "Gas", "Gas_CT", base_fuel)
 
-  # Create a data table with additional columns
   data.table(
     npv_results[[fuel]],
     Cost_Type = "FOM",
@@ -268,13 +260,13 @@ combined_npvs <- rbindlist(lapply(names(npv_results), function(fuel) {
   )
 }), fill = TRUE)
 
-# Define the mapping of pathway expansions
+# 36. We group the remaining plants by retirement schedule.
 pathway_expansion <- list(
   "A_D" = c("A", "D"),
   "B_C" = c("B1", "B2", "B3", "C1", "C2", "C3")
 )
 
-# Expand the pathways
+# 37. We assign fixed O&M to each pathway in the group.
 expanded_combined_npvs <- combined_npvs[, .(
   Pathway = unlist(pathway_expansion[Pathway]),
   Scenario,
@@ -283,10 +275,9 @@ expanded_combined_npvs <- combined_npvs[, .(
   Fuel
 ), by = .(rowid = .I)]
 
-# Remove the temporary rowid column
 expanded_combined_npvs[, I := NULL]
 
-# Combine everything
+# 38. We combine all fuel groups.
 combined_npvs_all <- rbind(expanded_gas_CC_npv, expanded_combined_npvs)
 
 combined_npvs_summary <- combined_npvs_all[NPV != 0, .(
@@ -294,98 +285,5 @@ combined_npvs_summary <- combined_npvs_all[NPV != 0, .(
   sd_NPV = sd(NPV, na.rm = TRUE)/1e9
 ), by = .(Pathway, Cost_Type, Fuel)]
 
-# Save combined NPV results to a single CSV file
+# 39. We save the discounted costs for Module 13.
 write.csv(combined_npvs_all, file = "__PROJECT_ROOT__/3 Total Costs/9 Total Costs Results/CAPEX_Fixed_Fossil.csv", row.names = FALSE)
-
-
-# Tax revenue
-# Monte Carlo placement of new NGCC plants across New England counties
-# and calculation of annual property-tax revenue
-# =============== Monte Carlo tax revenue using CAPEX ===============
-
-# 1) Extract CAPEX $/kW by year from ATBe (average across scenarios)
-capex_dt <- ATBe[
-  technology          == "NaturalGas_FE" &
-    techdetail          == "NG 1-on-1 Combined Cycle (H-Frame)" &
-    core_metric_case    == "Market" &
-    crpyears            == 30 &
-    maturity            == "Y" &
-    core_metric_parameter == "CAPEX",
-  .(Year = core_metric_variable, capex_per_kW = value)
-]
-capex_dt <- capex_dt[, .(capex_per_kW = mean(capex_per_kW, na.rm = TRUE)), by = Year]
-
-# 2) Prepare plants table: add year, capacity_kW, and CAPEX per kW
-plants_dt <- fread(
-  "__PROJECT_ROOT__/2 Generation Expansion Model/2 Generation/2 Fossil Generation/2 New Fossil Fuels/1 New Fossil Fuels Facilities Data/New_Fossil_Fuel_Facilities_Data.csv"
-) %>%
-  mutate(
-    Year    = year(as.Date(Commercial_Operation_Date)),
-    cap_kW  = Estimated_NameplateCapacity_MW * 1000
-  ) %>%
-  select(Facility_Unit.ID, Year, cap_kW) %>%
-  as.data.table()
-
-plants_dt <- merge(plants_dt, capex_dt, by = "Year", all.x = TRUE)
-
-# 3) Load & clean property‐tax rates for New England
-tax_raw <- fread(
-  "__PROJECT_ROOT__/4 External Data/Tax Foundation/Property_taxes.csv",
-  header = TRUE
-)
-tax <- tax_raw %>%
-  rename(
-    state_full   = State,
-    county       = County,
-    eff_rate_str = `Effective Property Tax Rate (2023)`
-  ) %>%
-  mutate(
-    effective_rate = as.numeric(gsub("%", "", eff_rate_str)) / 100,
-    state_abbr     = state.abb[match(state_full, state.name)]
-  ) %>%
-  filter(state_abbr %in% c("ME","NH","VT","MA","RI","CT")) %>%
-  select(county, state_abbr, effective_rate)
-
-# 4) Monte Carlo setup
-set.seed(42)
-n_sim    <- 1000L
-n_plants <- nrow(plants_dt)
-
-sim_list <- vector("list", n_sim)
-for (i in seq_len(n_sim)) {
-  # assign each plant a random county
-  assigned_counties <- sample(tax$county, size = n_plants, replace = TRUE)
-
-  sim_dt <- copy(plants_dt)[
-    , county := assigned_counties
-  ][
-    tax, on = .(county), nomatch = 0
-  ][
-    # compute total CAPEX per plant
-    , capex_total := cap_kW * capex_per_kW
-  ][
-    # tax revenue = tax rate * total CAPEX
-    , tax_rev := effective_rate * capex_total
-  ][
-    , sim := i
-  ]
-
-  sim_list[[i]] <- sim_dt
-}
-
-# 5) Aggregate & save
-all_sims    <- rbindlist(sim_list)
-sim_summary <- all_sims[, .(total_tax_rev = sum(tax_rev, na.rm = TRUE)), by = sim]
-
-# 6) Compute overall summary statistics
-tax_stats <- sim_summary[, .(
-  mean_tax_rev = mean(total_tax_rev, na.rm = TRUE)/1e9,
-  min_tax_rev  = min(total_tax_rev, na.rm = TRUE)/1e9,
-  max_tax_rev  = max(total_tax_rev, na.rm = TRUE)/1e9
-)]
-
-# 7) Save only the summary statistics
-fwrite(
-  tax_stats,
-  "__PROJECT_ROOT__/3 Total Costs/9 Total Costs Results/NG_Tax_Revenue.csv"
-)

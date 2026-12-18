@@ -1,26 +1,23 @@
-# Load required libraries
 library(dplyr)
 library(readxl)
 library(ggplot2)
 library(lubridate)
-library(tidyverse)
 library(purrr)
 library(data.table)
 
-# Defining the start and end date
 start_date <- as.Date("2011-01-01")
 end_date <- as.Date("2023-12-31")
 
-max_CF_transmission_lines <- 0.95 # According to NREL ATB
+max_CF_transmission_lines <- 0.95
 
-# Function to calculate percentiles
+# 1. We estimate percentiles 1 through 99 for each import region.
 calculate_percentiles <- function(data, column) {
   quantiles <- quantile(data[[column]], probs = seq(0.01, 0.99, by = 0.01), na.rm = TRUE)
   tibble(Percentile = seq(1, 99), Value = quantiles)
 }
 
-# Imports Data
-file <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/ISO-NE Daily Imports/daily_capacity_status.xlsx")
+# 2. We combine the ISO-NE annual worksheets for 2011–2023.
+file <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/ISO-NE Daily Imports/daily_capacity_status.xlsx")
 imports_data <- data.frame()
 years <- as.character(2011:2023)
 sheet_names <- excel_sheets(file)
@@ -45,28 +42,26 @@ for (sheet_name in sheet_names_of_interest) {
       Highgate = `Highgate`
     ) %>%
     mutate(
-      Hour = hour(lubridate::ymd_hms(Hour)), # Extract hour part
+      Hour = hour(lubridate::ymd_hms(Hour)),
       Peak_load = as.numeric(Peak_load)
     )
-  # Combine with the existing data frame
   imports_data <- rbind(imports_data, sheet_data)
 }
 
-# Prepare data frames for dispatch curve
+# 3. We sum flows by region and set net exports to zero.
 imports_data <- imports_data %>%
   mutate(imports_QC = ifelse(-Phase_II - Highgate < 0, 0, -Phase_II - Highgate)) %>%
   mutate(imports_NYISO = ifelse(-NYPP - NNC - CSC < 0, 0, -NYPP - NNC - CSC)) %>%
   mutate(imports_NBSO = ifelse(-NB < 0, 0, -NB)) %>%
   dplyr::select(Date, Hour, imports_QC, imports_NYISO, imports_NBSO)
 
-# Add year and month columns for grouping
 imports_data <- imports_data %>%
   mutate(
     Year = year(Date),
     Month = month(Date)
   )
 
-# Find the max for each variable by month/year and normalize
+# 4. We normalize imports by each region's maximum for the same month and year.
 imports_data <- imports_data %>%
   group_by(Year, Month) %>%
   mutate(
@@ -78,13 +73,12 @@ imports_data <- imports_data %>%
     imports_NBSO_norm = imports_NBSO / max_imports_NBSO
   ) %>%
   ungroup() %>%
-  dplyr::select(-max_imports_QC, -max_imports_NYISO, -max_imports_NBSO) # Remove intermediate columns if not needed
+  dplyr::select(-max_imports_QC, -max_imports_NYISO, -max_imports_NBSO)
 
-# Creating an hourly profile for each day in the year
 imports_data <- imports_data %>%
-  mutate(day_of_year = yday(Date)) # labeling each day
+  mutate(day_of_year = yday(Date))
 
-# Calculate hourly distribution parameters for each day of the year
+# 5. We pool observations by day of year to estimate the import distributions.
 hourly_stats_by_day <- imports_data %>%
   group_by(day_of_year) %>%
   group_split() %>%
@@ -98,5 +92,4 @@ hourly_stats_by_day <- imports_data %>%
     )
   })
 
-# Save the CSV files
-fwrite(hourly_stats_by_day, file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "2 Generation Expansion Model/3 Imports/1 Imports CF/Imports_CF.csv"))
+fwrite(hourly_stats_by_day, file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "2 Generation Expansion Model/3 Imports/1 Imports CF/Imports_CF.csv"))

@@ -1,11 +1,10 @@
-# Loading libraries
 library(data.table)
 library(lubridate)
 
-# Ramp Function
+# 1. We express ramp times in hours and assign 24 hours to missing, OVER or unrecognized values.
 convert_ramp_to_numeric <- function(ramp) {
   if (is.na(ramp)) {
-    return(24) # Assuming NA is 24 hours
+    return(24)
   } else if (ramp == "10M") {
     return(0.1666667)
   } else if (ramp == "1H") {
@@ -13,17 +12,15 @@ convert_ramp_to_numeric <- function(ramp) {
   } else if (ramp == "12H") {
     return(12)
   } else if (ramp == "OVER") {
-    return(24)  # Assuming Over is 24 hours
+    return(24)
   } else {
-    return(24) # Assuming else is 24 hours
+    return(24)
   }
 }
 
-# New England States
 new_england_states <- c("CT", "ME", "MA", "NH", "RI", "VT")
 
-# Load the data
-usa_dir <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/U.S. EPA CAMPD/USA/Facilities_Data_USA.csv")
+usa_dir <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/U.S. EPA CAMPD/States Historical and Simulated Data/USA/Facilities_Data_USA.csv")
 facilities_data <- read.csv(usa_dir)
 setDT(facilities_data)
 facilities_data_NE <- facilities_data[facilities_data$State %in% new_england_states, ]
@@ -31,8 +28,8 @@ facilities_data_NE <- facilities_data_NE[!grepl("retired", facilities_data_NE$Op
 facilities_data_NE <- facilities_data_NE[grepl("Utility", facilities_data_NE$Source_Category, ignore.case = TRUE), ]
 facilities_data_NE_sum <- facilities_data_NE[, .(Total_NPC_MW = sum(Estimated_NameplateCapacity_MW, na.rm = TRUE)), by = Facility_ID]
 
-## Integrating nameplate capacity from EIA 860
-file_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/U.S. EIA 860/eia8602023/3_1_Generator_Y2023.xlsx")
+# 2. We match the facility records to the EIA-860 nameplate data.
+file_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/U.S. EIA 860/eia8602023/3_1_Generator_Y2023.xlsx")
 sheet_name <- "Operable"
 eia_860_2023_NPC <- read_excel(file_path, sheet = sheet_name, skip = 1)
 eia_860_2023_NPC<- eia_860_2023_NPC[eia_860_2023_NPC$State %in% new_england_states, ]
@@ -52,61 +49,57 @@ compare_dt <- compare_dt[, diff := Total_NPC_MW - Total_NPC_MW_eia_850_2023]
 eia_860_2023_NPC_fossil_Ramp <- unique(eia_860_2023_NPC_fossil, by = "Plant Code")
 eia_860_2023_NPC_fossil_Ramp <- eia_860_2023_NPC_fossil_Ramp[, .(Facility_ID = `Plant Code`, Ramp_category = `Time from Cold Shutdown to Full Load`, eia860_Retirement = `Planned Retirement Year`)]
 
-
-# Apply the conversion function
 eia_860_2023_NPC_fossil_Ramp[, Ramp := sapply(Ramp_category, convert_ramp_to_numeric)]
 
 facilities_data_NE <- merge(facilities_data_NE, eia_860_2023_NPC_fossil_Ramp, by = "Facility_ID", all.x = TRUE)
 
 facilities_data_NE[, Ramp := nafill(Ramp, type = "locf"), by = Facility_ID]
-# Replace remaining NAs with 24
 facilities_data_NE[is.na(Ramp), Ramp := 24]
 
 facilities_data_NE[, eia860_Retirement := nafill(eia860_Retirement, type = "locf"), by = Facility_ID]
 
-# Manually entering some facilities nameplate capacity
-facilities_data_NE[Facility_ID == 59882 & Unit_ID == "J4", Estimated_NameplateCapacity_MW := 131.8] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 59882 & Unit_ID == "J5", Estimated_NameplateCapacity_MW := 131.8] # source: eia 860 2023 & egrid 2022
+# 3. We use 2023 EIA-860 and 2022 eGRID values for the unit-specific capacity adjustments below.
+facilities_data_NE[Facility_ID == 59882 & Unit_ID == "J4", Estimated_NameplateCapacity_MW := 131.8]
+facilities_data_NE[Facility_ID == 59882 & Unit_ID == "J5", Estimated_NameplateCapacity_MW := 131.8]
 
-facilities_data_NE[Facility_ID == 544 & Unit_ID == "10", Estimated_NameplateCapacity_MW := 18.6] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 544 & Unit_ID == "15", Estimated_NameplateCapacity_MW := 51.0] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 544 & Unit_ID == "16", Estimated_NameplateCapacity_MW := 51.0] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 544 & Unit_ID == "17", Estimated_NameplateCapacity_MW := 51.0] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 544 & Unit_ID == "18", Estimated_NameplateCapacity_MW := 51.0] # source: eia 860 2023 & egrid 2022
+facilities_data_NE[Facility_ID == 544 & Unit_ID == "10", Estimated_NameplateCapacity_MW := 18.6]
+facilities_data_NE[Facility_ID == 544 & Unit_ID == "15", Estimated_NameplateCapacity_MW := 51.0]
+facilities_data_NE[Facility_ID == 544 & Unit_ID == "16", Estimated_NameplateCapacity_MW := 51.0]
+facilities_data_NE[Facility_ID == 544 & Unit_ID == "17", Estimated_NameplateCapacity_MW := 51.0]
+facilities_data_NE[Facility_ID == 544 & Unit_ID == "18", Estimated_NameplateCapacity_MW := 51.0]
 
-facilities_data_NE[Facility_ID == 565 & Unit_ID == 10, Estimated_NameplateCapacity_MW := 21.8] # source: eia 860 2023 & egrid 2022
+facilities_data_NE[Facility_ID == 565 & Unit_ID == 10, Estimated_NameplateCapacity_MW := 21.8]
 
-facilities_data_NE[Facility_ID == 1507 & Unit_ID == 3, Estimated_NameplateCapacity_MW := 213.6] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 1507 & Unit_ID == 4, Estimated_NameplateCapacity_MW := 649.1] # source: eia 860 2023 & egrid 2022
+facilities_data_NE[Facility_ID == 1507 & Unit_ID == 3, Estimated_NameplateCapacity_MW := 213.6]
+facilities_data_NE[Facility_ID == 1507 & Unit_ID == 4, Estimated_NameplateCapacity_MW := 649.1]
 
-facilities_data_NE[Facility_ID == 55026 & Unit_ID == 1, Estimated_NameplateCapacity_MW := 200] # source: eia 860 2023 & egrid 2022
+facilities_data_NE[Facility_ID == 55026 & Unit_ID == 1, Estimated_NameplateCapacity_MW := 200]
 
-facilities_data_NE[Facility_ID == 542 & Unit_ID == 10, Estimated_NameplateCapacity_MW := 25] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 542 & Unit_ID == 11, Estimated_NameplateCapacity_MW := 25] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 542 & Unit_ID == 12, Estimated_NameplateCapacity_MW := 25] # source: eia 860 2023 & egrid 2022
+facilities_data_NE[Facility_ID == 542 & Unit_ID == 10, Estimated_NameplateCapacity_MW := 25]
+facilities_data_NE[Facility_ID == 542 & Unit_ID == 11, Estimated_NameplateCapacity_MW := 25]
+facilities_data_NE[Facility_ID == 542 & Unit_ID == 12, Estimated_NameplateCapacity_MW := 25]
 
-facilities_data_NE[Facility_ID == 1599 & Unit_ID == 1, Estimated_NameplateCapacity_MW := 585] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 1599 & Unit_ID == 2, Estimated_NameplateCapacity_MW := 580] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 1599 & Unit_ID == 3, Estimated_NameplateCapacity_MW := 367.7] # source: eia 860 2023 [WINTER NPC]
+facilities_data_NE[Facility_ID == 1599 & Unit_ID == 1, Estimated_NameplateCapacity_MW := 585]
+facilities_data_NE[Facility_ID == 1599 & Unit_ID == 2, Estimated_NameplateCapacity_MW := 580]
+facilities_data_NE[Facility_ID == 1599 & Unit_ID == 3, Estimated_NameplateCapacity_MW := 367.7]   # EIA-860 winter capacity, 2023
 
-facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT01", Estimated_NameplateCapacity_MW := 50] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT02", Estimated_NameplateCapacity_MW := 50] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT03", Estimated_NameplateCapacity_MW := 50] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT04", Estimated_NameplateCapacity_MW := 50] # source: eia 860 2023 & egrid 2022
-facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT05", Estimated_NameplateCapacity_MW := 50] # source: eia 860 2023 & egrid 2022
+facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT01", Estimated_NameplateCapacity_MW := 50]
+facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT02", Estimated_NameplateCapacity_MW := 50]
+facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT03", Estimated_NameplateCapacity_MW := 50]
+facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT04", Estimated_NameplateCapacity_MW := 50]
+facilities_data_NE[Facility_ID == 55517 & Unit_ID == "CT05", Estimated_NameplateCapacity_MW := 50]
 
 facilities_data_NE[Facility_ID ==
-                    589 & Unit_ID == "1", Estimated_NameplateCapacity_MW := 59.5] # source:egrid 2022
+                    589 & Unit_ID == "1", Estimated_NameplateCapacity_MW := 59.5]   # eGRID 2022
 
-facilities_data_NE[Facility_ID == 54805 & Unit_ID == "1", Estimated_NameplateCapacity_MW := 249.3] # source: eia 860 2023 & egrid 2022
+facilities_data_NE[Facility_ID == 54805 & Unit_ID == "1", Estimated_NameplateCapacity_MW := 249.3]
 
-facilities_data_NE[Facility_ID == 546 & Unit_ID == "5", Estimated_NameplateCapacity_MW := 80.4] # source: eia 860 2023 & egrid 2022
+facilities_data_NE[Facility_ID == 546 & Unit_ID == "5", Estimated_NameplateCapacity_MW := 80.4]
 
-
-facilities_data_NE[Facility_ID == 562 & Unit_ID == "12", Estimated_NameplateCapacity_MW := 60.5] # source: egrid 2022
-facilities_data_NE[Facility_ID == 562 & Unit_ID == "13", Estimated_NameplateCapacity_MW := 60.5] # source: egrid 2022
-facilities_data_NE[Facility_ID == 562 & Unit_ID == "14", Estimated_NameplateCapacity_MW := 60.5] # source: egrid 2022
-facilities_data_NE[Facility_ID == 562 & Unit_ID == "15", Estimated_NameplateCapacity_MW := 60.5] # source: egrid 2022
+facilities_data_NE[Facility_ID == 562 & Unit_ID == "12", Estimated_NameplateCapacity_MW := 60.5]   # eGRID 2022
+facilities_data_NE[Facility_ID == 562 & Unit_ID == "13", Estimated_NameplateCapacity_MW := 60.5]   # eGRID 2022
+facilities_data_NE[Facility_ID == 562 & Unit_ID == "14", Estimated_NameplateCapacity_MW := 60.5]   # eGRID 2022
+facilities_data_NE[Facility_ID == 562 & Unit_ID == "15", Estimated_NameplateCapacity_MW := 60.5]   # eGRID 2022
 
 facilities_data_NE$CF <- ifelse(
   !is.na(facilities_data_NE$mean_gen_MW / facilities_data_NE$Estimated_NameplateCapacity_MW),
@@ -114,17 +107,16 @@ facilities_data_NE$CF <- ifelse(
   facilities_data_NE$CF
 )
 
-
-# Adding retirement year from eGrid Data
-file_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2022_Data.xlsx")
+# 4. We match planned and actual retirement dates by facility and unit.
+file_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2022_Data.xlsx")
 eGrid_data2022 <- read_excel(file_path, sheet = "GEN22")
-file_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2021_Data.xlsx")
+file_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2021_Data.xlsx")
 eGrid_data2021 <- read_excel(file_path, sheet = "GEN21")
-file_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2020_Data.xlsx")
+file_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2020_Data.xlsx")
 eGrid_data2020 <- read_excel(file_path, sheet = "GEN20")
-file_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2019_Data.xlsx")
+file_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2019_Data.xlsx")
 eGrid_data2019 <- read_excel(file_path, sheet = "GEN19")
-file_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2018_Data.xlsx")
+file_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/U.S. eGrid 2022/eGRID2018_Data.xlsx")
 eGrid_data2018 <- read_excel(file_path, sheet = "GEN18")
 eGrid_data <- rbind(eGrid_data2022, eGrid_data2021, eGrid_data2020, eGrid_data2019, eGrid_data2018)
 eGrid_data<- eGrid_data[eGrid_data$State %in% new_england_states, ]
@@ -157,28 +149,23 @@ eGrid_mean_data <- unique(eGrid_mean_data, by = "Facility_Unit.ID")
 eGrid_mean_data <- eGrid_mean_data[, .(Facility_Unit.ID, eGrid_Retirement = `Generator planned or actual retirement year`)]
 facilities_data_NE <- merge(facilities_data_NE, eGrid_mean_data, by = "Facility_Unit.ID", all.x = TRUE)
 
-# Set Retirement_year to 2030 for facilities with primary fuel type of coal
+# 5. We assign 2030 as the planned retirement year for coal units.
 facilities_data_NE$Planned_retirement[grepl("Coal", facilities_data_NE$Primary_Fuel_Type)] <- 2030
 
-# Filter facilities with Primary_Fuel_Type as "Oil"
+# 6. We also select facilities whose oil units fall at or below the 75th percentile of oil capacity factors.
 oil_facilities <- facilities_data_NE[grepl("Oil", Primary_Fuel_Type, ignore.case = TRUE)]
-# Calculate the 75th percentile CF threshold
 cf_threshold <- quantile(oil_facilities$CF, probs = 0.75, na.rm = TRUE)
-# Identify facilities with CF <= 75th percentile
 oil_facilities_low_cf <- oil_facilities[CF <= cf_threshold]
-# Assign Retirement_year to 2030 for these facilities
 facilities_data_NE[
   Facility_ID %in% oil_facilities_low_cf$Facility_ID,
   Planned_retirement := 2030
 ]
 
-# Set retirement for Coal at 75 years and oil/NG 55 years
-# Define the lifespan for each fuel type
+# 7. We assume operating lives of 75 years for coal, 55 for oil and gas, and 45 for wood.
 coal_lifespan <- 75
 oil_ng_lifespan <- 55
 wood_lifespan <- 45
 
-# Calculate the retirement year based on lifespan
 facilities_data_NE[, Lifespan_Retirement := ifelse(
   grepl("Coal", Primary_Fuel_Type, ignore.case = TRUE),
   Operation_Year + coal_lifespan,
@@ -193,21 +180,17 @@ facilities_data_NE[, Lifespan_Retirement := ifelse(
   )
 )]
 
-# Any facility that is already retired
 facilities_data_NE$Retirement_year[grepl("Retired", facilities_data_NE$operatingStatus)] <- 2000
 
-# Update Retirement_year with available values from eia860_Retirement and eGrid_Retirement
+# 8. We select the earliest available retirement year across the reported and assumed dates.
 facilities_data_NE[, Retirement_year := ifelse(
   !is.na(eia860_Retirement) | !is.na(eGrid_Retirement) | !is.na(Lifespan_Retirement) | !is.na(Planned_retirement),
   pmin(fcoalesce(eia860_Retirement, Inf), fcoalesce(eGrid_Retirement, Inf), fcoalesce(Lifespan_Retirement, Inf), fcoalesce(Planned_retirement, Inf), na.rm = TRUE),
   Retirement_year
 )]
 
-# Set retirement_year for the rest to 2100
+# 9. We assign 2100 to units with no remaining retirement date.
 facilities_data_NE[, Retirement_year := fifelse(is.na(Retirement_year), 2100, Retirement_year)]
 
-# Save the data table as a CSV file
-path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "2 Generation Expansion Model/2 Generation/2 Fossil Generation/1 Existing Fossil Fuels/1 Fossil Fuels Facilities Data/Fossil_Fuel_Facilities_Data.csv")
+path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "2 Generation Expansion Model/2 Generation/2 Fossil Generation/1 Existing Fossil Fuels/1 Fossil Fuels Facilities Data/Fossil_Fuel_Facilities_Data.csv")
 fwrite(facilities_data_NE, file = path)
-
-

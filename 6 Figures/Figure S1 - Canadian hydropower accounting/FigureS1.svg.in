@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Figure S1. Canadian hydropower accounting</title>
+  <desc id="desc">In B3(1), U.S. costs include payments to Québec. In B3(2), we replace those payments with Canadian hydropower costs and reservoir methane damages for all Québec imports. Both cases include transmission costs and payments to New York and New Brunswick. Green marks ISO-NE, blue marks Canadian costs and red marks payments to Québec. @TOTALS@</desc>
+  <defs>
+    <g id="payment">
+      <circle r="47.25"/>
+      <path fill="white" d="M-3.7-33.4H3.7V-26.8Q10-26.4 16.2-21.3L11.2-14.5Q7.9-17.5 3.7-18.7V-7.1Q18.1-3.9 18.1 7.1Q18.1 19.6 3.7 21.6V29.3H-3.7V21.6Q-12 20.5-18.2 13.5L-12.8 7.1Q-8.4 11.8-3.7 13.4V0Q-17.1-2.4-17.1-13.3Q-17.1-24.7-3.7-26.9ZM-3.7-18.7Q-8-18.4-8-13.9Q-8-10.7-3.7-9.3ZM3.7 1.9V13.4Q8.7 12.5 8.7 7.8Q8.7 3.8 3.7 1.9Z" fill-rule="evenodd"/>
+    </g>
+    <g id="costs" fill="white" stroke="black" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M22 6V25C22 33 50 33 50 25V6"/>
+      <path d="M22 15C22 23 50 23 50 15" fill="none"/>
+      <ellipse cx="36" cy="6" rx="14" ry="5.2"/>
+      <path d="M2 21V39C2 47 30 47 30 39V21"/>
+      <path d="M2 29C2 37 30 37 30 29" fill="none"/>
+      <ellipse cx="16" cy="21" rx="14" ry="5.4"/>
+      <path d="M0 47L2 46L39 22L68 35L30 61Z"/>
+      <path d="M0 55L30 69L68 43 M6 43Q12 46 8 51M33 26Q40 31 46 25M24 58Q30 51 37 56M61 32Q58 37 61 40" fill="none"/>
+      <path d="M39 39C35 33 24 39 32 42C40 44 45 36 42 44Q40 49 35 46M30 35L43 47" stroke-width="1.8" fill="none"/>
+    </g>
+  </defs>
+  <rect width="1080" height="1080" fill="white"/>
+  <rect x="28" y="95" width="819" height="222" rx="21" fill="#f1f1f1"/>
+  <g font-family="Arial, DejaVu Sans, sans-serif">
+    <text x="55" y="142" text-anchor="start" font-size="27.5" font-weight="bold" fill="black" textLength="75" lengthAdjust="spacingAndGlyphs">B3(1):</text>
+    <text x="136" y="142" text-anchor="start" font-size="27.5" font-weight="normal" fill="black" textLength="387" lengthAdjust="spacingAndGlyphs">U.S. costs include payments for</text>
+    <text x="55" y="179" text-anchor="start" font-size="27.5" font-weight="normal" fill="black" textLength="289" lengthAdjust="spacingAndGlyphs">electricity from Québec.</text>
+    <text x="57" y="220" text-anchor="start" font-size="27.5" font-weight="bold" fill="black" textLength="75" lengthAdjust="spacingAndGlyphs">B3(2):</text>
+    <text x="139" y="220" text-anchor="start" font-size="27.5" font-weight="normal" fill="black" textLength="431" lengthAdjust="spacingAndGlyphs">Total social costs include Canadian</text>
+    <text x="57" y="257" text-anchor="start" font-size="27.5" font-weight="normal" fill="black" textLength="452" lengthAdjust="spacingAndGlyphs">hydropower costs and reservoir CH₄</text>
+    <text x="57" y="294" text-anchor="start" font-size="27.5" font-weight="normal" fill="black" textLength="515" lengthAdjust="spacingAndGlyphs">damages in place of payments to Québec.</text>
+  </g>
+  <g id="accounting">
+    <use xlink:href="#payment" transform="translate(682.8 151.3) scale(.64)" fill="#36de9c"/>
+    <use xlink:href="#payment" transform="translate(794.8 151.3) scale(.64)" fill="#ff5757"/>
+    <use xlink:href="#payment" transform="translate(682.8 236.4) scale(.64)" fill="#36de9c"/>
+    <use xlink:href="#payment" transform="translate(794.8 236.4) scale(.64)" fill="#0cc0df"/>
+    <path d="M729 152H748 M738.5 142.5V161.5 M729 237.8H748M738.5 228.3V247.3" stroke="black" stroke-width="5"/>
+  </g>
+  <g id="jurisdictions">
+    <use xlink:href="#payment" transform="translate(281.2 489.2)" fill="#0cc0df"/>
+    <use xlink:href="#payment" transform="translate(481.2 375.9)" fill="#ff5757"/>
+    <use xlink:href="#payment" transform="translate(958 142.5)" fill="#36de9c"/>
+    <g fill="none" stroke-width="7" stroke-linejoin="miter">
+      <path d="M58.5 699.7H203.5V644L282 548.2L361.8 644V841" stroke="#0cc0df"/>
+      <path d="M60 841V700" stroke="#0cc0df" stroke-dasharray="21 7"/>
+      <path d="M401 844L403 535L481 438.3L561.2 535V844" stroke="#ff5757"/>
+      <path d="M598 699.7H879L880 299L959 203L1038.5 299V841" stroke="#36de9c"/>
+      <path d="M600.8 841V700" stroke="#36de9c" stroke-dasharray="21 7"/>
+    </g>
+    <rect x="58.5" y="841" width="305.8" height="158.6" fill="#0cc0df"/>
+    <rect x="398.6" y="841" width="165.5" height="158.6" fill="#ff5757"/>
+    <rect x="597.8" y="841" width="443.2" height="158.6" fill="#36de9c"/>
+  </g>
+  <g id="capital-costs">
+    <use xlink:href="#costs" transform="translate(109.3 711.8)"/>
+    <use xlink:href="#costs" transform="translate(668 717.2)"/>
+  </g>
+  <g id="methane" fill="none" stroke="black" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M276.2 638Q282 635.2 287.7 638L330.4 661Q335.8 664 335.8 670V718Q335.8 724 330.4 727L287.7 750.5Q282 753.4 276.2 750.5L233.5 727Q228.2 724 228.2 718V670Q228.2 664 233.5 661Z"/>
+    <path d="M266.1 687Q263.6 685 260 685Q251 685 251 694Q251 703 260 703Q264 703 266.1 701M274.4 685V703M289.5 685V703M274.4 694H289.5M308.5 683V704M301.7 688L297.5 697.5H312"/>
+  </g>
+  <g id="transmission" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M480 508.4L477.1 519.4L474.2 535.8L473.7 600.1L453 740H456L480.7 690.4L506.4 740H509L487.5 600.1L486.6 535.8L484.3 519.4L482 508.4Z" stroke-width="2.7"/>
+    <path d="M478 516.7H483.5M477 519L485.6 526H475.8L486.5 536.2H474.2L487 547L474 558H487L474 571H487L474 590H487L474 600L489 619L468.7 634L495.1 653L463.1 672L500.7 690L457 690L498 672L466.2 653L493 634L472 619L487.5 600.1H473.7L487 590L474 571L487 558L474 547L486.5 536L476 546M474.2 536L485.6 526"/>
+    <path d="M472 619H489M467.8 634H493M466.2 653H495.3M463 672H498.4M461 690H501M474 581H487M474 589H487M474 581L487 569M474 569L487 581"/>
+    <path d="M456 726H463L458.5 714H468.8L462 691L465.2 705L480.7 690L465.2 714M505.9 726H500L503.5 714H493.4L500.3 691L497 705L480.7 690L497 714"/>
+    <path d="M452.3 536L472.7 526H489.6L509.4 536ZM433.7 570.8L471 558.5H490.5L527.7 570.8ZM446 600H515.5" stroke-width="2.5"/>
+    <path d="M463.9 536L472.7 526L486.6 536L489.6 526L497.7 536M448 570.8L448.2 565L461.9 570.8L463 561L473.7 570.8L471 558.5M488 570.8L490.5 558.5L499 570.8L498.6 561L513.6 570.8L513.6 566M452.3 536V550.2H455V536M506.5 536V550.2H509.5V536M433.7 570.8V583H436V570.8M525.5 570.8V583H528V570.8M446 600V614.3H448.7V600M513 600V614.3H515.7V600" stroke-width="1.4"/>
+  </g>
+  <g id="air-pollution" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="M925 384Q929 372 937 359L939.5 358Q947 346 946 343Q946 339 943 336C924 315 934 283 970 287C979 288 984 289 990.2 285.4Q994 298 983.8 300L972.6 302Q966 304 965 318L963 323C957 307 937 312 948.3 330L950.3 332Q950 337 945 338M985.1 300Q990.2 307 989 315Q989.1 319 994.6 326Q995.9 328.2 993 339.1L988.7 348.5Q987 352.1 982 350.8L973 349L968.2 361Q966 366 968 370Q975 375 980 384M939 358.7Q951 360.3 959.5 369Q965 374 968 370M951 331L964 340Q968 347 973 349M964 340Q970 338 970.2 326Q979 330 991 320M970.2 326L963 323L961 328M978 315L984 318L978 320"/>
+  </g>
+  <g id="carbon-dioxide" fill="none" stroke="black">
+    <circle cx="960.3" cy="521" r="49.4" stroke-width="4.9"/>
+    <path d="M951.4 513.3V508Q951.4 500.6 944.2 500.6Q936.6 500.6 936.6 508V533.7Q936.6 541.4 944.2 541.4Q951.4 541.4 951.4 533.7V527M962.8 508V533.7Q962.8 541.4 970.2 541.4Q977.8 541.4 977.8 533.7V508Q977.8 500.6 970.2 500.6Q962.8 500.6 962.8 508Z" stroke-width="7"/>
+    <path d="M985.8 541V539Q985.8 536.7 988.2 536.7Q990.4 536.7 990.4 539.5Q990.4 541 988.6 543Q985.5 546.3 985.5 549H991.6" stroke-width="2"/>
+  </g>
+  <g id="fuel">
+    <path d="M819.5 722Q822 719.8 824.3 722L864 761.6Q867.2 764.9 864.1 768L834 798Q831.1 801 828.2 798L797 767V764H795.6Q792.5 764 792.7 761V754Q792.6 750.9 795.2 750.8H796.7L796.8 747Q796.7 744.5 799 742.4Z"/>
+    <path d="M806.6 745.3Q803.9 742.7 806 740.3L818 728.3Q820.5 725.8 823 728.3L825.2 730.5Q827 732.9 825.1 735.2L813.3 746.3Q810.7 748.8 808.3 746.8Z" fill="white"/>
+    <path d="M832.5 744V787M811 765.4H854.3" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="penalty">
+    <rect x="926.5" y="677.1" width="79" height="93.6" rx="4.5"/>
+    <rect x="931.5" y="682.6" width="69.2" height="83.6" rx="3.1" stroke="white" stroke-width="3.5"/>
+    <path d="M947 683.3V675Q947 672.6 950 672.6H956.8Q959.7 666.8 966.2 666.8Q972.5 666.8 975.5 672.6H981.8Q985.4 672.6 985.4 675.5V683.3Q985.4 688 981.8 688H950.7Q947 688 947 683.3Z" stroke="white" stroke-width="3.5"/>
+    <circle cx="966" cy="675" r="2.1" fill="white"/>
+    <path d="M945 699.9H988.7M945 709.3H988.7M945 719H988.7M968 728.7H989M974 738.1H989M974 747.7H989" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+    <use xlink:href="#payment" transform="translate(954.1 743.2) scale(.30)" fill="white"/>
+    <text x="954.1" y="751.2" text-anchor="middle" font-family="Arial, DejaVu Sans, sans-serif" font-size="24.8" font-weight="bold">$</text>
+    <g transform="rotate(-45 933 710)" stroke="white" stroke-width="4">
+      <rect x="923.8" y="695.5" width="18.4" height="28.2" rx="2.1"/>
+      <rect x="884.3" y="703.4" width="43.9" height="12.4" rx="4.4"/>
+      <rect x="919.8" y="688.3" width="25.9" height="10.9" rx="3.8"/>
+      <rect x="919.8" y="718.8" width="25.9" height="10.9" rx="3.8"/>
+    </g>
+  </g>
+  <g font-family="Arial, DejaVu Sans, sans-serif">
+    <text x="143" y="808" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="96" lengthAdjust="spacingAndGlyphs">CAPEX, FOM</text>
+    <text x="143" y="830" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="41" lengthAdjust="spacingAndGlyphs">costs</text>
+    <text x="282" y="781" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="107" lengthAdjust="spacingAndGlyphs">Reservoir CH₄</text>
+    <text x="282" y="803" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="132" lengthAdjust="spacingAndGlyphs">per MWh imported</text>
+    <text x="959.6" y="406" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="97" lengthAdjust="spacingAndGlyphs">Air pollutant</text>
+    <text x="959.6" y="428" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="122" lengthAdjust="spacingAndGlyphs">emissions costs</text>
+    <text x="960.8" y="601" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="117" lengthAdjust="spacingAndGlyphs">GHG emissions</text>
+    <text x="960.8" y="623" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="41" lengthAdjust="spacingAndGlyphs">costs</text>
+    <text x="697.7" y="807" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="96" lengthAdjust="spacingAndGlyphs">CAPEX, FOM</text>
+    <text x="697.7" y="828" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="117" lengthAdjust="spacingAndGlyphs">and VOM costs</text>
+    <text x="829.4" y="826" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="78" lengthAdjust="spacingAndGlyphs">Fuel costs</text>
+    <text x="960.5" y="795" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="120" lengthAdjust="spacingAndGlyphs">Unmet demand</text>
+    <text x="960.5" y="817" text-anchor="middle" font-size="16.6" font-weight="normal" fill="black" textLength="59" lengthAdjust="spacingAndGlyphs">penalty</text>
+    <text x="481.6" y="785" text-anchor="middle" font-size="22.5" font-weight="normal" fill="black" textLength="79" lengthAdjust="spacingAndGlyphs">Québec</text>
+    <text x="481.6" y="815" text-anchor="middle" font-size="22.5" font-weight="normal" fill="black" textLength="98" lengthAdjust="spacingAndGlyphs">payments</text>
+    <text x="211" y="908" text-anchor="middle" font-size="35.4" font-weight="bold" fill="white" textLength="160" lengthAdjust="spacingAndGlyphs">Canadian</text>
+    <text x="211" y="956" text-anchor="middle" font-size="35.4" font-weight="bold" fill="white" textLength="194" lengthAdjust="spacingAndGlyphs">jurisdiction</text>
+    <text x="481" y="932" text-anchor="middle" font-size="35.4" font-weight="bold" fill="white" textLength="98" lengthAdjust="spacingAndGlyphs">Trade</text>
+    <text x="819.3" y="932" text-anchor="middle" font-size="35.4" font-weight="bold" fill="white" textLength="349" lengthAdjust="spacingAndGlyphs">ISO-NE’s jurisdiction</text>
+  </g>
+</svg>

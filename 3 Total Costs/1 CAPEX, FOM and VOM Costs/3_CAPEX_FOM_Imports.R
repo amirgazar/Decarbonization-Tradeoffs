@@ -1,9 +1,9 @@
-if (!isTRUE(getOption("phased.r1.cost_runner", FALSE))) stop("Source 1 Run full cost pipeline_R1.R, not individual cost components")
-# Load libraries
+if (!isTRUE(getOption("phased.cost_runner", FALSE))) stop("Start with 1 Run costs.R.")
+# 1. We load the packages for intertie costs.
 library(data.table)
 library(readxl)
 
-# NPV Calculator
+# 2. We discount annual infrastructure costs to the base year.
 calculate_npv <- function(dt, rate, base_year, col) {
   npv <- sum(dt[[col]] / (1 + rate)^(dt[['Year']] - base_year))
   return(npv)
@@ -12,11 +12,11 @@ calculate_npv <- function(dt, rate, base_year, col) {
 discount_rate <- 0.025
 base_year <- 2024
 
-# Load Capacity data
+# 3. We read installed intertie capacity from the pathway workbook.
 file_path <- "__PROJECT_ROOT__/1 Decarbonization Pathways/Decarbonization_Pathways.xlsx"
 sheet_names <- excel_sheets(file_path)
 data_tables <- list()
-# Loop through each sheet, read it into a data table, and add the Pathway column
+# 4. We use each sheet name to identify the pathway.
 for (sheet in sheet_names) {
   sheet_data <- as.data.table(read_excel(file_path, sheet = sheet))
   sheet_data[, Pathway := sheet]
@@ -25,10 +25,10 @@ for (sheet in sheet_names) {
 decarbonization_pathways <- rbindlist(data_tables, fill = TRUE)
 setorder(decarbonization_pathways, Pathway, Year)
 
-# Calculate new capacity built each year
+# 5. We calculate annual changes in MW for each intertie.
 import_columns <- c("Imports QC", "Imports NYISO", "Imports NBSO")
 for (col in import_columns) {
-  new_col_name <- paste0("new_capacity_", gsub(" ", "_", col))  # Create new column names
+  new_col_name <- paste0("new_capacity_", gsub(" ", "_", col))
   decarbonization_pathways[, (new_col_name) := get(col) - shift(get(col), 1, type = "lag"), by = Pathway]
   decarbonization_pathways[is.na(get(new_col_name)), (new_col_name) := 0]
 }
@@ -36,49 +36,48 @@ for (col in import_columns) {
 decarbonization_pathways[, new_capacity := round(new_capacity_Imports_QC + new_capacity_Imports_NYISO + new_capacity_Imports_NBSO, 2)]
 decarbonization_pathways[, total_capacity := round(`Imports QC` + `Imports NYISO` + `Imports NBSO`, 2)]
 
-# Exclude 2024 from costs because it supplies only the capacity baseline.
-# Retain 2024 while differencing, then value the 2025–2050 study years.
+# 6. We use 2024 as the baseline for additions and value costs from 2025 through 2050.
 decarbonization_pathways <- decarbonization_pathways[Year >= 2025 & Year <= 2050]
 
-# Define CAPEX and FOM costs ranges using New England Clean Energy Connect values
-CAPEX_cost_lower <- 0.7e6 # Lower range $/MW
-CAPEX_cost_upper <- 1e6 # Upper range $/MW
-FOM_cost_lower <- 700  # Lower range $/MW per year
-FOM_cost_upper <- 1e3   # Upper range $/MW per year
+# 7. We use New England Clean Energy Connect estimates for both cost ranges.
+CAPEX_cost_lower <- 0.7e6 # We use USD per MW for construction.
+CAPEX_cost_upper <- 1e6
+FOM_cost_lower <- 700  # We use USD per MW per year for fixed O&M.
+FOM_cost_upper <- 1e3
 
-# Calculate CAPEX and FOM for each year with lower costs
+# 8. We apply the lower construction rate to added MW.
 decarbonization_pathways[, CAPEX_lower := new_capacity * CAPEX_cost_lower]
 
-# Calculate FOM for each year including NYISO and NB jurisdictions
+# 9. We apply the lower fixed O&M rate to all operating MW.
 decarbonization_pathways[, FOM_lower := total_capacity * FOM_cost_lower]
 
-# Calculate CAPEX and FOM for each year with upper costs
+# 10. We apply the upper construction rate to added MW.
 decarbonization_pathways[, CAPEX_upper := new_capacity * CAPEX_cost_upper]
 
-# Calculate FOM for each year including NYISO and NB jurisdictions
+# 11. We apply the upper fixed O&M rate to all operating MW.
 decarbonization_pathways[, FOM_upper := total_capacity * FOM_cost_upper]
 
-# Calculate NPV for CAPEX and FOM with lower costs
+# 12. We discount the lower estimates for each pathway.
 capex_npv_lower <- decarbonization_pathways[, .(NPV_CAPEX_Lower = calculate_npv(.SD, discount_rate, base_year, "CAPEX_lower")), by = Pathway]
 fom_npv_lower <- decarbonization_pathways[, .(NPV_FOM_Lower = calculate_npv(.SD, discount_rate, base_year, "FOM_lower")), by = Pathway]
 
-# Calculate NPV for CAPEX and FOM with upper costs
+# 13. We discount the upper estimates for each pathway.
 capex_npv_upper <- decarbonization_pathways[, .(NPV_CAPEX_Upper = calculate_npv(.SD, discount_rate, base_year, "CAPEX_upper")), by = Pathway]
 fom_npv_upper <- decarbonization_pathways[, .(NPV_FOM_Upper = calculate_npv(.SD, discount_rate, base_year, "FOM_upper")), by = Pathway]
 
-# Combine NPV results for lower and upper costs
+# 14. We pair capital and operating costs by pathway.
 npv_results_lower <- merge(capex_npv_lower, fom_npv_lower, by = "Pathway")
 npv_results_upper <- merge(capex_npv_upper, fom_npv_upper, by = "Pathway")
 
-# Rename columns for clarity
+# 15. We use the same column names for both cases.
 setnames(npv_results_lower, c("NPV_CAPEX_Lower", "NPV_FOM_Lower"), c("NPV_CAPEX", "NPV_FOM"))
 setnames(npv_results_upper, c("NPV_CAPEX_Upper", "NPV_FOM_Upper"), c("NPV_CAPEX", "NPV_FOM"))
 
-# Add cost type information
+# 16. We label each cost case before combining the tables.
 npv_results_lower[, Cost_Type := "Lower"]
 npv_results_upper[, Cost_Type := "Upper"]
 
-# Combine all results
+# 17. We combine the two cases and summarize costs in billions of dollars.
 npv_results <- rbind(npv_results_lower, npv_results_upper)
 
 combined_npvs_summary <- npv_results[, .(
@@ -86,5 +85,5 @@ combined_npvs_summary <- npv_results[, .(
   mean_FOM = mean(NPV_FOM, na.rm = TRUE)/1e9
 ), by = .(Pathway, Cost_Type)]
 
-# Save the NPV results to a CSV file
+# 18. We save the discounted cost bounds for Module 13.
 write.csv(npv_results, file = "__PROJECT_ROOT__/3 Total Costs/9 Total Costs Results/CAPEX_FOM_Imports.csv", row.names = FALSE)

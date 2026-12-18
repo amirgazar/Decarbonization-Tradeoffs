@@ -1,4 +1,3 @@
-# Install required libraries
 library(dplyr)
 library(readxl)
 library(ggplot2)
@@ -7,17 +6,14 @@ library(tidyverse)
 library(zoo)
 library(data.table)
 
-# MODEL SOURCE: https://www.mapc.org/our-work/expertise/clean-energy/peak-demand/
-# SAMPLE: https://peak-alerts.herokuapp.com/
+# 1. We use the Metropolitan Area Planning Council peak demand framework.
+# https://www.mapc.org/our-work/expertise/clean-energy/peak-demand/
 
-
-# Load demand data
-# Demand
-file_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "2 Generation Expansion Model/1 Demand/1 Hourly Demand/demand_data.csv")
+file_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "2 Generation Expansion Model/1 Demand/1 Hourly Demand/demand_data.csv")
 demand_data <- read.csv(file_path)
 setDT(demand_data)
 
-# Calculate dynamic thresholds for peak demand based on annual peak demand
+# 2. We classify each hour using 85% and 95% of the annual peak as the two cutoffs.
 calculate_dynamic_thresholds <- function(yearly_peak_demand) {
   thresholds <- yearly_peak_demand %>%
     mutate(
@@ -28,7 +24,6 @@ calculate_dynamic_thresholds <- function(yearly_peak_demand) {
   return(thresholds)
 }
 
-# Function to calculate peak
 calculate_peak <- function(data, thresholds) {
   data <- data %>%
     left_join(thresholds, by = "Year") %>%
@@ -42,22 +37,18 @@ calculate_peak <- function(data, thresholds) {
   return(data)
 }
 
-# Extract Year from Date
 demand_data <- demand_data %>%
   mutate(Year = year(Date))
 
-# Calculate yearly peak demand
 yearly_peak_demand <- demand_data %>%
   group_by(Year) %>%
   summarize(Peak_Demand = max(Demand))
 
-# Calculate dynamic thresholds
 thresholds <- calculate_dynamic_thresholds(yearly_peak_demand)
 
-# Calculate peak
 demand_data_peak <- calculate_peak(demand_data, thresholds)
 
-# Function to calculate daily peak demand
+# 3. We summarize the hourly classifications by date.
 calculate_daily_peak <- function(data) {
   daily_summary <- data %>%
     group_by(Date) %>%
@@ -69,37 +60,28 @@ calculate_daily_peak <- function(data) {
   return(daily_summary)
 }
 
-# Calculate daily peak demand and for the entire dataset
 daily_summary <- calculate_daily_peak(demand_data_peak)
 
-# Format the date
 daily_summary <- daily_summary %>%
   mutate(
-    Date = as.Date(Date), # Convert the Date column to Date class
+    Date = as.Date(Date),
     Day = weekdays(Date),
     Formatted_Date = format(Date, "%a %d %b")
   )
 
-
-# Print the summary table for every day
 print(daily_summary)
 
-# Save daily_summary
-# Save as CSV
-csv_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "2 Generation Expansion Model/1 Demand/1 Hourly Demand/peak_demand_data.csv")
+csv_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "2 Generation Expansion Model/1 Demand/1 Hourly Demand/peak_demand_data.csv")
 write.csv(daily_summary, file = csv_path, row.names = FALSE)
 
-
-# Create a visualization for a specific week as an example
+# 4. We plot a single week to show how the peak classifications vary within a day.
 weekly_data <- daily_summary %>%
   filter(Date >= as.Date("2050-01-23") & Date <= as.Date("2050-01-30"))
 
-# Add year to the formatted date
 weekly_data <- weekly_data %>%
   mutate(Formatted_Date = factor(paste0(format(Date, "%Y-%m-%d"), " (", weekdays(Date), ")"),
                                  levels = unique(paste0(format(Date, "%Y-%m-%d"), " (", weekdays(Date), ")")[order(Date)])))
 
-# Generate the plot
 plot <- ggplot(weekly_data, aes(x = Formatted_Date, y = Peak_Demand)) +
   geom_bar(stat = "identity", fill = ifelse(weekly_data$Peak == "LIKELY", "#FF0000",
                                             ifelse(weekly_data$Peak == "POSSIBLE", "#FFA500", "#228B22")), alpha = 1) +

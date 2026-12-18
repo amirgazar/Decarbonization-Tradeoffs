@@ -1,26 +1,22 @@
-# Load libraries
 library(data.table)
 
-# Load facilities data
-path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "2 Generation Expansion Model/2 Generation/2 Fossil Generation/1 Existing Fossil Fuels/1 Fossil Fuels Facilities Data/Fossil_Fuel_Facilities_Data.csv")
+path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "2 Generation Expansion Model/2 Generation/2 Fossil Generation/1 Existing Fossil Fuels/1 Fossil Fuels Facilities Data/Fossil_Fuel_Facilities_Data.csv")
 facilities_data_NE <- fread(path)
 setDT(facilities_data_NE)
 
-# Selecting a template facility
+# 1. We use unit 56047_1 as the source of capacity, emissions and heat input characteristics.
 template_facility_data <- facilities_data_NE[Facility_Unit.ID == "56047_1"]
 
-# We need 18 facility (3xunit in each), starting 2033, one facility comes online per year
-# Define the starting year and number of facilities
+# 2. We add one plant per year from 2033 through 2050.
 start_year <- 2033
 num_facilities <- 18
 
-# Create new facility names and corresponding years
 new_facilities <- data.table(
-  Facility_ID = paste0("NGCC", 3000:(3000 + num_facilities - 1)),  # Sequential facility names
-  Year_Online = start_year:(start_year + num_facilities - 1)  # Sequential years
+  Facility_ID = paste0("NGCC", 3000:(3000 + num_facilities - 1)),
+  Year_Online = start_year:(start_year + num_facilities - 1)
 )
 
-# Expand each facility into 3 units (Unit_ID: 1, 2, 3)
+# 3. We assign two units to each plant and set their generation limit to 85% of installed capacity.
 new_facility_units <- new_facilities[, .(
   Unit_ID = 1:2,
   Similar_Facility_Unit_ID = template_facility_data$Facility_Unit.ID,
@@ -35,10 +31,7 @@ new_facility_units <- new_facilities[, .(
   Commercial_Operation_Date = as.Date(paste0(Year_Online, "-01-01"))
 ), by = Facility_ID]
 
-# Create unique Facility_Unit IDs
 new_facility_units[, Facility_Unit.ID := paste0(Facility_ID, "_", Unit_ID)]
 
-# Save the data.table as a CSV file
-file_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "2 Generation Expansion Model/2 Generation/2 Fossil Generation/2 New Fossil Fuels/1 New Fossil Fuels Facilities Data/New_Fossil_Fuel_Facilities_Data.csv")
+file_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "2 Generation Expansion Model/2 Generation/2 Fossil Generation/2 New Fossil Fuels/1 New Fossil Fuels Facilities Data/New_Fossil_Fuel_Facilities_Data.csv")
 fwrite(new_facility_units, file_path)
-

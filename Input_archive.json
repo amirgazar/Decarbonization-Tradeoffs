@@ -1,0 +1,903 @@
+{
+  "archive": "PHASED_inputs.zip",
+  "size": 605196365,
+  "sha256": "fcc688952a1797753ef1ac542c271eded37e15a8da73b0be88d83e9da752db71",
+  "files": {
+    "2 Generation Expansion Model/1 Demand/1 Hourly Demand/demand_data.csv": {
+      "size": 6311322,
+      "sha256": "ad66ba5d9ff2afcc876ffcbd0158b9edb9c3811fcc739f23166b5ae74c8d3930"
+    },
+    "2 Generation Expansion Model/2 Generation/1 Clean Generation/1 Wind and Solar/1 Wind and Solar CF/ISONE_joint_renewable_CF_2000-2023_EPT.csv": {
+      "size": 9471288,
+      "sha256": "97af214297be9f238fe2302b999f00c584867c98002a826269c41b58c89fcde9"
+    },
+    "2 Generation Expansion Model/2 Generation/2 Fossil Generation/1 Existing Fossil Fuels/2 Fossil Fuels Generation and Emissions/Fossil_Fuel_hr_maxmin.csv": {
+      "size": 11399443,
+      "sha256": "e7671829ac5973afc801f9e2d328ed2ff148c14989a7537e36e4deeaa639550a"
+    },
+    "2 Generation Expansion Model/5 Dispatch Curve/Local/Fossil_Fuel_Generation_Emissions.csv": {
+      "size": 293446165,
+      "sha256": "4de1ed885381a482f803e7a23a871c4f0d46a5f731ecf4a7cd084427d7191503"
+    },
+    "2 Generation Expansion Model/5 Dispatch Curve/Local/Hourly_Installed_Capacity.csv": {
+      "size": 166874587,
+      "sha256": "3c04c1365dd8f116143d6a115cfdcfa6b963dfcb42d872849c70f5cabb6292a0"
+    },
+    "4 External Data/AP3 Model/air_emissions_above250_below500.csv": {
+      "size": 145478,
+      "sha256": "d5442ed6b20852f92a1853a8d8758e23a7c1971e347fdc47e96335f9e968b410"
+    },
+    "4 External Data/AP3 Model/air_emissions_above500.csv": {
+      "size": 42421,
+      "sha256": "02b6b83b7e631e5234d252961214974fb683929b19447ea7c21b1afc16443012"
+    },
+    "4 External Data/AP3 Model/air_emissions_below250.csv": {
+      "size": 146667,
+      "sha256": "85e3c2bd85b84a6a86496ff1bd6a26561b28b3e0c5f22f19bdd0ec14ffb45b51"
+    },
+    "4 External Data/ISO-NE Daily Imports/daily_capacity_status.xlsx": {
+      "size": 1098678,
+      "sha256": "11b3215d8dfd6a1bd5b05b4deee2cb2ea8da96331de48f19e29ee14b1fb9a66c"
+    },
+    "4 External Data/Massachusetts 2050 Decarbonization Roadmap Study/Massachusetts Workbook of Energy Modeling Results 2024.xlsx": {
+      "size": 17645423,
+      "sha256": "52379099398ec8c641139c20e7937be00c1e94630b34cf6a160c55ae6a25d69b"
+    },
+    "4 External Data/Massachusetts 2050 Decarbonization Roadmap Study/Massachusetts Workbook of Energy Modeling Results 2024_modified.xlsx": {
+      "size": 17669142,
+      "sha256": "c1ab27cf2460f1ad37dd2fc0ef4b1b4a077c84fbedbb84c88800423380ea23c4"
+    },
+    "4 External Data/NREL ATB/2024-ATBe.csv": {
+      "size": 102696929,
+      "sha256": "567dde9d85caa759bc3f2e42c9aa14a5f85e471ca4133ccc522e7a92e020297a"
+    },
+    "4 External Data/NREL ATB/ATB_2021_Fuel_Costs_Fossil.xlsx": {
+      "size": 20157,
+      "sha256": "e7149955d26fc8ca60f84805894418830295255c0e50278e1171b35c9d9169f7"
+    },
+    "4 External Data/ORNL LandScan/conus_day_metadata.xml": {
+      "size": 28381,
+      "sha256": "16ef9de5cfaab285229722aeb200191ca81c95b2fdea9f15a3f7ccdfed454eaa"
+    },
+    "4 External Data/ORNL LandScan/landscan-usa-2021-day/landscan-usa-2021-conus-day.tif": {
+      "size": 66711387,
+      "sha256": "45710edff9f379aeebdd1087dac48510d04f6f5fc8d147543cc7ed02e672ecc1"
+    },
+    "4 External Data/ORNL LandScan/lsusa_2021.ris": {
+      "size": 876,
+      "sha256": "68f78c201d9151f109590613c4aa9c7e5d9765853693729fd13399a91cc6dfce"
+    },
+    "4 External Data/U.S. Census Geo Data/New_England_county_boundaries.json": {
+      "size": 134887,
+      "sha256": "d575fab74d6db9b11308927d2c9c302039d6f2e2210190ee8cb53cb79e227dbd"
+    },
+    "4 External Data/U.S. EIA 860/eia8602023/3_1_Generator_Y2023.xlsx": {
+      "size": 10296046,
+      "sha256": "f46e55b67fb4e6c653d129d32fd58f4540d737f50b83d4bcfbdcc54fb2aba669"
+    },
+    "4 External Data/U.S. EIA 860/eia8602023/6_2_EnviroEquip_Y2023.xlsx": {
+      "size": 2838264,
+      "sha256": "bf1d8ef132cbf7166e3f077da0e7d61c736319115ac1071958d527637dccd80c"
+    },
+    "4 External Data/U.S. EIA 923/f923_2023/EIA923_Schedule_8_Annual_Envir_Infor_2023_Final.xlsx": {
+      "size": 2702475,
+      "sha256": "2725d2844502e9ee17a9580c0a4c65e327f50b750d41ae77a47ac1b5ef56ab11"
+    },
+    "4 External Data/U.S. EIA AEO 2023/AEO 2023 U.S. EIA noIRA.xlsx": {
+      "size": 35611,
+      "sha256": "1461684b7430772e4289563df4a22857df92853030043951dfe8cf7486c833a9"
+    },
+    "4 External Data/U.S. EIA AEO 2023/noIRA parthway D based on B1.xlsx": {
+      "size": 18478,
+      "sha256": "c121bf59378ca86681f46b38e40526f9d5fd25e1ac4e4cda1d525c30b81e7a61"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2013.parquet": {
+      "size": 7993236,
+      "sha256": "4c7744422c147c887b95d584aa640719aac0b5dd0de14cba4506d5102505e174"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2014.parquet": {
+      "size": 8414808,
+      "sha256": "1bb6dd506568b2ee92f1fb46973c4b4aee4e5da275105a6b3e754041433fbb80"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2015.parquet": {
+      "size": 8407262,
+      "sha256": "85c6467d2f43a1228a49541566813eabb6ff8cd28e3fcd5d252de8da9b130355"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2016.parquet": {
+      "size": 7560058,
+      "sha256": "a83864b69ece2e8b2f1c1e7d8d8d0c37503b31d0ba050257e72362a2c5910743"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2017.parquet": {
+      "size": 7197906,
+      "sha256": "510aea208ad15a3abf7abe2b2ecc65a2450bd0e2d8cc308516d9b8a5d643a8ce"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2018.parquet": {
+      "size": 7207530,
+      "sha256": "7b86e4e0f1a5c91ea63228ed6527609be2ff6d7e290fdcddef262e44c2903830"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2019.parquet": {
+      "size": 6962152,
+      "sha256": "eca5688d881bde3000ee268f8d5cc295ddced2888bde9b4a99eac438a3708c4b"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2020.parquet": {
+      "size": 7441457,
+      "sha256": "2c3d375dfa20f57ff7de92a12dce36b75ec392e4268b556cbeb6010f0e91aba1"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2021.parquet": {
+      "size": 7561295,
+      "sha256": "ee6478a82cdd65c94a4ad152624116337da3d1a2ec8acca6391ffb696b4c71f8"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2022.parquet": {
+      "size": 7540116,
+      "sha256": "9733096ce12a3c8a923dc73c835d9b22ba61c7d8ed1045a6227c6f18d92094f0"
+    },
+    "4 External Data/U.S. EPA CAMPD/CA/Yearly/Hourly_Emissions_CA_2023.parquet": {
+      "size": 6960177,
+      "sha256": "bf3e5202a049967232f1aa602f9e7d57e47e9a17eace492f96c0d3fab1fb8264"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Facilities_Data_CT.parquet": {
+      "size": 31340,
+      "sha256": "549904cf61be626e748a826d2f40c65e1dc7abe622788e276fac427b4d5e9566"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_1997.parquet": {
+      "size": 2134283,
+      "sha256": "f762a7c33ea0b28827880fd26281e7303330ebcd34d64d55ded1d0aa8e2067f4"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_1998.parquet": {
+      "size": 1941147,
+      "sha256": "c0e9a6f3d8cc41d8e288eabe7449c2bd31a119eb8ffedb900ca9ca4db4c86852"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_1999.parquet": {
+      "size": 2007085,
+      "sha256": "245a7cd58749c279349d3758534a64e99b2f59834f19022fbe41f60f2d5a45dc"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2000.parquet": {
+      "size": 2025025,
+      "sha256": "fb2efdb443f3c6743531b221cbeb09a5613313816cff2e76f753cecf5e0fe313"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2001.parquet": {
+      "size": 1799295,
+      "sha256": "d6eb5cf12d501a191673f3c2b556b20067cae8f424570aedad74dd6990c91070"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2002.parquet": {
+      "size": 1694162,
+      "sha256": "4405eaf8c43a6579d987d7ec36d2403123936292f180caa4016da9b6e92c8ca7"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2003.parquet": {
+      "size": 1474137,
+      "sha256": "cb50bf937edc95987e342ffc9e2e9a62f60e8c7fa701d11faedc0c5c8237c340"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2004.parquet": {
+      "size": 1421412,
+      "sha256": "735b48bf0d5ab4c3b4ab4ef68a7fd2f99f1458268ba3bf963149907538ef403e"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2005.parquet": {
+      "size": 1635441,
+      "sha256": "1fff534388443535320838b507ae0c05059554c588b734034a9f83123970a521"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2006.parquet": {
+      "size": 1629264,
+      "sha256": "42f75a0c7d1432ca853a69213baf1e388d49231e2a8bb434526fbc4c0fede567"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2007.parquet": {
+      "size": 1580319,
+      "sha256": "6388be7902c50fb18ad29e25b4a746c51905bd131c220ebf3a19c7dbcd0d1bd9"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2008.parquet": {
+      "size": 1368268,
+      "sha256": "b1fa50796990cf3ecb963bec67020b222854cd23958ab10d7197176609ecb613"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2009.parquet": {
+      "size": 1278588,
+      "sha256": "6c65d49a7d42fd938019d00af8339644b9cdcea0f770db658d5591ddca54d386"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2010.parquet": {
+      "size": 1521033,
+      "sha256": "1b3808a8158af525be90b408c3b4b121a46f22c810a45f32b8f571ef15b26331"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2011.parquet": {
+      "size": 1204726,
+      "sha256": "f24721e794c3fae4e79e164dd13774bb6acc78e1df2f4ce09793e4325f68d8bd"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2012.parquet": {
+      "size": 1076754,
+      "sha256": "ed02c4c17074c8307cb507fd2b59681c613406f38a408ea6208b025498fd6bf5"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2013.parquet": {
+      "size": 1134297,
+      "sha256": "8a91ecba44e7c32ada0fbbb15615339964055eac9a0101a5a263e4991b9764a1"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2014.parquet": {
+      "size": 981612,
+      "sha256": "5c3cf867af7e0dc3d89ac52bac8070f0cd6cd5e4e598bfbebac0d81fa7914c18"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2015.parquet": {
+      "size": 1068672,
+      "sha256": "2b15f30898f3432dc400417cd5a3879c7443e22e18e72043ceb725dd748b1cce"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2016.parquet": {
+      "size": 1036972,
+      "sha256": "7fa8b410341a234757f2fb94713b94a76e6dc4859d3b95dab79da76b0f778eb5"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2017.parquet": {
+      "size": 977207,
+      "sha256": "c8d4b6b38234354728f203e6b92890f6ea5310cce5c3f973f5972e32f5283267"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2018.parquet": {
+      "size": 1153044,
+      "sha256": "ea24d6e8e2c71c67a76807b367b1c1fcba196c22bca42b9c5e996364454cc46a"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2019.parquet": {
+      "size": 1026510,
+      "sha256": "985d4af4a261d813a900be10ac10e57cfca0f0b173f46117eeb9a814ade40d47"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2020.parquet": {
+      "size": 1134923,
+      "sha256": "a13cc7c78a75c8ac2567d7e27620ffcfa00fb662657c4fc12b7bdcd4fffd9734"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2021.parquet": {
+      "size": 1149399,
+      "sha256": "fb164db81a1d0b58ae619facf6a23f90e799e14f1c6868fb8a5b5dcbbdb8bc93"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2022.parquet": {
+      "size": 1146904,
+      "sha256": "aec4baaadd2ba05e92aa7e78a95792fab4f26293c0af4634c7a999ccaed1af57"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2023.parquet": {
+      "size": 1181875,
+      "sha256": "5db6862e8a671c731fbedacaec62cc3d6c51bdba05ce53ddce16585531b2404b"
+    },
+    "4 External Data/U.S. EPA CAMPD/CT/Yearly/Hourly_Emissions_CT_2024.parquet": {
+      "size": 1085922,
+      "sha256": "b98a3686915866511ffee1f4683cedce86e478b98047a89ef810ef5ebff26bb0"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Facilities_Data_MA.parquet": {
+      "size": 37344,
+      "sha256": "0cdf0186418ce71020abe2790eca33a9e866d68359fa2aeb75a908807d6c6f52"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_1995.parquet": {
+      "size": 1136102,
+      "sha256": "fcf53da2a8fcb2dfc9611584aa4954131d62fbbc623969333ac28bc9e7913d20"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_1996.parquet": {
+      "size": 341516,
+      "sha256": "00b225249cb31d049f310c47822483f6dee53b16b7c1e4e3a153bcd91f42ea1e"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_1997.parquet": {
+      "size": 3025701,
+      "sha256": "6ce045c72b9d7ab54d8af330066ce05bf45118935f42d04dec72b57cadb54772"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_1998.parquet": {
+      "size": 3084251,
+      "sha256": "475c3ed8969949eae29637279352edd7451e2a39e94b818170aede91520a9d19"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_1999.parquet": {
+      "size": 3524035,
+      "sha256": "f4a103de03dcf1ef08bb0e13dc26a17c0acbda2cbf8fce73e9600539b755fdc6"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2000.parquet": {
+      "size": 3568588,
+      "sha256": "eb40e2116ba1922d80c2b9eddab81239cb7001e413803ae64965f778dc82674b"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2001.parquet": {
+      "size": 3565272,
+      "sha256": "77a5007eaeffb9f5f1d7d4f08f0f377c13acdf4219bcac5da579223ab091204b"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2002.parquet": {
+      "size": 3687365,
+      "sha256": "bea94c4cbdeb266971a319aa9d559a333b26b8109695df9a371ee279f8247bbd"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2003.parquet": {
+      "size": 3368128,
+      "sha256": "bac75c0c09bcc2b295f3feb4fb6c6ac5dd073152a32796ee014838411934c132"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2004.parquet": {
+      "size": 3151655,
+      "sha256": "37bb56e489054c89c8f688be92e133a768270466d6d2c5228b672e2df536fe01"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2005.parquet": {
+      "size": 3201692,
+      "sha256": "aa5e933d5e0098d18c070cbcb851dd2f30361652ce5413f2458fffc72a88e9ab"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2006.parquet": {
+      "size": 2912842,
+      "sha256": "9fb9999688d6c647cb5030d952a490f20e54642202e59c131c21deb6c08eaeff"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2007.parquet": {
+      "size": 2835444,
+      "sha256": "3c47598a14b3b4a060ce6026dddb4df8e2d1be3bd36306cf6e35b592f8b6b8a1"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2008.parquet": {
+      "size": 2567969,
+      "sha256": "f0b2dc4720e353a7261d87867b0e72612ed1fdc272f73845d717f02aa84eb3d9"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2009.parquet": {
+      "size": 2334995,
+      "sha256": "f9bbbde57e9ae82472b1de1c2e3509bd1078a5305cd0f0c2e2a24b16580b8161"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2010.parquet": {
+      "size": 2630735,
+      "sha256": "5af6f64c1511a68171e56265d4c18d4007f4da5d5e8a2f78cf02c3e09e4e0c5a"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2011.parquet": {
+      "size": 2325975,
+      "sha256": "f6db61aa58f62670037760b18af27bd9327d68988a4bc46b176230ba45cd80eb"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2012.parquet": {
+      "size": 2109528,
+      "sha256": "c2dd561704a84795dab82c0118162338f5846ab55c09dd9eb148daa795bfa624"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2013.parquet": {
+      "size": 2075867,
+      "sha256": "78218a057dc9bd71210dc92898775aa8c525dbb0613e8c348ecc286b48ecc34a"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2014.parquet": {
+      "size": 1933700,
+      "sha256": "a819871a2901e991c41b4fd3a740518f55781c82b37bcb411348d7ab3f8b462d"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2015.parquet": {
+      "size": 1951823,
+      "sha256": "34f55f55a546210b38fc8c365605424b00e5463ebc6e1c317ced4553fb25cfbf"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2016.parquet": {
+      "size": 1866302,
+      "sha256": "18e9a90370137844793c5f52891d48adc40568c34a66674f6d82dbe81fec80bf"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2017.parquet": {
+      "size": 1772023,
+      "sha256": "f27fabbd3dfd0413c8f6e837460c64586358057605f490d5d728e2e942c037d6"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2018.parquet": {
+      "size": 1534901,
+      "sha256": "06956fcd0e55485bc208d5adc3103cc03018605c26b65f200329c416d045a66e"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2019.parquet": {
+      "size": 1233582,
+      "sha256": "00006fbd3ec751edc022bf19750fb8322e5127c3687eabcee21ccac31d536cfd"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2020.parquet": {
+      "size": 1169366,
+      "sha256": "679481617e98dda774255d8a710ead66e311cb019aca65b46429f6fe959dc040"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2021.parquet": {
+      "size": 1196482,
+      "sha256": "031c4defa8dba2d3034bd882e0bcef5b46a66b967d977d33b6ca90d60a760974"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2022.parquet": {
+      "size": 1307433,
+      "sha256": "3ce71289c970d4bac40760cd8891e8bc8478342d80a08478b4643631059198da"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2023.parquet": {
+      "size": 1136590,
+      "sha256": "84507cfc9ea8343dbef581f316d246dd1302c4b997c847aa767c4c0a9c988258"
+    },
+    "4 External Data/U.S. EPA CAMPD/MA/Yearly/Hourly_Emissions_MA_2024.parquet": {
+      "size": 501,
+      "sha256": "e06f8bdb35c23c8083cea3dfff473be8a855106a35b01a28a8999503711c3152"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Facilities_Data_ME.parquet": {
+      "size": 17331,
+      "sha256": "edaad3c10296aee4d8d50b082d42ea9b98904a821188a9e3c98d9e8fbf7a4aaf"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_1997.parquet": {
+      "size": 429749,
+      "sha256": "618ac5cc901b7e67a4357bbc3ea1ba74549bccf74f4976479b3b22384018413c"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_1998.parquet": {
+      "size": 467966,
+      "sha256": "7195addd16af428fd70af3c9f214a827a7d793edc3d7125c3c5994d2c66f1422"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_1999.parquet": {
+      "size": 601090,
+      "sha256": "fe618edeb3660b21deb0df518f5c420e99dca98e16b6268adde3e9970b99b59f"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2000.parquet": {
+      "size": 755755,
+      "sha256": "212228dea9738a0cdedcfb5b1d8f7df34543cf692dc08fa619a01eb1c68383e0"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2001.parquet": {
+      "size": 1007011,
+      "sha256": "9119e1983aad53417ed6bc1b41e1af63c54d11537a1bf1bde1c25506337c31bc"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2002.parquet": {
+      "size": 933088,
+      "sha256": "5a79a3310e7e41cb7b873743b16d1b7945c47c93838e3b5ad46b81325cec5afa"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2003.parquet": {
+      "size": 1013056,
+      "sha256": "6f174c4488d80ffd77fb34973aa12e45382435fa3a928f3b6a1b0785a332db0e"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2004.parquet": {
+      "size": 898808,
+      "sha256": "a8bb0ec300ccfc4ce7c0e80263e9eb534ca96bdd4bce7da5ceb8b652bd0f0e99"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2005.parquet": {
+      "size": 783521,
+      "sha256": "2bb567959c63ac08697a363cf3c90db1485935abdbdba649da610f65351b6e96"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2006.parquet": {
+      "size": 581826,
+      "sha256": "16c489975fa1bfbe8c5654ba1007d9e54aa39bad2438d2a7dff4ee906656a6f6"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2007.parquet": {
+      "size": 765051,
+      "sha256": "694af9b4dbd6da1cbd37f4bc2e81adff393ad6e32799ee08657485ec2b2c5a6f"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2008.parquet": {
+      "size": 813211,
+      "sha256": "fc77fe34e6e09057638983808a42dfe4c87dc16fada2c0c64a3927af2a0bdad5"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2009.parquet": {
+      "size": 679506,
+      "sha256": "84065ef17227bebbe4f7ecb84ea18220f46d7b77074cceb56bdbcbb16b946bc9"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2010.parquet": {
+      "size": 779921,
+      "sha256": "443c978d03774cd2856743a3466cc9692d6d8d93166f49242601dd5b3fd19e5e"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2011.parquet": {
+      "size": 663758,
+      "sha256": "1a9e1944e0ef12110971ed22154ac3e6f1aa32cb9b761e46eb4934dddfaf3ac6"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2012.parquet": {
+      "size": 615228,
+      "sha256": "dc5982b9901b20c087bf60b49ef93847371b2cc7e486a3765ae3b31daf32262e"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2013.parquet": {
+      "size": 578033,
+      "sha256": "f05b09ddb50c710da483bf6c9276420313464f4bc255acbbcd48f917eee2090a"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2014.parquet": {
+      "size": 546044,
+      "sha256": "0b4255f4ea12674024d9f8dcf838dda7c5f9536eaf5341bbf71fc0604f06d3ab"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2015.parquet": {
+      "size": 489834,
+      "sha256": "2f9d11b952a8856aa26cbda1a15658c69c4cd161029e9137d6608bf2c885cb0c"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2016.parquet": {
+      "size": 415051,
+      "sha256": "7bd373341969ba30fc5d97e6284e41b788c6b49b3d5152e6d5964459f55e8241"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2017.parquet": {
+      "size": 336869,
+      "sha256": "c349e0844b3bc4d0975ed01d4fa074de183caa05eaeff54c0818d23fe658e8ca"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2018.parquet": {
+      "size": 383946,
+      "sha256": "5513d1b3f13fc6eb0c65c187cb31cfbc5787822b6c4190140c9c809d02353278"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2019.parquet": {
+      "size": 282493,
+      "sha256": "ea081eea4fe9adc5fcf47e8b772dcb8de8bd6a1afc7ca318c5da45200c54cba2"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2020.parquet": {
+      "size": 278835,
+      "sha256": "4b493e3f7ca99ca6d59bceec5f119f94485b0368d33a5ae9dd434bdb9d139189"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2021.parquet": {
+      "size": 371976,
+      "sha256": "e3fbd252f711c11a347f9cac8ea553a9d58f7031e2bac16c186cd4820963643f"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2022.parquet": {
+      "size": 441059,
+      "sha256": "24ae18fa7250ca96981c4813659c2a4f67b9a917314c308999766430c227b1b3"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2023.parquet": {
+      "size": 327961,
+      "sha256": "d60d57ed678b0115ce8de395f8883d945b480d2bf52372129fa53aa3c9f872ba"
+    },
+    "4 External Data/U.S. EPA CAMPD/ME/Yearly/Hourly_Emissions_ME_2024.parquet": {
+      "size": 344460,
+      "sha256": "ed46c5f5d61732fe9beed3450778ed3b753559bfec79edaf20e91da3187238c6"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Facilities_Data_NH.parquet": {
+      "size": 16819,
+      "sha256": "3d019a02570b6014a5bc610f227fe72fbded53df178e47bcfcdb98f2f5afa55b"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_1995.parquet": {
+      "size": 515724,
+      "sha256": "32c62ec735fea29a3302b1a91e0ef9b18bd720fe6f732d08e53edce9de54252d"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_1996.parquet": {
+      "size": 472416,
+      "sha256": "908988107568ee63984c984753c48bd97a93396c3336a4d7668ceb79c6c4898f"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_1997.parquet": {
+      "size": 1006104,
+      "sha256": "d6129da743e90f8c11a3b049ad4f2299f2affd837d858cb9c0cc20d8b9256630"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_1998.parquet": {
+      "size": 963250,
+      "sha256": "5dc43537e95806e10b160f8093563f2b9ffa030c76c8f699155573b7aec726a8"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_1999.parquet": {
+      "size": 760395,
+      "sha256": "3e8af7e94241971bbffaf8e5d850ad0f87d55b75745ec499fac485817f7d4481"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2000.parquet": {
+      "size": 687467,
+      "sha256": "9ed6d36dabf4730c10b964f61d37369beca8597e8a4e3a2235f091d2418bb993"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2001.parquet": {
+      "size": 683728,
+      "sha256": "f0913059abf7ada2c8459dc977f6bd520d90a21178b4eda911a16008fdea4e18"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2002.parquet": {
+      "size": 795303,
+      "sha256": "5952f718515bc51b5bd9e8c1bc524e8185643f863105ea9123a0e2a54216910c"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2003.parquet": {
+      "size": 963109,
+      "sha256": "bbd50c05e317b1f7ab1b83681b77b1d9a82ccd1dbd4799d2b02ee1968402f6ba"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2004.parquet": {
+      "size": 1026870,
+      "sha256": "feac0fb79b23f02e324cd2ff9de25c7b546a8cd9cb5d09400f7bca30b80789b3"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2005.parquet": {
+      "size": 1043866,
+      "sha256": "14daeef48a0a2547ff84b6a0139af9059174f8d3dad9b85b9425c1ce82d995e3"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2006.parquet": {
+      "size": 881856,
+      "sha256": "bfb1c2a5d546f27bb0cd0d353e254ff665ee4f9deb01886e6821a3f5cc50c823"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2007.parquet": {
+      "size": 886603,
+      "sha256": "aa71a6a247441ead2bb373999db9b89dab3c5f24b577e7c880d679e415c1fbf3"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2008.parquet": {
+      "size": 925355,
+      "sha256": "45be58b5808124c2ace9cb5d6067e0ffbdf23bb91cf8a5c579240d7fa8adfb46"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2009.parquet": {
+      "size": 863580,
+      "sha256": "e7d776bad2549707f133bf54582973e9bf6d229a0a4304e27933408a34f49066"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2010.parquet": {
+      "size": 900868,
+      "sha256": "0a1637410d59231b625a97b686caa62acf9b54246efd5eeb5ce91061c84ac5df"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2011.parquet": {
+      "size": 501,
+      "sha256": "e06f8bdb35c23c8083cea3dfff473be8a855106a35b01a28a8999503711c3152"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2012.parquet": {
+      "size": 685217,
+      "sha256": "fccf4be2e20c80f2162d10e5b3bbcf0785aaf0ac9b091e1f8cb8a1cb65eae212"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2013.parquet": {
+      "size": 656050,
+      "sha256": "cc9816eea98962d557d11c2941830d74f5eb98f717b9bc45d73b794e21202a70"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2014.parquet": {
+      "size": 686490,
+      "sha256": "0a904f0b8f476de5670c9b9489305e3a5aeed93da91332deed5919ed696c4e8e"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2015.parquet": {
+      "size": 743793,
+      "sha256": "a83fd07ecd65ded5e1def79022af01a40bb407552ed0a6ad9a82622364040c8e"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2016.parquet": {
+      "size": 595703,
+      "sha256": "e1e3ab10062b83f806d9ca3631ccd9e7b62510dcc6abeab9e73f954ca4de8fec"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2017.parquet": {
+      "size": 515735,
+      "sha256": "19f2e72e3d1edd672f942f6aac15cc447cdc891524a9b88fe010aa335ce80f0c"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2018.parquet": {
+      "size": 587767,
+      "sha256": "e36e4117e6b57aaf745bffe1576b81b2610d2fd9b7b8fe3726d03b64ea962166"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2019.parquet": {
+      "size": 472965,
+      "sha256": "b9494758c0e2aa870fac691694e99bf71238637ad3d317d85b57ce648eaf5783"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2020.parquet": {
+      "size": 369342,
+      "sha256": "1752d731cd6029f3509620059a00e2f6e49a6fe293e418481afa41fadd9181f2"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2021.parquet": {
+      "size": 396110,
+      "sha256": "59460fe77c83cdbb501b67a3aed218415eb88ec5459a7960a6da00c379ade3e7"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2022.parquet": {
+      "size": 429955,
+      "sha256": "b68af706844ca13590d10a6cfd5e2b40b0428b558a78433b2fa55b07933877a3"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2023.parquet": {
+      "size": 372094,
+      "sha256": "5a15bbef08b45a0fd7c187d2c223feca7cc1b53ab16a116471f23c28228ca7e7"
+    },
+    "4 External Data/U.S. EPA CAMPD/NH/Yearly/Hourly_Emissions_NH_2024.parquet": {
+      "size": 343011,
+      "sha256": "d567a3081391b31cb9ce1a3db764d8b906ec41e745fc8eac22df0ad1f1a68133"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Facilities_Data_RI.parquet": {
+      "size": 16124,
+      "sha256": "59be0581e4c6dccca79538560c0719d01642b7726ddbf0e6b7fca988a7e567ec"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_1997.parquet": {
+      "size": 254716,
+      "sha256": "cfe579fc573d63d4367eee7049e1cc1d6a6282cda2ce25a604d521547064ca34"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_1998.parquet": {
+      "size": 260272,
+      "sha256": "00582e410ca90aabfdeecaf504d4c0d3e173f1a88d78888aa0b6ed6453057736"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_1999.parquet": {
+      "size": 422886,
+      "sha256": "02decba7df7b567313010d7841ed31da6085ba682cbba171edb70499ab287cb5"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2000.parquet": {
+      "size": 491341,
+      "sha256": "7da585d954f1100a14337f40c037b5bd205ef0b47b6088cbc6c0aceb6ca702eb"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2001.parquet": {
+      "size": 508504,
+      "sha256": "f527a37d677da880a95c7982dde7a7cfcab740f53a0363373540ba5df09c7aa9"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2002.parquet": {
+      "size": 508885,
+      "sha256": "834b674cce925c942b40259b2b07f5c67222c4543230ff2d8e6798960aef10f8"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2003.parquet": {
+      "size": 479040,
+      "sha256": "596945aaa3ee80cc6e3e8a4639bc750cfc5eb69966760074e2cb1d5c65d6a0fd"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2004.parquet": {
+      "size": 390745,
+      "sha256": "f6952a7f01a4159ac1556b10e45cac089be47458caa45f34c4aed3c73240c5a0"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2005.parquet": {
+      "size": 446337,
+      "sha256": "a793da8280aa854366dd74ccba82bf4e7607231c69622eff4af48dae19506c55"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2006.parquet": {
+      "size": 450977,
+      "sha256": "e19406ed0237655fb3df82b72f5f96f0a24b2490f398a46aa52310298634ccb5"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2007.parquet": {
+      "size": 496477,
+      "sha256": "cd1cc139dc6d02b78207ed5c615c9847e982e401d27ced6d34e9f743e9bccb58"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2008.parquet": {
+      "size": 566106,
+      "sha256": "597622993a16a78f40429be06899eed7ab61626eb230e9600c903b393227f5af"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2009.parquet": {
+      "size": 564244,
+      "sha256": "b824e313650f6e021001e7be49e750ba41bfb4e6a41f1411f9add6891002b709"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2010.parquet": {
+      "size": 575908,
+      "sha256": "934fa0d45cd7aeeb3b3c82efc4c2eda6711b6487635b08bac5b9cabbbade27db"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2011.parquet": {
+      "size": 640758,
+      "sha256": "390805e7428dc5ad0781dd9f00d6d4726a661f2ca9b52c72e979df350b2c744e"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2012.parquet": {
+      "size": 625969,
+      "sha256": "c79f91a7d23ca8d0875d044e2b80d46a2c2c8c8cb70cee3e9fc510dab3b6a077"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2013.parquet": {
+      "size": 560357,
+      "sha256": "7409b69e9929cf99c3a116dabc83c25ed1327a5b8a63e1ac4633f405d03ebdcc"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2014.parquet": {
+      "size": 557041,
+      "sha256": "2a865b2693ee08cefcffe69188171492c3e937a797d4230f9f28f63e702b5870"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2015.parquet": {
+      "size": 571242,
+      "sha256": "7ca49bc6f4af8b81c29ec28e7b2bb20a06312a560e6e6ab5cd466d3b87937612"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2016.parquet": {
+      "size": 511438,
+      "sha256": "41b7a60abecd93dff1acaca42f146d0adf03b0658c329db7d4dcf5a0584adfea"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2017.parquet": {
+      "size": 556360,
+      "sha256": "003eceb5e205b1d95efd03c8ef7500f638b3c64435da4e896df4d822a230c463"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2018.parquet": {
+      "size": 598843,
+      "sha256": "edf464bf2d115aad20778c6c51c1eb4a8decd2fa08d12c4e8232a70fdaa8a07c"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2019.parquet": {
+      "size": 549985,
+      "sha256": "fb48bb1c7f843b1e8a204e3291c3f6e8762cab381c86513e579a0c84c244c08f"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2020.parquet": {
+      "size": 585843,
+      "sha256": "aa695c3bb6ee1ba356a2ccb8d21e2dceea2c02f59033362eadf0e02427e9dcc4"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2021.parquet": {
+      "size": 589713,
+      "sha256": "940d5dfc03c740745324992ec24e7d61735c30f2bec801d2e325b90e03151054"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2022.parquet": {
+      "size": 540104,
+      "sha256": "9e3f24dc9ffc86ea7923b3f8115f393975e180b33466a52af36f2328f5772abb"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2023.parquet": {
+      "size": 588973,
+      "sha256": "82fdfbba3931af6ed3f6e82050c3e80140daf9b88d1fb2272c55b4f2b42a25b1"
+    },
+    "4 External Data/U.S. EPA CAMPD/RI/Yearly/Hourly_Emissions_RI_2024.parquet": {
+      "size": 558542,
+      "sha256": "a1ee63ce1280b6ea3c96b8d83e7b576615e154c8a97b01c9f472eb227363e284"
+    },
+    "4 External Data/U.S. EPA CAMPD/States Historical and Simulated Data/CT/Hourly_Emissions_CT_Clean.rds": {
+      "size": 12552503,
+      "sha256": "d7e26e3ec285812432cfe633e09414c05601a3260b16249d1c7a5ee0bd84f473"
+    },
+    "4 External Data/U.S. EPA CAMPD/States Historical and Simulated Data/MA/Hourly_Emissions_MA_Clean.rds": {
+      "size": 14888540,
+      "sha256": "ed5a0c8a09dbf59a4428e4a4c9652dfff59791fe08f52674292480253810b015"
+    },
+    "4 External Data/U.S. EPA CAMPD/States Historical and Simulated Data/ME/Hourly_Emissions_ME_Clean.rds": {
+      "size": 3952570,
+      "sha256": "0d022ecff7d83d05e0c0369a4a71d1490a70ec74b63d78be20a93707584b6c8a"
+    },
+    "4 External Data/U.S. EPA CAMPD/States Historical and Simulated Data/NH/Hourly_Emissions_NH_Clean.rds": {
+      "size": 5515609,
+      "sha256": "f2f63bc772a3dea70f52949282c190c0576255cf8a84317a18e0c1bcb8694d94"
+    },
+    "4 External Data/U.S. EPA CAMPD/States Historical and Simulated Data/RI/Hourly_Emissions_RI_Clean.rds": {
+      "size": 6689285,
+      "sha256": "eba97cd55bfde6832e6dca77147bd38b99bec2ddb1eb0119433ce1009394b692"
+    },
+    "4 External Data/U.S. EPA CAMPD/States Historical and Simulated Data/USA/Facilities_Data_USA.csv": {
+      "size": 2997329,
+      "sha256": "df9788becf12ba8a539937464c1883dc2aa102c1073835af0c3bd5ac5d4fa042"
+    },
+    "4 External Data/U.S. EPA CAMPD/States Historical and Simulated Data/VT/Hourly_Emissions_VT_Clean.rds": {
+      "size": 885598,
+      "sha256": "03942285ba21ae30c7ad208c5df99b54626e58327cce37c55124e43f04606e70"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Facilities_Data_VT.parquet": {
+      "size": 11838,
+      "sha256": "4504296f54d0136a7663fd997db1e6ec5445f885f56e6426d61d278be5148f19"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_1997.parquet": {
+      "size": 99235,
+      "sha256": "8fd8898812211bf3d0d811e046bb703afa55db71c7198f3fd958ff1b7e8fecac"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_1998.parquet": {
+      "size": 101659,
+      "sha256": "5d1a913342ef9eb40ec08eb20dbf208cb1a46ae0eb03ff3ebac70ed8ceecc89e"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_1999.parquet": {
+      "size": 110666,
+      "sha256": "899d50436bcc9eaa911cda58d5754dec2289a7ab5ca6615df3529cf639bbb4c2"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2000.parquet": {
+      "size": 139738,
+      "sha256": "080f108684f3dd96fed1bbd1c708c09848cc94abc55bb3e134982a8f030ccad2"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2001.parquet": {
+      "size": 109983,
+      "sha256": "0227f99fbd2f824835551845828cb7fdd9b0135924e1a2a62aa646a511be54a7"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2002.parquet": {
+      "size": 108401,
+      "sha256": "f1d585e0aab276b18e4aed3cf4d7215c0f4302d087bf6ca26143458a359071a5"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2003.parquet": {
+      "size": 127305,
+      "sha256": "2d6dd4a9bcf08fe86c8c88b084cf760969ec71c647e85df4d0b645eed8ec7233"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2004.parquet": {
+      "size": 126819,
+      "sha256": "8c0e0c4d26ae79339ae63748424b31b4a030877d1ca11ab0e310a374f06ada55"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2005.parquet": {
+      "size": 121426,
+      "sha256": "7c1bd086935447d016a86b5186f51531af5afa4f55d7418370a03d1ffbf88de4"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2006.parquet": {
+      "size": 128613,
+      "sha256": "2343f948e8dc8025ba3810e12b05423fa15edcddd9cafd1ca25e4b2ec59b8c98"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2007.parquet": {
+      "size": 130932,
+      "sha256": "7c649594364316a720a62c458bd422ad2c0f04a24ce662d78fda3187543bfbeb"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2008.parquet": {
+      "size": 131079,
+      "sha256": "949b5129cd043d445e78cb15bdb10ecf70b31f1dea1c1faa0da3e50fcbb5f780"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2009.parquet": {
+      "size": 133481,
+      "sha256": "75be4bb17890e44e363399da15c7a736a8efdb3f0e68b613a3742e1db4b5bd34"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2010.parquet": {
+      "size": 128290,
+      "sha256": "46ddd65b6f08619a1461c516cb4922976050008b19c5eb91c262ddfbc1ae686d"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2011.parquet": {
+      "size": 118537,
+      "sha256": "2966fa30badd875de01007fa90b0bcb9b92b8c2e5a905d79a2d487a5a5127926"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2012.parquet": {
+      "size": 114168,
+      "sha256": "39805fe46856990500dc5a6e4579d92b971c70da18d5f13c53ffbfb7bbdced5f"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2013.parquet": {
+      "size": 119915,
+      "sha256": "b409c980ec04c1d9ed06075a387f0cfb000d1885290be63fb995794aac52de42"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2014.parquet": {
+      "size": 115702,
+      "sha256": "3a21a3d6ebe1d6b74d617dafffb917f7f0437426c3c655682f9c792e90e5148f"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2015.parquet": {
+      "size": 114462,
+      "sha256": "c7869d92c4ee09a924bc7246c8e766380c89e4c6f6aeca7afd39e9842574ec25"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2016.parquet": {
+      "size": 123081,
+      "sha256": "348e994d74fd37cbc84d54fcc3b0ada34304d0a5d7d91f1e59a548a8019bc946"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2017.parquet": {
+      "size": 104308,
+      "sha256": "32137430bf784ef5f5912950a65d25f8cdfe5cdf9d4839313e22cbd8a15fa671"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2018.parquet": {
+      "size": 96948,
+      "sha256": "98fe07db37f3d1513cafb42155910625e03e1094eb694c3d411b0f22f22256f3"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2019.parquet": {
+      "size": 91590,
+      "sha256": "58c79867cc0e7fa27004cd355a3133eba915bd8b236f4758ddcca2fcf253ab08"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2020.parquet": {
+      "size": 92015,
+      "sha256": "4440f39d0606c88c21c87da95633ea42af8040c979aff2beeff4023fe7b5f98f"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2021.parquet": {
+      "size": 94597,
+      "sha256": "575e9aace28927e3fc4b6c48558a835897d1ce9a79d6eeb781f86f49951db955"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2022.parquet": {
+      "size": 82954,
+      "sha256": "da4368fbfbeaf8d6efca63ef7e2b42635582f69da7e7288bc5f749217050e058"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2023.parquet": {
+      "size": 78646,
+      "sha256": "a0967e061913655fe6327e74794686350eb7e4770450cbdc2980736669eee963"
+    },
+    "4 External Data/U.S. EPA CAMPD/VT/Yearly/Hourly_Emissions_VT_2024.parquet": {
+      "size": 100158,
+      "sha256": "3d08eb2ffe77e1a06684a915debd0305c4b8ac3cf83bd7c62892eae5d1af2e5e"
+    },
+    "4 External Data/U.S. EPA GHGRP/emissions_by_unit_and_fuel_type_c_d_aa_09_2023.xlsx": {
+      "size": 39402547,
+      "sha256": "155469b4bf3bda16a54af993089d8ba5fc2d629581040bd0a78863e0161dd03a"
+    },
+    "4 External Data/U.S. eGrid 2022/eGRID2018_Data.xlsx": {
+      "size": 10761516,
+      "sha256": "cb16758681762b56f8474ec740f4e9c3a1a8e19e825fd71bef2e9d680e9da079"
+    },
+    "4 External Data/U.S. eGrid 2022/eGRID2019_Data.xlsx": {
+      "size": 11586802,
+      "sha256": "afa95edbe1e50922db5234cfb6d6be5609932946664f0e605efd23f983bab57c"
+    },
+    "4 External Data/U.S. eGrid 2022/eGRID2020_Data.xlsx": {
+      "size": 11876941,
+      "sha256": "57fe40ef3fa81ac492be266e669906050181f055ea8c91d2a2fcf02205b60989"
+    },
+    "4 External Data/U.S. eGrid 2022/eGRID2021_Data.xlsx": {
+      "size": 14063530,
+      "sha256": "89947838fd31762b923a720189958e983928ea64d6177d8904fa3db843c28236"
+    },
+    "4 External Data/U.S. eGrid 2022/eGRID2022_Data.xlsx": {
+      "size": 15601264,
+      "sha256": "f6476ffea75d636cd5d791f85ccf0eccd8c615e4978179dffa76ae0773875eb6"
+    }
+  }
+}

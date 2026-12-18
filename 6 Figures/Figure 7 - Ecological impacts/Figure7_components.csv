@@ -1,0 +1,106 @@
+Panel,Measure,Pathway,Stack_from_bottom,Trial_column,Legend,Color_hex,Axis,Raw_units_per_axis_unit,Mean
+a,Land,B1,1,Reservoir,Canadian hydro,#9EB1D4,Land occupation (million ha),1000000.0,0.0
+a,Land,B1,2,New gas land,Natural gas,#E9967A,Land occupation (million ha),1000000.0,0.0
+a,Land,B1,3,SMR land,SMRs,#EFD9B4,Land occupation (million ha),1000000.0,0.0
+a,Land,B1,4,Wind land,Onshore wind,#B4D6E3,Land occupation (million ha),1000000.0,0.41152716274469076
+a,Land,B1,5,Solar land,Solar,#FBE7A1,Land occupation (million ha),1000000.0,0.22329627983812897
+a,Land,B2,1,Reservoir,Canadian hydro,#9EB1D4,Land occupation (million ha),1000000.0,0.0
+a,Land,B2,2,New gas land,Natural gas,#E9967A,Land occupation (million ha),1000000.0,0.0
+a,Land,B2,3,SMR land,SMRs,#EFD9B4,Land occupation (million ha),1000000.0,0.0
+a,Land,B2,4,Wind land,Onshore wind,#B4D6E3,Land occupation (million ha),1000000.0,0.41152716274469076
+a,Land,B2,5,Solar land,Solar,#FBE7A1,Land occupation (million ha),1000000.0,0.22329627983812897
+a,Land,B3,1,Reservoir,Canadian hydro,#9EB1D4,Land occupation (million ha),1000000.0,0.18710930130429965
+a,Land,B3,2,New gas land,Natural gas,#E9967A,Land occupation (million ha),1000000.0,0.0
+a,Land,B3,3,SMR land,SMRs,#EFD9B4,Land occupation (million ha),1000000.0,0.0
+a,Land,B3,4,Wind land,Onshore wind,#B4D6E3,Land occupation (million ha),1000000.0,0.41152716274469076
+a,Land,B3,5,Solar land,Solar,#FBE7A1,Land occupation (million ha),1000000.0,0.22329627983812897
+a,Land,C1,1,Reservoir,Canadian hydro,#9EB1D4,Land occupation (million ha),1000000.0,0.0
+a,Land,C1,2,New gas land,Natural gas,#E9967A,Land occupation (million ha),1000000.0,0.0
+a,Land,C1,3,SMR land,SMRs,#EFD9B4,Land occupation (million ha),1000000.0,0.0013123704648215142
+a,Land,C1,4,Wind land,Onshore wind,#B4D6E3,Land occupation (million ha),1000000.0,0.0
+a,Land,C1,5,Solar land,Solar,#FBE7A1,Land occupation (million ha),1000000.0,0.0
+a,Land,C2,1,Reservoir,Canadian hydro,#9EB1D4,Land occupation (million ha),1000000.0,0.0
+a,Land,C2,2,New gas land,Natural gas,#E9967A,Land occupation (million ha),1000000.0,0.0
+a,Land,C2,3,SMR land,SMRs,#EFD9B4,Land occupation (million ha),1000000.0,0.0001312370464821514
+a,Land,C2,4,Wind land,Onshore wind,#B4D6E3,Land occupation (million ha),1000000.0,0.41152716274469076
+a,Land,C2,5,Solar land,Solar,#FBE7A1,Land occupation (million ha),1000000.0,0.22329627983812897
+a,Land,C3,1,Reservoir,Canadian hydro,#9EB1D4,Land occupation (million ha),1000000.0,0.0
+a,Land,C3,2,New gas land,Natural gas,#E9967A,Land occupation (million ha),1000000.0,0.0
+a,Land,C3,3,SMR land,SMRs,#EFD9B4,Land occupation (million ha),1000000.0,6.56185232410757e-05
+a,Land,C3,4,Wind land,Onshore wind,#B4D6E3,Land occupation (million ha),1000000.0,0.41152716274469076
+a,Land,C3,5,Solar land,Solar,#FBE7A1,Land occupation (million ha),1000000.0,0.22329627983812897
+a,Land,D,1,Reservoir,Canadian hydro,#9EB1D4,Land occupation (million ha),1000000.0,0.0
+a,Land,D,2,New gas land,Natural gas,#E9967A,Land occupation (million ha),1000000.0,0.0006590872243777536
+a,Land,D,3,SMR land,SMRs,#EFD9B4,Land occupation (million ha),1000000.0,0.0
+a,Land,D,4,Wind land,Onshore wind,#B4D6E3,Land occupation (million ha),1000000.0,0.17363063852789695
+a,Land,D,5,Solar land,Solar,#FBE7A1,Land occupation (million ha),1000000.0,0.04927517819423873
+b,Mortality,B1,1,Wind birds,Onshore wind birds,#B4D6E3,Annual deaths in 2050 (million),1000000.0,0.021471478763487505
+b,Mortality,B1,2,Wind bats,Onshore wind bats,#89B9CF,Annual deaths in 2050 (million),1000000.0,0.07676790243319871
+b,Mortality,B1,3,Solar birds,Solar birds,#FBE7A1,Annual deaths in 2050 (million),1000000.0,0.20630313868480027
+b,Mortality,B2,1,Wind birds,Onshore wind birds,#B4D6E3,Annual deaths in 2050 (million),1000000.0,0.021471478763487505
+b,Mortality,B2,2,Wind bats,Onshore wind bats,#89B9CF,Annual deaths in 2050 (million),1000000.0,0.07676790243319871
+b,Mortality,B2,3,Solar birds,Solar birds,#FBE7A1,Annual deaths in 2050 (million),1000000.0,0.20630313868480027
+b,Mortality,B3,1,Wind birds,Onshore wind birds,#B4D6E3,Annual deaths in 2050 (million),1000000.0,0.021471478763487505
+b,Mortality,B3,2,Wind bats,Onshore wind bats,#89B9CF,Annual deaths in 2050 (million),1000000.0,0.07676790243319871
+b,Mortality,B3,3,Solar birds,Solar birds,#FBE7A1,Annual deaths in 2050 (million),1000000.0,0.20630313868480027
+b,Mortality,C1,1,Wind birds,Onshore wind birds,#B4D6E3,Annual deaths in 2050 (million),1000000.0,0.0
+b,Mortality,C1,2,Wind bats,Onshore wind bats,#89B9CF,Annual deaths in 2050 (million),1000000.0,0.0
+b,Mortality,C1,3,Solar birds,Solar birds,#FBE7A1,Annual deaths in 2050 (million),1000000.0,0.0
+b,Mortality,C2,1,Wind birds,Onshore wind birds,#B4D6E3,Annual deaths in 2050 (million),1000000.0,0.021471478763487505
+b,Mortality,C2,2,Wind bats,Onshore wind bats,#89B9CF,Annual deaths in 2050 (million),1000000.0,0.07676790243319871
+b,Mortality,C2,3,Solar birds,Solar birds,#FBE7A1,Annual deaths in 2050 (million),1000000.0,0.20630313868480027
+b,Mortality,C3,1,Wind birds,Onshore wind birds,#B4D6E3,Annual deaths in 2050 (million),1000000.0,0.021471478763487505
+b,Mortality,C3,2,Wind bats,Onshore wind bats,#89B9CF,Annual deaths in 2050 (million),1000000.0,0.07676790243319871
+b,Mortality,C3,3,Solar birds,Solar birds,#FBE7A1,Annual deaths in 2050 (million),1000000.0,0.20630313868480027
+b,Mortality,D,1,Wind birds,Onshore wind birds,#B4D6E3,Annual deaths in 2050 (million),1000000.0,0.009059199259115277
+b,Mortality,D,2,Wind bats,Onshore wind bats,#89B9CF,Annual deaths in 2050 (million),1000000.0,0.03238974513619892
+b,Mortality,D,3,Solar birds,Solar birds,#FBE7A1,Annual deaths in 2050 (million),1000000.0,0.04552527219931071
+c,Unique,B1,1,Quebec only,Québec line only,#D1B1D6,Daytime population in buffers (million),1000000.0,0.151811307
+c,Unique,B1,2,NewYork only,NYISO line only,#F4B6C2,Daytime population in buffers (million),1000000.0,0.07170556600000001
+c,Unique,B1,3,Multiple types,Multiple types,#78A99A,Daytime population in buffers (million),1000000.0,0.5269547830000001
+c,Unique,B1,4,Offshore only,Offshore wind only,#A9CAD6,Daytime population in buffers (million),1000000.0,0.06972152499999999
+c,Unique,B1,5,Solar only,Solar only,#FBE7A1,Daytime population in buffers (million),1000000.0,9.148058941
+c,Unique,B2,1,Quebec only,Québec line only,#D1B1D6,Daytime population in buffers (million),1000000.0,0.0
+c,Unique,B2,2,NewYork only,NYISO line only,#F4B6C2,Daytime population in buffers (million),1000000.0,0.07170556600000001
+c,Unique,B2,3,Multiple types,Multiple types,#78A99A,Daytime population in buffers (million),1000000.0,0.231054288
+c,Unique,B2,4,Offshore only,Offshore wind only,#A9CAD6,Daytime population in buffers (million),1000000.0,0.080669118
+c,Unique,B2,5,Solar only,Solar only,#FBE7A1,Daytime population in buffers (million),1000000.0,9.44395942
+c,Unique,B3,1,Quebec only,Québec line only,#D1B1D6,Daytime population in buffers (million),1000000.0,0.16527735300000002
+c,Unique,B3,2,NewYork only,NYISO line only,#F4B6C2,Daytime population in buffers (million),1000000.0,0.07170556600000001
+c,Unique,B3,3,Multiple types,Multiple types,#78A99A,Daytime population in buffers (million),1000000.0,0.548262085
+c,Unique,B3,4,Offshore only,Offshore wind only,#A9CAD6,Daytime population in buffers (million),1000000.0,0.062048589999999994
+c,Unique,B3,5,Solar only,Solar only,#FBE7A1,Daytime population in buffers (million),1000000.0,9.126751639
+c,Unique,C1,1,Quebec only,Québec line only,#D1B1D6,Daytime population in buffers (million),1000000.0,0.0
+c,Unique,C1,2,NewYork only,NYISO line only,#F4B6C2,Daytime population in buffers (million),1000000.0,0.0
+c,Unique,C1,3,Multiple types,Multiple types,#78A99A,Daytime population in buffers (million),1000000.0,0.0
+c,Unique,C1,4,Offshore only,Offshore wind only,#A9CAD6,Daytime population in buffers (million),1000000.0,0.0
+c,Unique,C1,5,Solar only,Solar only,#FBE7A1,Daytime population in buffers (million),1000000.0,0.0
+c,Unique,C2,1,Quebec only,Québec line only,#D1B1D6,Daytime population in buffers (million),1000000.0,0.0
+c,Unique,C2,2,NewYork only,NYISO line only,#F4B6C2,Daytime population in buffers (million),1000000.0,0.07170556600000001
+c,Unique,C2,3,Multiple types,Multiple types,#78A99A,Daytime population in buffers (million),1000000.0,0.21674248399999999
+c,Unique,C2,4,Offshore only,Offshore wind only,#A9CAD6,Daytime population in buffers (million),1000000.0,0.069721541
+c,Unique,C2,5,Solar only,Solar only,#FBE7A1,Daytime population in buffers (million),1000000.0,9.458271223999999
+c,Unique,C3,1,Quebec only,Québec line only,#D1B1D6,Daytime population in buffers (million),1000000.0,0.151811307
+c,Unique,C3,2,NewYork only,NYISO line only,#F4B6C2,Daytime population in buffers (million),1000000.0,0.07170556600000001
+c,Unique,C3,3,Multiple types,Multiple types,#78A99A,Daytime population in buffers (million),1000000.0,0.516957476
+c,Unique,C3,4,Offshore only,Offshore wind only,#A9CAD6,Daytime population in buffers (million),1000000.0,0.062048589999999994
+c,Unique,C3,5,Solar only,Solar only,#FBE7A1,Daytime population in buffers (million),1000000.0,9.158056248
+c,Unique,D,1,Quebec only,Québec line only,#D1B1D6,Daytime population in buffers (million),1000000.0,0.36029906500000003
+c,Unique,D,2,NewYork only,NYISO line only,#F4B6C2,Daytime population in buffers (million),1000000.0,0.163747242
+c,Unique,D,3,Multiple types,Multiple types,#78A99A,Daytime population in buffers (million),1000000.0,0.149018799
+c,Unique,D,4,Offshore only,Offshore wind only,#A9CAD6,Daytime population in buffers (million),1000000.0,0.009165047
+c,Unique,D,5,Solar only,Solar only,#FBE7A1,Daytime population in buffers (million),1000000.0,2.91282828
+d,Withdrawals,B1,1,SMR withdrawals,SMRs,#EFD9B4,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,B1,2,Gas withdrawals,Natural gas,#E9967A,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,B2,1,SMR withdrawals,SMRs,#EFD9B4,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,B2,2,Gas withdrawals,Natural gas,#E9967A,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,B3,1,SMR withdrawals,SMRs,#EFD9B4,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,B3,2,Gas withdrawals,Natural gas,#E9967A,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,C1,1,SMR withdrawals,SMRs,#EFD9B4,2025–2050 withdrawals (trillion US gal),1000000000000.0,5.229466959750266
+d,Withdrawals,C1,2,Gas withdrawals,Natural gas,#E9967A,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,C2,1,SMR withdrawals,SMRs,#EFD9B4,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.6723697777957175
+d,Withdrawals,C2,2,Gas withdrawals,Natural gas,#E9967A,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,C3,1,SMR withdrawals,SMRs,#EFD9B4,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.4233442949126199
+d,Withdrawals,C3,2,Gas withdrawals,Natural gas,#E9967A,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,D,1,SMR withdrawals,SMRs,#EFD9B4,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0
+d,Withdrawals,D,2,Gas withdrawals,Natural gas,#E9967A,2025–2050 withdrawals (trillion US gal),1000000000000.0,0.0017575171794459554

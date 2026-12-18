@@ -1,0 +1,7 @@
+{
+  "run": "dispatch_0001_1000_05",
+  "gas_priority": "before_spot",
+  "reconciliation": "single_forward",
+  "retirement_timing": "end_of_year_BC",
+  "proxy_profiles": "heat_and_wood_v1"
+}

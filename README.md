@@ -21,14 +21,18 @@
 **Correlated uncertainty propagation enables multi-impact decision support for electrical system decarbonization**
 
 <p>
-  Amir M. Gazar<sup>1,2</sup>, Chloe Jackson<sup>3</sup>, Georgia Mavrommati<sup>3</sup>, Rich B. Howarth<sup>4</sup>, Ryan S.D. Calder<sup>1,2,5,*</sup>
+  Amir M. Gazar<sup>1,2</sup>, Chloe Jackson<sup>3</sup>, Georgia Mavrommati<sup>3</sup>, Richard B. Howarth<sup>4</sup>, Ryan S.D. Calder<sup>1,2,5,*</sup>
 </p>
 
 ### Abstract
 
-Decarbonization planning requires comparing electricity pathways across economic, ecological and health outcomes under uncertainty. We present PHASED (Probabilistic Hourly Assessment of Scenarios for Electrical Decarbonization), which simulates hourly electricity supply and compares prescribed pathways using the same sampled inputs. At a 2% discount rate, mean monetized costs across expansion pathways and costing methods range from $448.3 to $509.7 billion (2024 USD, 2025–2050). For eight New England pathways over 2025–2050, we compare uncertainty in absolute costs with uncertainty in paired differences across 1,000 simulations. The standard deviation of estimates of total cost differences across pathways is roughly 1/3 that of absolute costs for a given pathway. A pathway incorporating small modular nuclear reactors lowers total monetized costs relative to the “All Options” pathway retained as the baseline planning scenario by utilities and governments. Pathways with similar mean monetized costs also differ widely in air emissions and other ecological impacts known to be of interest to stakeholders including avian mortality and water withdrawals.
+Decarbonization planning requires comparing electricity pathways across economic, ecological and health outcomes under uncertainty. We present PHASED (Probabilistic Hourly Assessment of Scenarios for Electrical Decarbonization), which simulates at hourly resolution alternative, prescribed pathways by which electricity grids satisfy prescribed demand, and apply it to New England, USA. Pathways are linked to a suite of monetized and non-monetized impacts, and simulations preserve covariance across outcomes, reducing uncertainty in pathway comparisons. Accounting for correlated uncertainties (between pathways) reduces the standard deviation (across Monte Carlo trials) of between-pathway differences in costs by a median of 58%. Mean monetized costs across expansion pathways and costing methods range from $389 to $480 billion (2% discount rate, 2024 USD, 2025–2050). The pathway with the largest expansion of electricity imports from Québec, Canada had the lowest mean monetized costs under both accounting methods, outperforming the reference pathway in 1,000 and 998 of 1,000 paired Monte Carlo trials, respectively. Pathways with similar mean monetized costs also differ widely in other ecological impacts known to be of interest to stakeholders including avian mortality and water withdrawals.
 
-**Keywords:** decarbonization, energy system model, cost-benefit analysis, uncertainty quantification
+**Keywords**
+
+decarbonization, energy system modeling, cost-benefit analysis, uncertainty quantification, electricity dispatch, energy transition, environmental impacts
+
+[Preprint and DOI](https://doi.org/10.31224/4684) · [BibTeX citation](citation.bib)
 
 <p align="center">
   <img src="assets/toc-art.png" width="1000" alt="PHASED graphical abstract: stakeholder priorities inform regional decarbonization scenarios and environmental impacts, while hourly dispatch and shared uncertainty draws support pathway comparisons.">
@@ -43,7 +47,7 @@ Decarbonization planning requires comparing electricity pathways across economic
   <sup>2</sup>Global Change Center, Virginia Tech, Blacksburg, VA, 24061, USA<br/>
   <sup>3</sup>School for the Environment, University of Massachusetts Boston, Boston, MA, 02125, USA<br/>
   <sup>4</sup>Environmental Program, Dartmouth College, Hanover, NH, 03755, USA<br/>
-  <sup>5</sup>Dept. of Civil & Environmental Engineering, Virginia Tech, Blacksburg, VA, 24061, USA<br/>
+  <sup>5</sup>Department of Civil and Environmental Engineering, Duke University, Durham, NC, 27708, USA<br/>
   <strong>* Contact:</strong> rsdc@vt.edu
 </p>
 
@@ -83,20 +87,20 @@ Follow the analysis from source inputs to model components and available results
 </tr>
 </table>
 
-> **Data access:** Large datasets are stored separately from the code. Each catalogue entry lists its download status, citation and reuse terms.
+GitHub hosts the model, publication figures and Tables G1–G7. Zenodo hosts the large New England inputs and study results. The model generates its own results from the inputs.
 
 ## What the model does
 
-The analysis follows electricity supply and demand hour by hour across eight pathways: A, B1, B2, B3, C1, C2, C3 and D. It combines installed-capacity schedules, uncertain generation, electricity imports, storage operation and fossil-fuel dispatch. Power-plant emissions are calculated from the final operating conditions.
+PHASED follows hourly electricity demand, generation, battery operation and imports in New England from 2025 through 2050. It compares eight prescribed pathways (A, B1, B2, B3, C1, C2, C3 and D). Each of 1,000 simulations shares its random draws across all eight pathways. A common weather year links hourly wind and solar generation within each modeled year.
 
-| Electricity system | Costs and damages | Ecological impacts |
-| --- | --- | --- |
-| Hourly generation and imports | Investment and operating costs | Land occupation |
-| Storage and demand balance | Fuel and electricity purchases | Bird and bat mortality |
-| Fossil-fuel operation and emissions | Climate and air-pollution damages | Water withdrawals |
-| Unmet demand | Unmet-demand penalties | Visual impacts |
+We compare each pathway with B1 at a 2% discount rate and repeat the analysis at 1.5% and 2.5%. At 2%, B1 costs $413.08 billion on average in January 2024 dollars. The two ways of valuing Québec hydropower give nine cost estimates for the eight pathways.
 
-The full analysis uses 1,000 simulations. Shared draws preserve paired comparisons between pathways. Costs are evaluated at discount rates of 1.5%, 2% and 2.5%. Pathway B3 has two cost-accounting cases, giving nine cost presentations from eight dispatch pathways.
+| B3 accounting method | Mean cost at 2% | Trials below B1 |
+| --- | ---: | ---: |
+| B3(1) uses the purchase price of Québec electricity. | $403.97 billion | 1,000 of 1,000 |
+| B3(2) replaces that price with the share of reservoir construction, operation and methane costs attributed to New England. | $388.81 billion | 998 of 1,000 |
+
+The analysis also reports unmet demand, air pollution damages by source county, land use, bird and bat mortality, cooling water use and the daytime population near potential projects and transmission corridors.
 
 ## Repository guide
 
@@ -106,241 +110,102 @@ The full analysis uses 1,000 simulations. Shared draws preserve paired compariso
 | [1 Decarbonization Pathways](1%20Decarbonization%20Pathways/) | Pathway definitions and hourly installed-capacity schedules. |
 | [2 Generation Expansion Model](2%20Generation%20Expansion%20Model/) | Demand, generation, imports, random draws, dispatch and validation. |
 | [3 Total Costs](3%20Total%20Costs/) | Thirteen cost components and shared cost-coefficient sampling. |
-| [4 External Data](4%20External%20Data/) | Supporting source tables and reference material. |
-| [5 Ecological impacts](5%20Ecological%20impacts/) | Ecological calculations and notebooks. |
-| [6 Figures](6%20Figures/) | Figure scripts, notebooks and publication-table exports. |
+| `4 External Data` | The input archive restores the external datasets here. See the [file inventory](Input_archive.json). |
+| [5 Ecological impacts](5%20Ecological%20impacts/) | Land, mortality, water and population proximity calculations. |
+| [6 Figures](6%20Figures/) | Figures 4–7 and S1–S5, source data and verification scripts. |
+| [7 Supplemental tables](7%20Supplemental%20tables/) | Tables G1–G7 and the script that generates them. |
 
 ## Running the analysis
 
-Choose how to run the same PHASED scripts:
-
-| Option | How it works |
-| --- | --- |
-| [**Manual run**](#option-1-manual-run) | Set the paths and run each stage yourself in R, Python or your computing cluster. |
-| [**Using an AI Agent**](#option-2-using-an-ai-agent) | Open the repository in a coding assistant and use the supplied runner prompt to check inputs, run the selected stages and report results. |
-
-Both options require the same software, data and computing resources.
+Choose a [manual run](#option-1-manual-run) or [work with a coding assistant](#option-2-using-an-ai-agent). Both routes use [PHASED.command](PHASED.command) and the same inputs.
 
 ### Option 1: Manual run
 
-Use step 1 for a new setup. If you already have completed dispatch summaries, continue with step 4. Expand each step for its inputs, settings and commands.
+#### 1. Set up the software
 
-<details>
-<summary><strong>1. Set up the software and project paths</strong></summary>
+Run the commands below in Bash from the repository root on macOS or Linux. Use a writable working copy with space in the parent directory for results. Install Git, R, Python and a C compiler available as `cc`. The [source checks](.github/workflows/source-checks.yml) use R 4.4.2 and Python 3.12.
 
-The study used R 4.4.2. Figure scripts and notebooks also require Python 3. Scripts list their package imports. Main dependencies include:
-
-- **R:** data.table, dplyr, tidyr, readxl, lubridate, zoo, sf, fredr, httr, htmltools, jsonlite and digest. Cluster controls also use ssh.
-- **Python:** numpy, pandas, scipy, matplotlib and openpyxl.
-
-Some preparation tools require additional packages. Package versions are not fully locked in this repository.
-
-Open R or RStudio with this repository as the working directory, then set:
-
-```r
-Sys.setenv(
-  PHASED_R1_ROOT = normalizePath(getwd()),
-  PHASED_DATA_ROOT = normalizePath(getwd())
-)
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+Rscript --vanilla -e 'install.packages(c("data.table","lubridate","zoo","dplyr","tidyr","readxl","ggplot2","scales","stringr","purrr","digest","openssl","jsonlite"), repos="https://cloud.r-project.org")'
 ```
 
-`PHASED_DATA_ROOT` can point to a separate input-data folder with the same numbered folder structure. Set `PHASED_PYTHON_R1` to your Python executable if it is not available on the system path. Run Python scripts from the repository root or set `PHASED_R1_ROOT` in their environment.
+The launcher finds `.venv/bin/python3` automatically. To use another environment, set `PHASED_PYTHON` to the Python executable. Some optional scripts for rebuilding historical inputs use additional R packages. The EPA download script reads `EPA_API_KEY` from the environment.
 
-</details>
+#### 2. Check the setup and run a short example
 
-<details>
-<summary><strong>2. Obtain and prepare the inputs</strong></summary>
-
-Start with the [PHASED input catalogue](https://amirgazar.github.io/us-powerplants-phased/model-inputs.html) and the [power-plant datasets](https://amirgazar.github.io/us-powerplants-phased/download.html). For archive downloads, open [Download via API](https://amirgazar.github.io/us-powerplants-phased/api_access.html), choose the required records or files and select **Manual API**. Obtain the Python helper from that guide, list the selection first, then download it to the agreed data folder. The helpers belong to the website repository and require Python 3.9 or newer. Check that the helper version supports the chosen selection; if it is not yet published, use the available direct downloads.
-
-Run the preparation scripts for the stages you need. Keep the same random columns across pathways when reproducing paired results. Downloaded archive folders must be checked, reconstructed where needed and mapped to the input paths expected by the model.
-
-Dispatch requires capacity schedules, facility tables, generation distributions, operating limits, wind and solar capacity factors, import profiles, hourly demand, random draws and the saved operating-emissions model. The [dispatch source](2%20Generation%20Expansion%20Model/5%20Dispatch%20Curve/dispatch_curve_base_v2.R) lists their relative paths in its data-loading section.
-
-Large generated tables, including `Hourly_Installed_Capacity.csv`, `Fossil_Fuel_Generation_Emissions.csv` and `Random_Sequence.csv`, must be supplied or generated before a full run. The saved operating-emissions model must match its helper code and fleet input. Use the [calibration script](2%20Generation%20Expansion%20Model/5%20Dispatch%20Curve/2%20Advanced%20Research%20Computing/1%20ARC%20Codes/Support%20R1/0%20Calibrate%20Operating%20Emissions_R1.R) after changing those calculations or the fleet.
-
-</details>
-
-<details>
-<summary><strong>3. Run dispatch and combine the results</strong></summary>
-
-For a small local run, open [Run local review](2%20Generation%20Expansion%20Model/5%20Dispatch%20Curve/1%20Run%20local%20review_R1.R). Set the action, hours, start year and pathways. Its default is a 2,000-hour test in 2050 using simulation 1. Set `PHASED_RANDOM_FILE` to choose the saved random table. A partial run cannot supply the annual production cost analysis.
-
-For full local runs, the [dispatch runner](2%20Generation%20Expansion%20Model/7%20Validation%20R1/run_dispatch_review_R1.R) accepts:
-
-```text
-ROOT DATA_ROOT INPUT_EXTRACT NEW_OUTPUT HOURS SIM_IDS fresh START_YEAR PATHWAYS
+```bash
+bash PHASED.command inputs --verify
+bash PHASED.command check
+bash PHASED.command local
+bash PHASED.command costs --check-inputs
 ```
 
-Use `HOURS=0` for the full supplied horizon, `START_YEAR=2025`, comma-separated simulation IDs, and `A,B1,B2,B3,C1,C2,C3,D` for all pathways. `INPUT_EXTRACT` must contain the selected original random columns. Choose a new output directory for each run.
+The first command downloads `PHASED_inputs.zip` (605 MB) from Zenodo and restores 224 input files (1.10 GB) in their original folders. [Prepare_inputs.py](Prepare_inputs.py) verifies the ZIP and the restored files using the SHA-256 checksums in [Input_archive.json](Input_archive.json). Existing files stay in place. Use `--verify` to detect changes to those files.
 
-For cluster runs, use [ARC Control](2%20Generation%20Expansion%20Model/5%20Dispatch%20Curve/2%20Advanced%20Research%20Computing/1%20ARC%20Codes/1%20ARC%20Control_R1.R). Configure the host, project, account, container and computing resources for your installation. Set a unique run name with `PHASED_RUN_NAME`. The menu provides separate actions for preparing files, uploading inputs, submitting jobs, checking progress, combining results and downloading summaries.
+For offline use, put `PHASED_inputs.zip` in the repository root or set `PHASED_INPUT_ARCHIVE` to the path of a local copy. No Zenodo account or access token is needed for public downloads.
 
-The [summary script](2%20Generation%20Expansion%20Model/5%20Dispatch%20Curve/2%20Advanced%20Research%20Computing/1%20ARC%20Codes/Support%20R1/6_Summarization_Code_Final_R1.R) combines completed runs using the selected run settings. The final summary folder must contain:
+The remaining commands test emissions, weather sampling and dispatch, run the first 2,000 hours of 2025 for B1 in simulation 1, then check the cost inputs. Hourly files go to `../Results/PHASED/Local/`. A complete dispatch is required for costs.
 
-- `Yearly_Results.csv`
-- `Yearly_Facility_Level_Results.csv`
-- `Yearly_Results_Shortages.csv`
-- `Coverage_and_accounting.csv`
-- `SUMMARY_COMPLETE.txt`
+#### 3. Run the full study
 
-</details>
+The full run covers 227,904 hours for each of 8,000 simulation and pathway pairs. Check storage, memory and runtime before starting. Use a fresh working directory if you need to preserve an earlier run or the supplied figure and table files.
 
-<details>
-<summary><strong>4. Calculate costs</strong></summary>
-
-Point to the completed summary folder and run the [full cost pipeline](3%20Total%20Costs/Cost%20production%20audit%20R1/1%20Run%20full%20cost%20pipeline_R1.R):
-
-```r
-Sys.setenv(PHASED_FINAL_R1 = "/path/to/completed/Final")
-source("3 Total Costs/Cost production audit R1/1 Run full cost pipeline_R1.R")
+```bash
+bash PHASED.command local --full
+bash PHASED.command costs
+bash PHASED.command ecology
+bash PHASED.command figures
+bash PHASED.command tables
 ```
 
-The runner checks all 1,000 simulations, eight dispatch pathways and years 2025 through 2050 before calculating costs. It runs the 13 components at each discount rate and writes results to a new folder. `Last_output_R1.txt` records the completed output location.
+Run each command after the preceding stage succeeds. The [dispatch script](2%20Generation%20Expansion%20Model/5%20Dispatch%20Curve/dispatch_curve_base_v2.R) generates reproducible streams and combines annual results. The [cost runner](3%20Total%20Costs/9%20Finalizing%20Costs/1%20Run%20costs.R) runs all 13 modules at the three discount rates. It supplies the input and output paths used by each module.
 
-Run cost components through this entry script. It replaces their `__PROJECT_ROOT__` path markers with the selected inputs and output folders.
+#### 4. Find the results
 
-Required supporting inputs include the NREL ATB table at `4 External Data/NREL ATB/ATBe_2024.csv`, the CPI table in `3 Total Costs/0 Pilot Cost Sanity Checks R1/Inputs R1`, the county lookup in the cost runner's `Inputs R1` folder, and the external tables referenced by each component. The small validated AP4 coefficient tables are included under `3 Total Costs/5 Air Pollutant Emissions Costs/AP4_ARC/outputs/AP4_native_20260920_01/validated_tables`.
+The launcher writes full results to `../Results/PHASED/Full_1000_05/` beside the repository.
 
-The default air-damage setting is `AP4_hybrid`. Set `PHASED_AIR_MODEL_R1` to use another supported valuation mode.
+| Location | Contents |
+| --- | --- |
+| `Final/` | Annual system and facility results, checksums, paired draws and the B1 hourly example for Figure 4. |
+| `Costs/` and `Emissions/` | Cost summaries, simulation results, air pollution damages and county data. |
+| `Ecology/` | Physical impacts, proximity estimates and the input record. |
+| `../Results/Cost runs/` relative to the repository | Detailed cost calculations used by the table generator. `Last_output.txt` gives the latest run path. |
 
-</details>
-
-<details>
-<summary><strong>5. Generate figures and tables</strong></summary>
-
-Keep `PHASED_FINAL_R1` set to the same dispatch summaries, then run the [figure and table entry script](6%20Figures/Final%20results%20review%20R1/Run_figures_and_tables_R1.R):
-
-```r
-source("6 Figures/Final results review R1/Run_figures_and_tables_R1.R")
-```
-
-This stage reads the completed cost output and generates cost figures, annual summaries and ecological exhibits. It also requires the capacity workbook, county geometry, viewshed workbook and other reference inputs used by those scripts. The notebooks in folders 5 and 6 provide additional calculations and plots.
-
-</details>
-
-<details>
-<summary><strong>Additional settings</strong></summary>
-
-Historical data helpers use `PHASED_STATES_HISTORICAL_DATA`, `PHASED_SIMULATED_DATA_FACILITY_LEVEL`, `PHASED_SIMULATED_DATA_PARQUET`, `PHASED_ARC_SSH_FOSSIL_FUELS_USA`, `PHASED_AUTOMATION` and `PHASED_FOSSIL_FUELS_RDS` for their input or output locations. Set only the variables needed by the helper you are running. The separate AP4 cluster controller uses `PHASED_AP4_ARC`.
-
-Supply EPA and FRED credentials through `EPA_API_KEY` and `FRED_API_KEY`. Keep credentials, saved R sessions, notebook checkpoints and large generated results outside version control.
-
-</details>
+The final two commands update the [figures](6%20Figures/) and [supplemental tables](7%20Supplemental%20tables/) in the repository. Keep the detailed costs with the corresponding dispatch and cost summaries.
 
 ### Option 2: Using an AI Agent
 
-Use the [**PHASED guided study instructions**](phased-agent-runner.json) to work through study setup, data collection, analysis and results with a coding assistant. You can reproduce the New England study, change its assumptions, or plan a study for another region.
-
-The assistant will ask a few questions at a time, inspect the files you already have, explain what is missing and guide you through the next step. You do not need to edit the JSON or know every input before starting. The JSON is an instruction file, not an executable program or a hosted service.
-
 #### 1. Open the repository and provide the instructions
 
-1. Clone [this repository](https://github.com/amirgazar/Decarbonization-Tradeoffs) using GitHub Desktop or Git.
-2. Open the local repository folder in a coding assistant with file and command access. For Codex setup, use the [official quickstart](https://learn.chatgpt.com/docs/quickstart). Another coding assistant with suitable access can also follow these instructions.
-3. Ask the assistant to read `phased-agent-runner.json` in the repository root. You can also open the [JSON file](phased-agent-runner.json), select **Download raw file**, and attach it to your task. Attaching the JSON alone does not provide access to code, datasets or a computing account.
-4. Paste the starting prompt below. Fill in what you know and leave other items as “not sure.” The assistant should help resolve them before the affected stage starts.
-
-<details>
-<summary><strong>Copy this starting prompt</strong></summary>
+Open the local repository in a coding assistant with file access. The [guided study instructions](phased-agent-runner.json) describe the steps. You can paste this prompt to begin.
 
 ```text
-Read phased-agent-runner.json and README.md in this repository.
-Guide me through the PHASED study workflow, a few questions at a time.
-
-Here is what I know so far:
-- Study question: [describe the decision or question]
-- Study: [reproduce New England / modify New England / another region /
-  explore feasibility / not sure]
-- Region and study years: [details, or not sure]
-- Results I need: [costs, emissions, health, ecological impacts, or not sure]
-- Data or completed results I already have: [folders or links, or none]
-- Computing: [local computer / hosted service or cluster / not sure]
-- Hosted environment, if applicable: [service, access and resource limits]
-- Who runs the code: [you run it, suggested / I run it myself / not sure]
-
-Ask about missing study details, computing choices and execution
-preferences before the relevant work. Inspect the files I already have.
-Explain which New England inputs and assumptions can be reused and
-which need replacement for my study.
-
-Present the study plan and any proposed scientific changes. Use the
-website's Download via API guide for the required archive files.
-Check that its Python helpers are available and inspect their options.
-Use my selected records or files, list them before downloading, and
-keep the selection and checksums with the study record.
-
-If I paste download instructions from the website, preserve their
-exact selection. If you cannot download or deliver the files, give me
-complete direct-file links with sizes and clear manual steps. Label
-links you have not tested. Explain where to save files and how to resume.
-Respect retry delays and preserve completed or partial downloads.
-
-Follow the script sequence in the JSON. If you run the code, check each
-stage's logs and outputs. If I run it, give me the exact files, settings
-and commands for my environment, then help me verify the results.
-Start with a suitable small check before a full run. Ask before large
-downloads or paid computing unless I have already agreed to their scope.
-
-Preserve existing files and results. Do not invent inputs, weaken checks
-to hide errors or claim an unperformed run succeeded. Save the study
-profile, data inventory, progress and run report so we can resume later.
-Do not commit, push or publish without my instruction.
+Read README.md and phased-agent-runner.json. Help me reproduce the
+New England study. Check my software and inputs, then run the offline
+checks and short B1 example. Show me what passed and estimate the
+resources needed before we start the full analysis. Preserve my files.
 ```
-
-</details>
 
 #### 2. Describe your study and choose how to run it
 
-The assistant will first ask about your study question, region, years and desired results. It will then check whether you have suitable data, New England reference files, or completed results that can be reused.
-
-| Choice | What to tell the assistant |
-| --- | --- |
-| **Study** | Reproduce New England, change the New England study, study another region, or explore feasibility only. |
-| **Computing** | Your own computer or hosted computing. For hosted work, name the service or cluster and describe your available storage, resources and budget. If unsure, ask for help choosing. |
-| **Who runs the code** | **Assistant runs it, suggested when it has the required access:** it runs the stages in order and checks logs and outputs. **I run it myself:** it provides the files, settings and commands one stage at a time, then helps check the results you provide. |
-
-For a new region, such as Texas, the assistant must first clarify the electricity-system boundary and assess which inputs and code need to change. The current scripts implement a New England study. Changing a region name or the JSON settings alone does not adapt the model. The assistant should explain proposed scientific changes and obtain your agreement before running the affected calculations.
+State the region, years, pathways and results you need. Say whether you want the assistant to run commands or guide you through them. For another region, first review demand, fleet, imports, weather, prices, ecological assumptions and geographic coverage. Changing the guide alone cannot adapt the model.
 
 #### 3. Obtain data with guided help
 
-Open [**Download via API**](https://amirgazar.github.io/us-powerplants-phased/api_access.html) when you or the assistant need archive files. The [input catalogue](https://amirgazar.github.io/us-powerplants-phased/model-inputs.html) and [output catalogue](https://amirgazar.github.io/us-powerplants-phased/model-outputs.html) help identify suitable records first.
-
-1. Choose **Inputs**, **Outputs** or **CAMPD**. For outputs, distinguish PHASED study results on Zenodo from power-plant simulations on Harvard Dataverse. CAMPD here means archived historical records, not a live EPA API request.
-2. Select only the records or files needed. Use smaller batches for large collections. A full Zenodo archive does not include the separate Dataverse collections.
-3. Choose **AI agent** and copy the generated instructions into your study task. They provide the selected scope and download guidance. The assistant should inspect the helper code and save any supplied selection file. If you prefer to run downloads yourself, choose **Manual API** and follow the displayed Python commands.
-4. Have the assistant list the selection first and check its size, destination and available space. It should verify that the helper supports your selection before downloading. A saved Dataverse selection lists its recorded metadata; live access still needs checking.
-5. After downloading, the assistant should verify sizes and checksums, report failures and tell you where the files are accessible. The files still need regional, calendar and unit checks before model use.
-
-**Helper availability:** The Python helpers come from the website guide or its [source repository](https://github.com/amirgazar/us-powerplants-phased), not this model repository. They require Python 3.9 or newer with no extra download packages. Check the published guide and helper version before running commands. A local preview may contain features that have not yet been published; if a helper or catalogue is unavailable, use the verified manual links or an explicitly selected website checkout.
-
-The instructions distinguish a Zenodo selection of complete records from a Dataverse selection of specific files. The assistant must keep that scope and must not replace a small selection with a whole-collection download. Public files normally need no token. If access requires terms or permission, the assistant should identify the source page and explain the steps. Keep any required credential in your local environment, never in chat.
-
-If a download is interrupted, keep the files and rerun the same command with the same selection and destination. Supported helpers check and skip completed files, and resume partial files when the server supports it; otherwise, that incomplete file restarts. Follow retry delays and resolve low disk space before continuing. Do not delete mismatched files simply to make a retry pass.
-
-**If the assistant cannot download or deliver files:** it should give you a complete table of selected filenames, sizes and direct download links, in manageable batches when needed. Zenodo browser links should use the public record's file links; Dataverse links must use the actual file IDs. Untested links should be marked as such. It should explain where to save files and how to resume, then check the files you provide. A path inside an inaccessible workspace is not a delivered file.
-
-Download all parts of a selected split record and keep their names. Download-only instructions stop before joining or decompression. For an agreed model run, the assistant should perform those later as documented input preparation, verify the reconstructed file and map it to the model's expected path. It should retain source citations and reuse terms throughout.
+For additional data, choose files in the [API guide](https://amirgazar.github.io/us-powerplants-phased/api_access.html) and share the selection with the assistant. Check filenames, sizes and checksums. Keep credentials out of the conversation.
 
 #### 4. Review the plan, run a small check and continue
 
-Before execution, the assistant should summarize your study, required data, proposed changes and computing needs. The JSON identifies the scripts and their run order, including input preparation, emissions calibration when needed, dispatch, summaries, the 13 cost components, and figures and tables.
-
-Start with a small check suited to the selected study and computing environment. The assistant should use its measured resource needs to help plan a larger run. If you already have complete, verified dispatch summaries, it can begin with costs and figures after checking the required inputs.
-
-For hosted computing, the instructions distinguish a cluster, a hosted machine and a managed service. The assistant should check the actual environment and access before giving commands. Agree on the scope and resource limits before large downloads or paid jobs.
-
-> [!WARNING]
-> AI agents can select unsuitable data, change calculations incorrectly or report success without completing a run. Review their commands, logs and results before using outputs in a publication. Large downloads and full runs can require substantial storage, time and computing funds. Give only the access needed, keep passwords and API keys out of chat, and check your provider's data policy before sharing unpublished material. The JSON cannot enforce these limits; use the assistant's permission controls. Agent assistance does not replace scientific review.
-
-**What you should receive:** A study plan, a checked data inventory, clear progress and next steps, and a report stating what actually ran, which checks passed, where outputs are saved and what remains incomplete. When you return, ask the assistant to read the saved progress record and verify the files before continuing.
+Review the assistant’s proposed changes, resource estimate and short-run results. For a full analysis, ask for the commands, logs, checks and output locations from every completed stage.
 
 ## Validation and interpretation
 
-The [source-check workflow](.github/workflows/source-checks.yml) checks R and Python syntax, runs the operating-emissions tests and checks tracked file sizes. Dispatch and cost scripts also check input coverage, energy accounting and output consistency.
+The [source checks](.github/workflows/source-checks.yml) parse the scripts, run local checks and flag oversized files. A full analysis also checks paired draws, simulation coverage, energy balances and costs. [Verify_figures.py](6%20Figures/Verify_figures.py) checks the artwork, data and associated run records. A passing short test covers only a sample of the study.
 
-Syntax and unit checks do not replace a complete run with the required datasets. Annual accounting checks do not establish that every hourly storage, ramp or import constraint is satisfied. Separate weather-profile draws do not preserve joint weather, and storage input units must match the model's energy-capacity interpretation.
-
+PHASED compares prescribed plans. It does not optimize new capacity or model power flows on individual transmission lines. The proximity estimates count people within modeled buffers and cannot establish whether a project would be visible from a given location.
 
 ## License
 

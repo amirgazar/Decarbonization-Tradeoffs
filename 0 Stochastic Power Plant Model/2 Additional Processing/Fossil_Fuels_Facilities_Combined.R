@@ -12,19 +12,23 @@ stateCodes <- c(
   "WA", "WI", "WV", "WY"
 )
 
-# Only New England state codes
-#stateCodes <- c("CT", "ME", "MA", "NH", "RI", "VT")
+# 1. We combine state records using the facility and unit identifiers.
 
-
-base_dir <- Sys.getenv("PHASED_STATES_HISTORICAL_DATA", unset="")
+base_dir <- Sys.getenv("PHASED_STATES_HISTORICAL_DATA", unset=
+  file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/U.S. EPA CAMPD"))
 all_facilities_data <- list()
 
 for (state in stateCodes) {
   state_dir <- file.path(base_dir, state)
   facilities_data_path <- file.path(state_dir, paste0("Facilities_Data_", state, "_Clean.csv"))
 
-  if (file.exists(facilities_data_path)) {
-    facilities_data <- fread(facilities_data_path)
+  parquet_path <- sub("[.]csv$", ".parquet", facilities_data_path)
+  if (file.exists(facilities_data_path) || file.exists(parquet_path)) {
+    facilities_data <- if (file.exists(facilities_data_path)) {
+      fread(facilities_data_path)
+    } else {
+      as.data.table(arrow::read_parquet(parquet_path))
+    }
 
     if (state == "DC" && !is.null(all_facilities_data[["AK"]])) {
       example_state <- all_facilities_data[["AK"]]
@@ -59,13 +63,13 @@ if ("start_date" %in% names(combined_facilities_data) & "end_date" %in% names(co
 
 ggplot(combined_facilities_data, aes(x = date_range)) +
   geom_histogram(bins = 30, fill = "red", color = "black", alpha = 0.7, center = 0) +
-  scale_x_continuous(breaks = seq(0, max(combined_facilities_data$non_zero_count, na.rm = TRUE), by = 1000)) +
-  labs(title = "Histogram of non_zero_count", x = "Non-Zero Count", y = "Frequency") +
+  scale_x_continuous(breaks = seq(0, max(combined_facilities_data$date_range, na.rm = TRUE), by = 1000)) +
+  labs(title = "Length of facility records", x = "Days between first and last observations", y = "Units") +
   theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
-base_dir <- Sys.getenv("PHASED_STATES_HISTORICAL_DATA", unset="")
 usa_dir <- file.path(base_dir, "USA")
+if (!dir.exists(usa_dir)) dir.create(usa_dir, recursive = TRUE)
 
 facilities_na_reliability <- combined_facilities_data[
   !grepl("retired", Operating_Status, ignore.case = TRUE) &
@@ -74,7 +78,6 @@ facilities_na_reliability <- combined_facilities_data[
        is.na(mean_SO2_lbs_MW) |
        Estimated_NameplateCapacity_MW == 0 | max_gen_MW == 0)
 ]
-#facilities_na_reliability <- combined_facilities_data
 cat("Number of facilities with NA reliability or zero max_gen_MW:", nrow(facilities_na_reliability), "\n")
 
 facilities_na_reliability[
@@ -84,7 +87,7 @@ facilities_na_reliability[
 cat("Replaced Reliability_Label with NA for unmatched facilities.\n")
 
 facilities_high_reliability <- combined_facilities_data[Reliability_Label == "High"]
-# CF factor for high reliablity
+# 2. We estimate rates from high-reliability records with capacity factors at or below one.
 facilities_high_reliability$CF <- facilities_high_reliability$mean_gen_MW /facilities_high_reliability$Estimated_NameplateCapacity_MW
 facilities_high_reliability <- facilities_high_reliability[facilities_high_reliability$CF <= 1, ]
 facilities_high_reliability[, mean_HI_mmBtu_per_MW := mean_Heat_Input_mmBtu / mean_gen_MW]
@@ -92,7 +95,6 @@ facilities_high_reliability <- facilities_high_reliability[!is.na(mean_CO2_tons_
                                                              !is.na(mean_SO2_lbs_MW) &
                                                              !is.na(mean_NOx_lbs_MW) &
                                                              !is.na(mean_HI_mmBtu_per_MW)]
-
 
 cat("Number of high-reliability facilities:", nrow(facilities_high_reliability), "\n")
 
@@ -140,7 +142,6 @@ find_similar_unit_exact <- function(target, high_rel_data) {
         Estimated_NameplateCapacity_MW <= (target_capacity + 20)
     ]
     if (nrow(matched) > 0) {
-      nrow(matched)
       matched[, capacity_diff := abs(Estimated_NameplateCapacity_MW - target_capacity)]
       return(matched[which.min(capacity_diff)]$Facility_Unit.ID)
     }
@@ -151,7 +152,6 @@ find_similar_unit_exact <- function(target, high_rel_data) {
       Primary_Fuel_Type == target_primary_fuel
   ]
   if (nrow(matched_no_capacity) > 0) {
-    nrow(matched_no_capacity)
     return(matched_no_capacity$Facility_Unit.ID[1])
   }
 
@@ -159,7 +159,6 @@ find_similar_unit_exact <- function(target, high_rel_data) {
     Unit_Type_Standard == target_unit_type
   ]
   if (nrow(matched_unit) > 0) {
-    nrow(matched_unit)
     return(matched_unit$Facility_Unit.ID[1])
   }
   return(NA_character_)
@@ -213,16 +212,13 @@ combined_facilities_data <- merge(
   suffixes = c("", "_estimate")
 )
 
-# Convert 'Commercial_Operation_Date' to Date format if not already
+# 3. We calculate age from the first commercial operation year.
 combined_facilities_data$Commercial_Operation_Date <- as.Date(combined_facilities_data$Commercial_Operation_Date)
 
-# Extract the year from the 'Commercial_Operation_Date'
 combined_facilities_data$Operation_Year <- format(combined_facilities_data$Commercial_Operation_Date, "%Y")
 
-# Calculate the age of the facility
 current_year <- 2024
 combined_facilities_data$Age_of_Facility <- current_year - as.numeric(combined_facilities_data$Operation_Year)
-
 
 output_path <- file.path(usa_dir, "Facilities_Data_USA_Clean.csv")
 fwrite(combined_facilities_data, output_path)

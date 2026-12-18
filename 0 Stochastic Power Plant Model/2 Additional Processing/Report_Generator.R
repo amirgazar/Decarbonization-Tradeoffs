@@ -1,4 +1,3 @@
-# Load the packages from the specified library
 library("httr")
 library("htmltools")
 library("jsonlite")
@@ -7,82 +6,67 @@ library("lubridate")
 library(rmarkdown)
 library(dplyr)
 
-# Define state codes
-stateCodes <- c("AK", "AL", "AR", "AZ", "CA", "CO", "CT", "DC", "DE", "FL", "GA", "HI",
-                "IA", "ID", "IL", "IN", "KS", "KY", "LA", "MA", "MD", "ME", "MI", "MN",
-                "MO", "MS", "MT", "NC", "ND", "NE", "NH", "NJ", "NM", "NV", "NY", "OH",
-                "OK", "OR", "PA", "PR", "RI", "SC", "SD", "TN", "TX", "UT", "VA", "VT",
-                "WA", "WI", "WV", "WY")
+# 1. We prepare one report per unit in the selected state.
+state <- Sys.getenv("PHASED_REPORT_STATE", unset = "NH")
 
-state <- c("MA", "RI", "CT", "VT", "ME", "NH")
-state <- "NH"
+root <- Sys.getenv("PHASED_ROOT", unset=getwd())
+base_dir <- Sys.getenv("PHASED_STATES_HISTORICAL_DATA", unset=file.path(root, "4 External Data/U.S. EPA CAMPD"))
+template_dir <- Sys.getenv("PHASED_AUTOMATION", unset=file.path(root, "0 Stochastic Power Plant Model", "2 Additional Processing"))
 
-# Define the base directory
-base_dir <- Sys.getenv("PHASED_STATES_HISTORICAL_DATA", unset="")
-
-# Define the state directory dynamically
 state_dir <- file.path(base_dir, state)
 
-# Define the path to read the facilities data
 facilities_data_path <- file.path(state_dir, paste0("Facilities_Data_", state, "_Clean.csv"))
 emissions_data_path <- file.path(state_dir, paste0("Hourly_Stochastic_Gen_", state, ".csv"))
 
-# Read the CSV file into a data.table
 emissions_data <- fread(emissions_data_path)
-facilities_data <- fread(facilities_data_path)
+# 2. We use the cleaned facility CSV if supplied, or the Parquet table prepared from CAMPD.
+facilities_data <- if (file.exists(facilities_data_path)) {
+  fread(facilities_data_path)
+} else {
+  as.data.table(arrow::read_parquet(sub("[.]csv$", ".parquet", facilities_data_path)))
+}
 
-# Select the most recent year for each Facility_Unit.ID
+# 3. We use the latest operating status for each unit.
 facilities_data <- facilities_data[ , .SD[which.max(Year)], by = "Facility_Unit.ID"]
 
-# Identify Facility_Unit.IDs that are "Retired" in facilities_data
+# 4. We omit retired units from the state totals used to calculate emissions shares.
 retired_ids <- facilities_data[grepl("Retired", Operating_Status), Facility_Unit.ID]
 
-# Exclude those Facility_Unit.IDs from emissions_data
 emissions_data_operating <- emissions_data[!Facility_Unit.ID %in% retired_ids]
 
-# Define a function to calculate mean of sums for a given column prefix
+# 5. We multiply generation by the matching pollutant rate at each percentile.
 calculate_sum <- function(column_prefix) {
-  # Create an empty data.table to store results for each i
   result_dt <- data.table()
 
-  # Loop through 1 to 99 to calculate sums for each column
   for (i in 1:99) {
-    column_name <- paste0(column_prefix, "_", i)  # Generate the column name
-    column_gen <- paste0("Gen_", i)  # Generate the column name
-    # Calculate sum for each Facility_Unit.ID, then take the mean of the sums
+    column_name <- paste0(column_prefix, "_", i)
+    column_gen <- paste0("Gen_", i)
     sum_value <- emissions_data_operating[
-      is.finite(get(column_gen)) & is.finite(get(column_name)),  # Filter finite values for column_gen and current column
+      is.finite(get(column_gen)) & is.finite(get(column_name)),
       .(sum_value = sum(get(column_gen) * get(column_name) / 1e3, na.rm = TRUE))
     ]
 
-    # Add the sum_value to the data.table as a new column
     result_dt[, (paste0(column_prefix, "_", i)) := sum_value$sum_value]
   }
 
-  return(result_dt)  # Return the data.table with all sums for this prefix
+  return(result_dt)
 }
 
-# List of column prefixes to apply the function
 column_prefixes <- c("CO2", "NOx", "SO2")
 
-# Create a data.table to store results for all column prefixes
 sums_results <- data.table()
 
-# Loop through each prefix and bind the results into the sums_results data.table
 for (prefix in column_prefixes) {
   result_dt <- calculate_sum(prefix)
-  sums_results <- cbind(sums_results, result_dt)  # Combine results from all prefixes
+  sums_results <- cbind(sums_results, result_dt)
 }
 
-# Create the Reports folder
 report_dir <- file.path(state_dir, "Reports")
 if (!dir.exists(report_dir)) {
   dir.create(report_dir)
 }
 
-# Loop through each Facility_Unit.ID
 unique_facilities <- unique(facilities_data$Facility_Unit.ID)
-#unique_facilities<-"54605_001"
 
 for (facility in unique_facilities) {
   facility_name <- facilities_data %>%
@@ -94,7 +78,7 @@ for (facility in unique_facilities) {
   facility_data <- emissions_data %>%
     filter(Facility_Unit.ID == facility)
 
-  # Skip the facility if no data is available or if max_gen is zero
+  # 6. We skip units with no hourly records or zero maximum output.
   if (nrow(facility_data) == 0 || facilities_data$max_gen_MW[facilities_data$Facility_Unit.ID == facility][1] == 0) {
     next
   }
@@ -102,7 +86,7 @@ for (facility in unique_facilities) {
   report_path <- file.path(report_dir, paste0("Report_", facility, ".pdf"))
 
   rmarkdown::render(
-    input = file.path(Sys.getenv("PHASED_AUTOMATION", unset=""), "facility_report_template.Rmd"),
+    input = file.path(template_dir, "facility_report_template.Rmd"),
     output_file = report_path,
     params = list(
       state = facilities_data$State[facilities_data$Facility_Unit.ID == facility][1],
@@ -125,4 +109,3 @@ for (facility in unique_facilities) {
   )
   gc()
 }
-

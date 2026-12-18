@@ -1,24 +1,17 @@
-if (!isTRUE(getOption("phased.r1.cost_runner", FALSE))) stop("Source 1 Run full cost pipeline_R1.R, not individual cost components")
-# Load libraries
+if (!isTRUE(getOption("phased.cost_runner", FALSE))) stop("Start with 1 Run costs.R.")
+# 1. We load the packages for cost aggregation.
 library(data.table)
 library(dplyr)
 library(tidyr)
 library(ggplot2)
-# scale_fill_viridis_d is supplied by ggplot2 already loaded above;
-# a separate viridis package must not block the accounting stage.
 library(scales)
-# this sequential script does not call future or future.apply;
-# do not require unused parallel packages to execute the accounting stage.
 library(tools)
 library(stringr)
 
-
-#-: shared uniform ATB CAPEX/FOM trajectory draws.
-# The uniform is an author assumption: maximum differential entropy on a bounded
-# cost interval with no further prior constraints. ATB cases are not probabilities.
-# Endpoints retain their Advanced/Conservative orientation, even if they cross.
-# One U per simulation/technology/component applies to all years and pathways;
-# NPV interpolation equals yearwise interpolation under linear cost accounting.
+# 2. We draw uniformly between the Advanced and Conservative ATB estimates for capital and fixed O&M costs.
+# 3. We keep the scenario order even when the two cost estimates cross.
+# 4. We use one draw per simulation, technology and component across all years and pathways.
+# 5. We can interpolate discounted totals because the same draw applies in every year.
 review_sample_atb <- function(fossil, nonfossil, simulations, seed = 20260906L) {
   f <- as.data.table(copy(fossil))[, .(Pathway, Technology=paste0("Fossil:",Fuel),
                                      Component=Cost_Type, Case=Scenario, Amount=NPV)]
@@ -32,8 +25,8 @@ review_sample_atb <- function(fossil, nonfossil, simulations, seed = 20260906L) 
   ids <- sort(unique(as.character(simulations)))
   if (!length(ids) || anyNA(ids)) stop("Simulation IDs required")
   draws <- CJ(Simulation=ids,Technology=sort(unique(b$Technology)),Component=c("CAPEX","FOM"))
-  # Local per-key seeds preserve pathway pairing and are independent of batching,
-  # row order, the discount-rate run, and the caller's dispatch RNG state.
+  # 6. We set a seed for each simulation, technology and component so the draws do not depend on row order or discount rate.
+  # 7. We restore the caller’s random number settings when we finish.
   had_seed <- exists(".Random.seed",envir=.GlobalEnv,inherits=FALSE)
   if(had_seed) old_seed <- get(".Random.seed",envir=.GlobalEnv)
   old_kind <- RNGkind()
@@ -50,43 +43,38 @@ review_sample_atb <- function(fossil, nonfossil, simulations, seed = 20260906L) 
        draws=draws,bounds=b,seed=seed)
 }
 
-
-# Listing all files in the folder and subfolders
-#--- Stepwise
-# explicit cost input/output folders for a reproducible local or ARC run.
-# Required variables prevent accidentally reading/writing a different checkout.
+# 8. We use the input and output folders selected by the cost runner.
 folder_path <- Sys.getenv("PHASED_COST_INPUT_DIR")
 output_path <- Sys.getenv("PHASED_COST_OUTPUT_DIR")
 if (!nzchar(folder_path) || !dir.exists(folder_path) || !nzchar(output_path))
   stop("Set PHASED_COST_INPUT_DIR and PHASED_COST_OUTPUT_DIR for this discount-rate run")
 dir.create(output_path, recursive=TRUE, showWarnings=FALSE)
 
-# read only component totals because facility-level air audit files exceed memory at 1,000 simulations.
-required_tables_R1 <- c("CAPEX_Fixed_Fossil","CAPEX_Fixed_Non_Fossil","CAPEX_FOM_Imports",
+# 9. We read component totals and leave the large facility records in their separate files.
+required_tables <- c("CAPEX_Fixed_Fossil","CAPEX_Fixed_Non_Fossil","CAPEX_FOM_Imports",
  "VOM_Fossil_by_Simulation","VOM_Non_Fossil","Imports","Fuel_Fossil_per_Simulation",
  "Fuel_Non_Fossil","GHG_Emissions_per_simulation","Air_Emissions_Existing","Air_Emissions_New",
  "Unmet_demand","CAPEX_FOM_CAN_Hydro","CH4_CAN_Hydro")
-csv_files <- file.path(folder_path,paste0(required_tables_R1,".csv"))
+csv_files <- file.path(folder_path,paste0(required_tables,".csv"))
 if(any(!file.exists(csv_files)))stop("Missing required component totals: ",paste(basename(csv_files[!file.exists(csv_files)]),collapse=", "))
 for(file in csv_files) {
  name <- file_path_sans_ext(basename(file))
  assign(name,fread(file),envir=environment())
 }
 
-# $ to b$
+# 10. We convert dollars to billions of dollars.
 billion <- 1e9
 
-# Grab all sims and paths
+# 11. We identify all simulations and pathways.
 sims <- Imports %>%
   distinct(Simulation)
 paths <- Imports %>%
   distinct(Pathway)
 
-# CAPEX and FOM
-# Fossil
+# 12. We calculate capital costs and fixed O&M for fossil plants.
 total_CAPEX_FOM_Fossil <- CAPEX_Fixed_Fossil %>%
-  rename(Cost_Category = Scenario) %>%  # Rename Cost_Type to Cost_Category
-  group_by(Cost_Category, Pathway) %>%  # Use Cost_Category in grouping
+  rename(Cost_Category = Scenario) %>%
+  group_by(Cost_Category, Pathway) %>%
   summarise(
     FOM = sum(ifelse(Cost_Type == "FOM", NPV, 0)),
     CAPEX = sum(ifelse(Cost_Type == "CAPEX", NPV, 0)),
@@ -94,7 +82,7 @@ total_CAPEX_FOM_Fossil <- CAPEX_Fixed_Fossil %>%
   ) %>%
   mutate(Technology = "Fossil Fuels")
 
-# Imports
+# 13. We calculate intertie capital costs and fixed O&M.
 total_CAPEX_FOM_Imports <- CAPEX_FOM_Imports %>%
   group_by(Pathway, Cost_Type) %>%
   summarise(FOM = sum(NPV_FOM), CAPEX = sum(NPV_CAPEX), .groups = 'drop') %>%
@@ -116,7 +104,7 @@ total_CAPEX_FOM_Imports <- total_CAPEX_FOM_Imports %>%
     TRUE ~ Cost_Category
   ))
 
-# Non Fossil
+# 14. We calculate capital costs and fixed O&M for non-fossil technologies.
 total_CAPEX_Fixed_Non_Fossil <- CAPEX_Fixed_Non_Fossil %>%
   group_by(Pathway, ATB_Scenario, Technology) %>%
   summarise(
@@ -126,7 +114,7 @@ total_CAPEX_Fixed_Non_Fossil <- CAPEX_Fixed_Non_Fossil %>%
   ) %>%
   rename(Cost_Category = ATB_Scenario)
 
-# Combine
+# 15. We combine the plant and intertie estimates.
 total_CAPEX_FOM <- bind_rows(total_CAPEX_FOM_Fossil, total_CAPEX_Fixed_Non_Fossil, total_CAPEX_FOM_Imports)
 
 total_CAPEX_FOM <- total_CAPEX_FOM %>%
@@ -149,8 +137,7 @@ total_CAPEX_FOM <- total_CAPEX_FOM %>%
     .groups = 'drop'
   )
 
-
-# Expand CAPEX and FOM for every simulation
+# 16. We apply the cost cases to each simulation.
 total_CAPEX_FOM <- total_CAPEX_FOM %>%
   tidyr::crossing(sims) %>%
   select(Simulation, everything())
@@ -161,16 +148,15 @@ total_CAPEX <- total_CAPEX_FOM %>%
          CAPEX_max_bUSD,
          CAPEX_min_bUSD)
 
-# FOM‐only summary
+# 17. We summarize fixed O&M separately.
 total_FOM  <- total_CAPEX_FOM %>%
   select(Simulation, Pathway,
          FOM_mean_bUSD,
          FOM_max_bUSD,
          FOM_min_bUSD)
 
-# Sample ATB costs in each run; imports keep their separate
-# non-ATB valuation assumptions. Legacy *_mean_bUSD names now hold a trial draw.
-# *_min/max_bUSD remain deterministic case envelopes, not Monte Carlo quantiles.
+# 18. We draw ATB costs for each simulation and price interties separately.
+# 19. We store each draw in the mean columns and the case bounds in the minimum and maximum columns.
 atb_sample <- review_sample_atb(CAPEX_Fixed_Fossil,CAPEX_Fixed_Non_Fossil,sims$Simulation)
 for (component in c("CAPEX","FOM")) {
   sampled <- atb_sample$totals[Component==component]
@@ -183,7 +169,7 @@ for (component in c("CAPEX","FOM")) {
   if(anyNA(target)) stop("Missing sampled CAPEX/FOM or fixed import cost key")
   target[,(paste0(component,"_mean_bUSD")):=Amount+Fixed_import]
   target[,c("Amount","Fixed_import"):=NULL]
-  # Restore the simulation type used by the unchanged downstream component tables.
+  # 20. We match the simulation ID format in the other component tables.
   target[,Simulation:=sims$Simulation[match(Simulation,as.character(sims$Simulation))]]
   if(component=="CAPEX") total_CAPEX <- target else total_FOM <- target
 }
@@ -191,8 +177,7 @@ fwrite(atb_sample$draws,file.path(output_path,"ATB_CAPEX_FOM_Common_Draws.csv"))
 fwrite(atb_sample$bounds,file.path(output_path,"ATB_CAPEX_FOM_Endpoint_NPVs.csv"))
 writeLines(paste("Seed",atb_sample$seed,"; uniform trajectory interpolation; revised mean columns contain trial draws"),
            file.path(output_path,"ATB_CAPEX_FOM_Sampling.txt"))
-# Variable Costs
-# Fossil
+# 21. We calculate variable O&M for fossil plants.
 total_VOM_Fossil <- VOM_Fossil_by_Simulation %>%
   group_by(Simulation, Pathway, scenario) %>%
   summarise(VOM = sum(NPV), .groups = 'drop') %>%
@@ -200,7 +185,7 @@ total_VOM_Fossil <- VOM_Fossil_by_Simulation %>%
 total_VOM_Fossil <- total_VOM_Fossil %>%
   mutate(Technology = "Fossil Fuels")
 
-# Non Fossil
+# 22. We calculate variable O&M for non-fossil technologies.
 total_VOM_Non_Fossil <- VOM_Non_Fossil %>%
   group_by(Simulation, Pathway, ATB_Scenario, Technology) %>%
   summarise(VOM = sum(NPV), .groups = 'drop') %>%
@@ -212,7 +197,7 @@ total_VOM_Non_Fossil <- VOM_Non_Fossil %>%
     TRUE ~ Technology
   ))
 
-# Combine
+# 23. We combine variable O&M across technologies.
 total_VOM <- bind_rows(total_VOM_Fossil, total_VOM_Non_Fossil)
 total_VOM <- total_VOM %>%
   group_by(Simulation, Pathway, Cost_Category) %>%
@@ -230,9 +215,7 @@ total_VOM <- total_VOM %>%
     .groups = 'drop'
   )
 
-
-# Imports Costs
-# Imports
+# 24. We sum electricity purchases by simulation, pathway and price case.
 total_Imports <- Imports %>%
   group_by(Simulation, Pathway, Cost_Type) %>%
   summarise(Imports = sum(NPV), .groups = 'drop') %>%
@@ -252,7 +235,7 @@ total_Imports <- total_Imports %>%
     .groups = 'drop'
   )
 
-# Imports for pathway B3
+# 25. We retain purchases from New York and New Brunswick in B3(2).
 B3_rows <- Imports %>%
   filter(Pathway == "B3")
 B3_2_Imports <- B3_rows %>%
@@ -276,8 +259,7 @@ B3_2_Imports <- B3_2_Imports %>%
     .groups = 'drop'
   )
 
-# Fuel Costs
-# Fossil
+# 26. We calculate fossil fuel costs.
 scenarios <- c("Advanced", "Conservative", "Moderate")
 total_Fuel_Fossil <- Fuel_Fossil_per_Simulation %>%
   group_by(Simulation, Pathway) %>%
@@ -287,7 +269,7 @@ total_Fuel_Fossil <- Fuel_Fossil_per_Simulation %>%
   ) %>%
   crossing(Cost_Scenario = scenarios)
 
-# Non Fossil
+# 27. We calculate non-fossil fuel costs.
 total_Fuel_Non_Fossil <- Fuel_Non_Fossil %>%
   group_by(Simulation, Pathway, ATB_Scenario) %>%
   summarise(Fuel_bUSD = sum(NPV)/billion, .groups = "drop") %>%
@@ -308,7 +290,7 @@ total_Fuel <- total_Fuel %>%
     .groups = 'drop'
   )
 
-# GHG Emissions
+# 28. We include greenhouse gas damages.
 total_GHG_Emissions <- GHG_Emissions_per_simulation %>%
   group_by(Simulation, Pathway) %>%
   summarize(
@@ -318,14 +300,13 @@ total_GHG_Emissions <- GHG_Emissions_per_simulation %>%
     .groups = 'drop'
   )
 
-# include both existing-unit and new-unit air damages in total cost.
-# Upstream tables each have one scalar NPV per simulation/pathway, not case draws.
+# 29. We check the existing and new plant results for duplicate records and invalid costs.
 if (!exists("Air_Emissions_New")) stop("Air_Emissions_New.csv is required; do not silently omit new-unit damages")
 for (air_table in list(Air_Emissions_Existing,Air_Emissions_New)) {
   if (anyDuplicated(as.data.frame(air_table)[c("Simulation","Pathway")])) stop("Duplicate air-damage simulation/pathway key")
   if (any(!is.finite(air_table$NPV))) stop("Nonfinite air-damage NPV")
 }
-# Air Emissions
+# 30. We sum air pollution damages from existing and new plants within each simulation.
 total_Air_Emissions <- bind_rows(Air_Emissions_Existing,Air_Emissions_New) %>%
   group_by(Simulation, Pathway) %>%
   summarize(
@@ -335,7 +316,7 @@ total_Air_Emissions <- bind_rows(Air_Emissions_Existing,Air_Emissions_New) %>%
     .groups = 'drop'
   )
 
-# Unmet Demand
+# 31. We include the cost of unmet demand.
 total_Unmet_demand <- Unmet_demand %>%
   group_by(Simulation, Pathway) %>%
   summarize(
@@ -345,14 +326,12 @@ total_Unmet_demand <- Unmet_demand %>%
     .groups = 'drop'
   )
 
-
-# Canadian Side costs
-# Outside the fence line, Pathway B3(2)
+# 32. We include Canadian hydropower costs in B3(2).
 total_CAN_range <- CAPEX_FOM_CAN_Hydro %>%
-# Group Canadian costs by simulation so total-cost joins preserve paired draws.
+# 33. We keep capital and operating cost bounds paired by simulation.
   group_by(Simulation) %>%
   summarise(
-# Include hydro VOM because module 12 calculates it as part of the Canadian boundary.
+# 34. We keep separate hydro VOM at zero because Module 12 includes it in annual O&M.
     CAN_VOM_max_bUSD = max(NPV_VOM) / billion,
     CAN_VOM_mean_bUSD = mean(NPV_VOM) / billion,
     CAN_VOM_min_bUSD = min(NPV_VOM) / billion,
@@ -375,48 +354,46 @@ total_CAN_CH4_range <- CH4_CAN_Hydro %>%
   ) %>%
   mutate(Pathway = "B3")
 
-
-# All Canada side costs + adjusted Imports
+# 35. We combine hydropower costs and methane damages.
 total_CAN <- dplyr::left_join(
   total_CAN_range,
   total_CAN_CH4_range,
   by = c("Simulation","Pathway")
 )
-# Check simulation keys because Canadian costs must remain specific to each run.
+# 36. We check that each simulation has one complete set of Canadian costs.
 stopifnot(setequal(total_CAN$Simulation,sims$Simulation),!anyDuplicated(total_CAN[c("Simulation","Pathway")]),!anyNA(total_CAN))
 
 total_CAN <- merge(B3_2_Imports, total_CAN, by = c("Simulation","Pathway"))
 
-
-# sample the remaining documented ranges so paired total costs include their joint variation.
-if (isTRUE(getOption("phased.r1.sample_cost_ranges", TRUE))) {
- source(file.path(review_root,"3 Total Costs/8 Total Costs/Cost_coefficient_sampling_R1.R"),local=TRUE)
- coefficient_inputs_R1 <- mget(c("VOM_Fossil_by_Simulation","VOM_Non_Fossil","Fuel_Non_Fossil",
+# 37. We sample the remaining cost ranges and add them to the same simulation.
+if (isTRUE(getOption("phased.sample_cost_ranges", TRUE))) {
+ source(file.path(review_root,"3 Total Costs/8 Total Costs/Cost_coefficient_sampling.R"),local=TRUE)
+ coefficient_inputs <- mget(c("VOM_Fossil_by_Simulation","VOM_Non_Fossil","Fuel_Non_Fossil",
   "Imports","CAPEX_FOM_Imports","CAPEX_FOM_CAN_Hydro","CH4_CAN_Hydro"),inherits=FALSE)
- coefficient_sample_R1 <- r1_sample_cost_ranges(coefficient_inputs_R1,sims$Simulation)
- sampled_R1 <- copy(coefficient_sample_R1$totals)
+ coefficient_sample <- sample_cost_ranges(coefficient_inputs,sims$Simulation)
+ sampled_costs <- copy(coefficient_sample$totals)
  for(k in c("CAPEX","FOM")) {
-  combined <- rbindlist(list(sampled_R1[Component==k],atb_sample$totals[Component==k]))[,.(Amount=sum(Amount)),by=.(Simulation,Pathway,Component)]
-  if(k=="CAPEX")total_CAPEX<-r1_replace_sample(total_CAPEX,combined,k) else total_FOM<-r1_replace_sample(total_FOM,combined,k)
+  combined <- rbindlist(list(sampled_costs[Component==k],atb_sample$totals[Component==k]))[,.(Amount=sum(Amount)),by=.(Simulation,Pathway,Component)]
+  if(k=="CAPEX")total_CAPEX<-replace_sample(total_CAPEX,combined,k) else total_FOM<-replace_sample(total_FOM,combined,k)
  }
- total_VOM <- r1_replace_sample(total_VOM,sampled_R1,"VOM")
- # keep fossil fuel prices fixed because their saved inputs supply one price trajectory, not bounds.
- fixed_fuel_R1 <- as.data.table(Fuel_Fossil_per_Simulation)[,.(Simulation=as.character(Simulation),Pathway,Component="Fuel",Amount=sum_NPV)]
- fuel_R1 <- rbindlist(list(sampled_R1[Component=="Fuel"],fixed_fuel_R1))[,.(Amount=sum(Amount)),by=.(Simulation,Pathway,Component)]
- total_Fuel <- r1_replace_sample(total_Fuel,fuel_R1,"Fuel")
- total_Imports <- r1_replace_sample(total_Imports,sampled_R1,"Imports")
- for(k in c("CAN_CAPEX","CAN_FOM","CAN_VOM","CAN_CH4"))total_CAN<-r1_replace_sample(total_CAN,sampled_R1,k)
- # use the same link draws in both B3 boundaries; substitute Canadian costs for Quebec purchases only.
- links_R1 <- coefficient_sample_R1$details[Component=="Imports",.(Simulation,Pathway,Jurisdiction=sub("Purchase:","",Technology,fixed=TRUE),Cost=Amount)]
- adjusted_R1 <- links_R1[Pathway=="B3" & Jurisdiction!="QC",.(Amount=sum(Cost)),by=.(Simulation,Pathway)]
- adjusted_R1[,Component:="CAN_Imports_adj"]
- total_CAN <- r1_replace_sample(total_CAN,adjusted_R1,"CAN_Imports_adj")
- fwrite(links_R1,file.path(output_path,"Import_link_draws_R1.csv"))
- fwrite(coefficient_sample_R1$draws,file.path(output_path,"Additional_cost_common_draws_R1.csv"))
- fwrite(coefficient_sample_R1$details,file.path(output_path,"Additional_cost_samples_R1.csv"))
- fwrite(data.table(Version="bounded_coefficients_v1",Distribution="Uniform interpolation between existing endpoint cases",
-  Fixed="Fossil fuel prices; AP4 damage coefficients; GHG schedules within each rate; unmet-demand value",
-  Pairing="Shared by simulation/technology/component across pathways, years, batches and rates"),file.path(output_path,"Cost_sampling_settings_R1.csv"))
+ total_VOM <- replace_sample(total_VOM,sampled_costs,"VOM")
+ # 38. We use the oil draw already applied in Module 6 and the fixed coal, gas and wood fuel prices.
+ fixed_fuel_costs_drawn <- as.data.table(Fuel_Fossil_per_Simulation)[,.(Simulation=as.character(Simulation),Pathway,Component="Fuel",Amount=sum_NPV)]
+ fuel_costs_drawn <- rbindlist(list(sampled_costs[Component=="Fuel"],fixed_fuel_costs_drawn))[,.(Amount=sum(Amount)),by=.(Simulation,Pathway,Component)]
+ total_Fuel <- replace_sample(total_Fuel,fuel_costs_drawn,"Fuel")
+ total_Imports <- replace_sample(total_Imports,sampled_costs,"Imports")
+ for(k in c("CAN_CAPEX","CAN_FOM","CAN_VOM","CAN_CH4"))total_CAN<-replace_sample(total_CAN,sampled_costs,k)
+ # 39. We use the same price draws for both B3 cases and replace only Québec purchases with Canadian costs.
+ import_link_costs <- coefficient_sample$details[Component=="Imports",.(Simulation,Pathway,Jurisdiction=sub("Purchase:","",Technology,fixed=TRUE),Cost=Amount)]
+ adjusted_import_costs <- import_link_costs[Pathway=="B3" & Jurisdiction!="QC",.(Amount=sum(Cost)),by=.(Simulation,Pathway)]
+ adjusted_import_costs[,Component:="CAN_Imports_adj"]
+ total_CAN <- replace_sample(total_CAN,adjusted_import_costs,"CAN_Imports_adj")
+ fwrite(import_link_costs,file.path(output_path,"Import_link_draws.csv"))
+ fwrite(coefficient_sample$draws,file.path(output_path,"Additional_cost_common_draws.csv"))
+ fwrite(coefficient_sample$details,file.path(output_path,"Additional_cost_samples.csv"))
+ fwrite(data.table(Version="bounded_coefficients_v1",Distribution="Uniform interpolation between endpoints, including the oil fuel draw in Module 6",
+  Fixed="Coal, gas and wood fuel prices; AP4 damage coefficients; GHG schedules within each rate; unmet-demand value",
+  Pairing="Shared by simulation/technology/component across pathways, years, batches and rates"),file.path(output_path,"Cost_sampling_settings.csv"))
 }
 
 full_grid <- expand_grid(
@@ -433,8 +410,7 @@ total_CAN_full <- total_CAN_full %>%
     )
   )
 
-
-# -- Merging all datasets ---
+# 40. We collect the cost components for each simulation and pathway.
 sim_lists <- list(
   CAPEX   = total_CAPEX,
   FOM     = total_FOM,
@@ -447,49 +423,46 @@ sim_lists <- list(
   CAN     = total_CAN_full
 )
 
-# full‐join all the sim‐tables together on Simulation + Pathway
+# 41. We match every component by simulation and pathway.
 All_Costs <- purrr::reduce(sim_lists, full_join, by = c("Simulation","Pathway"))
-# /: missing component outputs are not statistical outliers.
-# Stop for review instead of silently deleting incomplete simulation/pathway rows.
+# 42. We save incomplete rows for review and stop if any components are missing.
 if (any(!complete.cases(All_Costs))) {
   write.csv(All_Costs[!complete.cases(All_Costs), ],
             file.path(output_path, "Incomplete_Cost_Rows.csv"), row.names = FALSE)
   stop("Incomplete cost components: inspect Incomplete_Cost_Rows.csv before reporting results.")
 }
 
-
-# Adjusting B3
-# pull out the original B3 rows
+# 43. We use the same B3 dispatch for two cost cases.
 B3_base <- All_Costs %>% filter(Pathway == "B3")
 
-# make B3(1) with CAN_ cols zeroed
+# 44. We include electricity purchases and exclude Canadian hydropower costs in B3(1).
 B3_1_rows <- B3_base %>%
   mutate(
     Pathway = "B3(1)",
     across(starts_with("CAN_"), ~ 0)
   )
 
-# make B3(2) with Imports cols zeroed
+# 45. We include Canadian hydropower costs and the adjusted import bill in B3(2).
 B3_2_rows <- B3_base %>%
   mutate(
     Pathway = "B3(2)",
     across(starts_with("Imports"), ~ 0)
   )
 
-# combine and replace in the full table
+# 46. We replace the single B3 entry with the two cases.
 All_Costs_final <- All_Costs %>%
-  filter(Pathway != "B3") %>%           # drop the old B3 rows
-  bind_rows(B3_1_rows, B3_2_rows) %>%   # add the two new ones
+  filter(Pathway != "B3") %>%
+  bind_rows(B3_1_rows, B3_2_rows) %>%
   arrange(Simulation, Pathway)
 
-#--- Total costs calculation ----
+# 47. We sum each set of cost columns separately.
 All_Costs_final <- All_Costs_final %>%
   mutate(
     Total_Costs_mean_bUSD = rowSums(select(., ends_with("_mean_bUSD")), na.rm = TRUE),
     Total_Costs_max_bUSD  = rowSums(select(., ends_with("_max_bUSD")),  na.rm = TRUE),
     Total_Costs_min_bUSD  = rowSums(select(., ends_with("_min_bUSD")),  na.rm = TRUE)
   )
-# Eliminate any Simulation that we dont have all pathway results for
+# 48. We retain simulations that cover all pathways.
 all_paths <- All_Costs_final %>%
   distinct(Pathway) %>%
   nrow()
@@ -497,39 +470,38 @@ All_Costs_final <- All_Costs_final %>%
   group_by(Simulation) %>%
   filter(n_distinct(Pathway) == all_paths) %>%
   ungroup()
-# add in difference between B1 and other pathways
+# 49. We compare each pathway to B1 within the same simulation.
 All_Costs_final <- All_Costs_final %>%
   group_by(Simulation) %>%
   mutate(
-    # grab B1 for this simulation
+    # 50. We find the B1 totals.
     B1_mean = Total_Costs_mean_bUSD[Pathway == "B1"],
     B1_max  = Total_Costs_max_bUSD[Pathway == "B1"],
     B1_min  = Total_Costs_min_bUSD[Pathway == "B1"],
-    # subtract to get diffs
+    # 51. We subtract the corresponding B1 values.
     B1_Diff_mean_bUSD = Total_Costs_mean_bUSD - B1_mean,
     B1_Diff_max_bUSD  = Total_Costs_max_bUSD  - B1_max,
     B1_Diff_min_bUSD  = Total_Costs_min_bUSD  - B1_min
   ) %>%
   ungroup() %>%
-  # drop the temporary B1_* columns if you like
+  # 52. We drop the temporary reference columns.
   select(-B1_mean, -B1_max, -B1_min)
 
-# Save results
+# 53. We save the cost components, totals and differences for each simulation.
 write.csv(All_Costs_final,  file = file.path(output_path, "All_Costs_per_Simulation.csv"), row.names = FALSE)
 
-#── Building combined_ranges from All_Costs_final ───────────────────────────
-# 1) pivot-long, fold Canadian pieces, drop B1_Diff
+# 54. We group component estimates for the separate summary analysis.
 long_data <- All_Costs_final %>%
-  # 1) grab only the *_bUSD columns
+  # 55. We select the costs in billions of dollars.
   select(Pathway, Simulation, ends_with("_bUSD")) %>%
-  # 2) pivot into long form
+  # 56. We separate the cost category from the statistic.
   pivot_longer(
     cols          = -c(Pathway, Simulation),
     names_to      = c("Cost_Type", "Statistic"),
     names_pattern = "(.*)_(mean|min|max)_bUSD",
     values_to     = "Cost_bUSD"
   ) %>%
-  # 3) fold Canadian pieces into base Cost_Type
+  # 57. We group the Canadian costs with the corresponding components.
   mutate(
     Cost_Type = case_when(
       Cost_Type == "Air_emissions"           ~ "Air Emissions",
@@ -547,18 +519,17 @@ long_data <- All_Costs_final %>%
       TRUE                                   ~ Cost_Type
     )
   ) %>%
-  # 4) drop any unwanted types
+  # 58. We exclude the paired B1 differences from the cost breakdown.
   filter(Cost_Type != "B1_Diff") %>%
-  # 5) **collapse** CAN + original into one row (sum their costs)
+  # 59. We sum each component within its category.
   group_by(Pathway, Simulation, Cost_Type, Statistic) %>%
   summarise(
     Cost_bUSD = sum(Cost_bUSD, na.rm = TRUE),
     .groups   = "drop"
   )
 
-# /: report IQR flags for inspection, without deleting ensemble tails.
-# Flags use the central total only; case minimum/maximum columns are not extra costs.
-# Facility coverage must be audited separately; these flags do not prove incompleteness.
+# 60. We flag unusual totals using the interquartile range and retain them for review.
+# 61. We use the central total for this check and treat case bounds separately.
 outlier_sims <- All_Costs_final %>%
   group_by(Pathway, Simulation) %>%
   summarise(total_cost = sum(Total_Costs_mean_bUSD), .groups = "drop") %>%
@@ -574,11 +545,10 @@ outlier_sims <- All_Costs_final %>%
   distinct(Simulation) %>%
   pull(Simulation)
 
-
-# /: retain complete simulations regardless of their cost magnitude.
+# 62. We retain all complete simulations regardless of cost.
 write.csv(data.frame(Simulation = outlier_sims),
           file.path(output_path, "IQR_Flagged_Simulations.csv"), row.names = FALSE)
-# Re-aggregate without a magnitude-based exclusion.
+# 63. We summarize the full sample.
 combined_ranges <- long_data %>%
   group_by(Pathway, Cost_Type, Statistic) %>%
   summarise(
@@ -588,7 +558,7 @@ combined_ranges <- long_data %>%
 
 write.csv(combined_ranges,  file = file.path(output_path, "All_Costs.csv"), row.names = FALSE)
 
-## --- Additional analysis/plots ----
+# 64. We calculate additional pathway summaries.
 
 All_Costs_final_summary <- All_Costs_final %>%
   group_by(Pathway) %>%
@@ -599,8 +569,7 @@ All_Costs_final_summary <- All_Costs_final %>%
     .groups = 'drop'
   )
 
-# ---- Plot 1
-# --- Plotting Total Costs ---
+# 65. We compare total costs by pathway.
 stack_data <- All_Costs_final %>%
   group_by(Pathway) %>%
   summarise(
@@ -634,7 +603,7 @@ format_cost <- function(x) {
 }
 
 plot_total_costs <- ggplot() +
-  # stacked bars of mean component costs
+  # 66. We stack the mean costs by component.
   geom_bar(
     data     = stack_data %>% filter(Statistic == "mean"),
     aes(x     = Pathway,
@@ -643,7 +612,7 @@ plot_total_costs <- ggplot() +
     stat     = "identity",
     position = "stack"
   ) +
-  # min/max error bars around total cost
+  # 67. We show the minimum and maximum case totals.
   geom_errorbar(
     data = cost_stats,
     aes(
@@ -654,7 +623,7 @@ plot_total_costs <- ggplot() +
     width = 0.2,
     color = "black"
   ) +
-  # annotate max
+  # 68. We label the upper bound.
   geom_text(
     data = cost_stats,
     aes(
@@ -665,7 +634,7 @@ plot_total_costs <- ggplot() +
     vjust = -0.5,
     size  = 5
   ) +
-  # annotate min
+  # 69. We label the lower bound.
   geom_text(
     data = cost_stats,
     aes(
@@ -676,7 +645,7 @@ plot_total_costs <- ggplot() +
     vjust =  1.5,
     size  = 5
   ) +
-  # labels & theme
+  # 70. We set the axis and legend labels.
   labs(
     title = "Total 2024-NPV for Decarbonization Pathways in New England [2025–2050]",
     x     = "Pathway",
@@ -697,10 +666,10 @@ plot_total_costs <- ggplot() +
 
 print(plot_total_costs)
 
-# Direct costs per household in New England
-# 1. Number of households in New England (ACS 2023 1-yr estimate)
-households_NE <- 6153123  # from Census Reporter :contentReference[oaicite:0]{index=0}
-# 1. Compute direct costs per row
+# 71. We compare direct costs per household in New England.
+# 72. We use the 2023 American Community Survey one-year household estimate from Census Reporter.
+households_NE <- 6153123
+# 73. We add capital, O&M, fuel and import costs by row.
 direct_diffs <- All_Costs_final %>%
   mutate(
     Direct_mean_bUSD = CAPEX_mean_bUSD
@@ -719,7 +688,7 @@ direct_diffs <- All_Costs_final %>%
     + Fuel_min_bUSD
     + Imports_min_bUSD
   ) %>%
-  # grab A’s direct costs within each simulation
+  # 74. We identify direct costs for A in each simulation.
   group_by(Simulation) %>%
   mutate(
     A_Direct_mean = Direct_mean_bUSD[Pathway == "A"],
@@ -727,7 +696,7 @@ direct_diffs <- All_Costs_final %>%
     A_Direct_min  = Direct_min_bUSD[Pathway == "A"]
   ) %>%
   ungroup() %>%
-  # compute differences vs. A
+  # 75. We subtract the cost of A from each pathway.
   mutate(
     Diff_direct_mean = Direct_mean_bUSD - A_Direct_mean,
     Diff_direct_max  = Direct_max_bUSD  - A_Direct_max,
@@ -736,7 +705,7 @@ direct_diffs <- All_Costs_final %>%
   select(Simulation, Pathway,
          Diff_direct_mean, Diff_direct_min, Diff_direct_max)
 
-# 2. Summarize across all simulations by pathway
+# 76. We summarize the paired differences across simulations.
 summary_direct <- direct_diffs %>%
   group_by(Pathway) %>%
   summarise(
@@ -746,15 +715,14 @@ summary_direct <- direct_diffs %>%
     .groups = "drop"
   )
 
-# 2. Start from your summary_direct (which has Pathway,
-#    Mean_Diff_direct, Min_Diff_direct, Max_Diff_direct in bUSD)
+# 77. We express the differences as monthly costs per household.
 annual_per_hh <- summary_direct %>%
   mutate(
-    # convert bUSD → USD
+    # 78. We convert billions of dollars to dollars.
     Annual_Mean_USD         = Mean_Diff_direct * 1e9,
     Annual_Min_USD          = Min_Diff_direct  * 1e9,
     Annual_Max_USD          = Max_Diff_direct  * 1e9,
-    # per-household, per-month
+    # 79. We divide the total by the number of households and months.
     Mean_per_HH_per_Month   = Annual_Mean_USD / households_NE / 12 /25,
     Min_per_HH_per_Month    = Annual_Min_USD  / households_NE / 12 /25,
     Max_per_HH_per_Month    = Annual_Max_USD  / households_NE / 12 /25

@@ -1,0 +1,10 @@
+Discount_rate_pct,Series,Item,Value,Unit
+2,PHASED B1,Capital investment,203.6941276622,billion 2024 USD
+2,PHASED B1,Fixed operation and maintenance,80.5777407676,billion 2024 USD
+2,PHASED B1,Variable operation and maintenance,3.2229783589,billion 2024 USD
+2,PHASED B1,Fuel,20.8733693197,billion 2024 USD
+2,PHASED B1,Electricity purchases,31.8828552314,billion 2024 USD
+2,PHASED B1,Direct costs,340.2510713399,billion 2024 USD
+2,Massachusetts Roadmap,Adjusted All Options benchmark,343.5686976786,billion 2024 USD
+2,Comparison,B1 direct costs minus benchmark,-3.3176263387,billion 2024 USD
+2,Comparison,Difference relative to benchmark,-0.9656369632,percent

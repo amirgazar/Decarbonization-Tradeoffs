@@ -1,16 +1,14 @@
-# Install required libraries
 library(dplyr)
 library(readxl)
 library(ggplot2)
 library(lubridate)
-library(tidyverse)
 library(zoo)
 library(data.table)
 
-# Function to fill leap year data
+# 1. We average demand at the same hour on February 28 and March 1 to estimate February 29.
 fill_leap_year_data <- function(data) {
   for (year in unique(data$Year)) {
-    if (year %% 4 == 0 && (year %% 100 != 0 || year %% 400 == 0)) {  # Check if leap year
+    if (year %% 4 == 0 && (year %% 100 != 0 || year %% 400 == 0)) {
       for (hour in 0:23) {
         feb_28_data <- data[Year == year & Month == 2 & Day == 28 & Hour == hour, Demand]
         mar_1_data <- data[Year == year & Month == 3 & Day == 1 & Hour == hour, Demand]
@@ -31,10 +29,8 @@ fill_leap_year_data <- function(data) {
   return(data)
 }
 
-# Set the File Path
-file_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/Massachusetts 2050 Decarbonization Roadmap Study/Massachusetts Workbook of Energy Modeling Results 2024.xlsx")
+file_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/Massachusetts 2050 Decarbonization Roadmap Study/Massachusetts Workbook of Energy Modeling Results 2024.xlsx")
 
-# Demand Data
 sheet_name <- "11. Hourly Electric Load"
 demand_data <- read_excel(file_path, sheet = sheet_name, skip = 19)
 setDT(demand_data)
@@ -45,11 +41,10 @@ demand_data <- demand_data[, .(Year, Month, Day, Hour = Hour, Demand)]
 unique_years <- unique(demand_data$Year)
 unique_hours <- unique(demand_data$Hour)
 
-# We now know hourly demand for 2020, 2025,.... till 2050 (5-year), we will interpolate other years
+# 2. We align the five-year projections by month, day and hour.
 setorder(demand_data, Year, Month, Day, Hour)
 demand_data <- demand_data[, .(Hour = unique_hours, Demand), by = .(Year, Month, Day)]
 
-# Generate a complete sequence of datetime for interpolation
 complete_dt <- seq(ymd("2020-01-01", tz = "America/New_York"), ymd("2050-12-31", tz = "America/New_York"), by = "day")
 complete_dt <- data.table(
   Date = complete_dt,
@@ -59,13 +54,10 @@ complete_dt <- data.table(
 )
 complete_dt <- complete_dt[, .(Hour = unique_hours), by = .(Year, Month, Day)]
 
-# Merge with the original data to get missing time points
 demand_data <- merge(complete_dt, demand_data, by = c("Year", "Month", "Day", "Hour"), all.x = TRUE)
 
-# Check the number of hours for each day
 Count_daylight_savings<- demand_data[, .N, by = .(Year, Month, Day)]
 
-# Interpolate missing Demand values using SPLINE interpolation
 full_years <- seq(min(demand_data$Year), max(demand_data$Year))
 interpolated_data <- data.table()
 
@@ -74,8 +66,7 @@ for (hour in unique(demand_data$Hour)) {
     for (day in unique(demand_data$Day)) {
       subset_data <- demand_data[Month == month & Day == day & Hour == hour]
 
-      # This is to fix the leap year issues as we dont have leap year data
-      # Check if there are enough unique years with non-NA demand values
+      # 3. We fit a spline only when at least two years have demand observations.
       if (length(unique(subset_data$Year[!is.na(subset_data$Demand)])) > 1) {
         spline_result <- spline(subset_data$Year, subset_data$Demand, xout = full_years)
         interpolated <- data.table(
@@ -93,23 +84,20 @@ for (hour in unique(demand_data$Hour)) {
 
 demand_data <- interpolated_data
 
-# Interpolate Leap year hours
 demand_data <- fill_leap_year_data(demand_data)
 
-# Filtering years from 2024 to 2050
+# 4. We retain 2024–2050, label hours from 1 to 24 and convert demand to MW.
 demand_data <- demand_data[Year >= 2024 & Year <= 2050]
 demand_data[, Date := as.Date(ISOdate(Year, Month, Day, tz = "America/New_York"))]
-demand_data <- demand_data[, .(Date, Hour = Hour + 1, Demand = Demand * 1000)]# Demand in MW
+demand_data <- demand_data[, .(Date, Hour = Hour + 1, Demand = Demand * 1000)]
 
 demand_data <- unique(demand_data, by = c("Date", "Hour", "Demand"))
 
 Count_daylight_savings<- demand_data[, .N, by = .(Date)]
 
-# Save as CSV
-csv_path <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "2 Generation Expansion Model/1 Demand/1 Hourly Demand/demand_data.csv")
+csv_path <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "2 Generation Expansion Model/1 Demand/1 Hourly Demand/demand_data.csv")
 write.csv(demand_data, file = csv_path, row.names = FALSE)
 
-# Plotting March 1st Data
 march_1st_data <- demand_data %>%
   filter(format(Date, "%m-%d") == "03-01")
 
@@ -124,7 +112,6 @@ p<-ggplot(march_1st_data, aes(x = Hour, y = Demand, group = format(Date, "%Y"), 
   scale_x_continuous(breaks = 1:24)
 print(p)
 
-# Plotting July 1st Data
 july_1st_data <- demand_data %>%
   filter(format(Date, "%m-%d") == "07-01")
 
@@ -139,8 +126,6 @@ p<-ggplot(july_1st_data, aes(x = Hour, y = Demand, group = format(Date, "%Y"), c
   scale_x_continuous(breaks = 1:24)
 print(p)
 
-
-# Plotting November 1st Data
 nov_1st_data <- demand_data %>%
   filter(format(Date, "%m-%d") == "11-02")
 
@@ -155,7 +140,6 @@ p<-ggplot(nov_1st_data, aes(x = Hour, y = Demand, group = format(Date, "%Y"), co
   scale_x_continuous(breaks = 1:24)
 print(p)
 
-# Plotting Feb 29th Data Leap years
 nov_1st_data <- demand_data %>%
   filter(format(Date, "%m-%d") == "02-29")
 
@@ -170,7 +154,6 @@ p<-ggplot(nov_1st_data, aes(x = Hour, y = Demand, group = format(Date, "%Y"), co
   scale_x_continuous(breaks = 1:24)
 print(p)
 
-# Plot annual demand
 annual_demand <- demand_data %>%
   mutate(Year = year(ymd(Date))) %>%
   filter(Year >= 2024 & Year <= 2050) %>%
@@ -201,7 +184,7 @@ p<-ggplot(annual_load, aes(x = Year, y = load_TWh)) +
        y = "Load (TWh)")
 print(p)
 
-# Calculate daily mean demand for 2050
+# 5. We average the hourly demand for each day of 2050.
 daily_demand <- demand_data %>%
   mutate(Date = ymd(Date),
          Year = year(Date),
@@ -211,7 +194,6 @@ daily_demand <- demand_data %>%
   group_by(Date) %>%
   summarize(mean_demand_GW = mean(Demand, na.rm = TRUE) / 1000, .groups = 'drop')
 
-# Plot the daily mean demand for 2050
 p <- ggplot(daily_demand, aes(x = Date, y = mean_demand_GW)) +
   geom_line(color = "blue") +
   theme_minimal() +

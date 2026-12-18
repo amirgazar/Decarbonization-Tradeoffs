@@ -1,4 +1,3 @@
-# Required libraries
 library(dplyr)
 library(lubridate)
 library(purrr)
@@ -6,23 +5,16 @@ library(stringr)
 library(arrow)
 library(data.table)
 
-# Define state codes
 stateCodes <- c("CT", "ME", "MA", "NH", "RI", "VT")
 
-# Define the base directory
-base_dir <- file.path(Sys.getenv("PHASED_R1_ROOT", unset=getwd()), "4 External Data/U.S. EPA CAMPD")
+base_dir <- file.path(Sys.getenv("PHASED_ROOT", unset=getwd()), "4 External Data/U.S. EPA CAMPD")
 
 process_state_data <- function(state) {
-  # Define directories and file paths
   emissions_dir <- file.path(base_dir, state, "Yearly")
   facilities_data_path <- file.path(base_dir, state, paste0("Facilities_Data_", state, ".parquet"))
 
-  # Initialize list to store processed data
   result <- list(facilities_data = NULL, emissions_data = NULL)
 
-  # -------------------------------------------------------------------------
-  # Part A: Load Emissions Data from Parquet files in the "Yearly" folder
-  # -------------------------------------------------------------------------
   parquet_files <- list.files(
     path       = emissions_dir,
     pattern    = paste0("Hourly_Emissions_", state, "_\\d{4}\\.parquet$"),
@@ -32,14 +24,13 @@ process_state_data <- function(state) {
   if (length(parquet_files) > 0) {
     emissions_data <- purrr::map_dfr(parquet_files, function(file) {
       df <- arrow::read_parquet(file)
-      # Convert Unit.ID to character to avoid type conflicts
+      # 1. We keep unit IDs as text so identifiers retain their leading zeros.
       if ("Unit.ID" %in% names(df)) {
         df$`Unit.ID` <- as.character(df$`Unit.ID`)
       }
       return(df)
     })
 
-    # Standardize column names for emissions data
     emissions_data <- emissions_data %>%
       rename(
         State                = State,
@@ -60,31 +51,25 @@ process_state_data <- function(state) {
         Unit_Type            = Unit.Type
       )
 
-    # Ensure 'Date' is formatted correctly
     if ("Date" %in% names(emissions_data) && !inherits(emissions_data$Date, "Date")) {
       emissions_data$Date <- ymd(emissions_data$Date)
     }
 
-    # Add a column for the day of the year
     emissions_data <- emissions_data %>% mutate(DayLabel = yday(Date))
 
-    # Increment 'Hour' by 1 (if needed)
+    # 2. We convert the source hours 0–23 to model hours 1–24.
     if ("Hour" %in% names(emissions_data)) {
       emissions_data$Hour <- emissions_data$Hour + 1
     }
 
-    # Create a combined Facility_Unit.ID
     emissions_data <- emissions_data %>% mutate(Facility_Unit.ID = paste(Facility_ID, Unit_ID, sep = "_"))
 
     result$emissions_data <- emissions_data
 
-    # ---------------------------------------------------------------------
-    # Save the processed hourly emissions data as a Parquet file
-    # ---------------------------------------------------------------------
     emissions_clean_parquet_path <- file.path(base_dir, state, paste0("Hourly_Emissions_", state, "_Clean.parquet"))
     arrow::write_parquet(emissions_data, emissions_clean_parquet_path)
 
-    # ---- Calculate Reliability Metrics ----
+    # 3. We count a day and hour as covered when it has at least three gross load observations.
     valid_points <- emissions_data %>%
       group_by(Facility_Unit.ID, DayLabel, Hour) %>%
       summarise(Valid_Data_Points = sum(!is.na(Gross_Load_MW), na.rm = TRUE), .groups = "drop") %>%
@@ -133,9 +118,6 @@ process_state_data <- function(state) {
     warning(paste("No emissions data found for state:", state))
   }
 
-  # -------------------------------------------------------------------------
-  # Part B: Load Facilities Data from a top-level Parquet file
-  # -------------------------------------------------------------------------
   if (file.exists(facilities_data_path)) {
     facilities_data <- arrow::read_parquet(facilities_data_path)
 
@@ -179,7 +161,7 @@ process_state_data <- function(state) {
     facilities_data <- facilities_data %>%
       distinct(Facility_Unit.ID, Operating_Status, Associated_Generators_Capacity, .keep_all = TRUE)
 
-    # Estimate nameplate capacity from the text field
+    # 4. We extract the reported capacity from the facility description.
     nameplateData <- data.frame(facilities_data$Associated_Generators_Capacity, stringsAsFactors = FALSE)
     nameplateData <- nameplateData %>%
       mutate(
@@ -194,7 +176,7 @@ process_state_data <- function(state) {
       )
     facilities_data$Estimated_NameplateCapacity_MW <- nameplateData$Estimated_NameplateCapacity_MW
 
-    # Join with emissions summary and reliability data if available
+    # 5. We attach the generation statistics and coverage score to the facility records.
     if (exists("summary_data")) {
       facilities_data <- facilities_data %>%
         left_join(summary_data, by = "Facility_Unit.ID") %>%
@@ -205,7 +187,6 @@ process_state_data <- function(state) {
 
     result$facilities_data <- facilities_data
 
-    # Save cleaned facilities data as a Parquet file
     facilities_clean_parquet_path <- file.path(base_dir, state, paste0("Facilities_Data_", state, "_Clean.parquet"))
     arrow::write_parquet(facilities_data, facilities_clean_parquet_path)
 
@@ -213,11 +194,10 @@ process_state_data <- function(state) {
     warning(paste("Facilities data file not found for state:", state))
   }
 
-  gc()  # Invoke garbage collection
+  gc()
   return(result)
 }
 
-# Loop over states
 for (state in stateCodes) {
   process_state_data(state)
   gc()

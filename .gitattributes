@@ -1,0 +1,7 @@
+# We preserve the exact bytes of the checksummed inputs and source files.
+* -text
+*.xlsx binary
+*.rds binary
+*.png binary
+*.csv whitespace=cr-at-eol
+*.xlsm binary
