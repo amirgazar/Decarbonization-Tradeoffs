@@ -1,6 +1,7 @@
 """We test ecological calculations and Figure 7 labels using local inputs."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import json
 import zlib
 from PIL import TiffImagePlugin
 import unittest
@@ -123,7 +124,16 @@ class Figure7Tests(unittest.TestCase):
 
     def test_paired_proximity(self):
         # 3. We use fixed grid points to test how the model counts people in overlapping buffers.
-        land, sea = masks(ROOT)
+        # We use the same county boundaries as Figure 6 for this offline test.
+        relative = Path("4 External Data/U.S. Census Geo Data/New_England_county_boundaries.json")
+        source, = (ROOT / "6 Figures").glob("Figure 6 */" + relative.name)
+        archive = json.loads((ROOT / "Input_archive.json").read_text(encoding="utf-8"))
+        self.assertEqual(sha256(source), archive["files"][relative.as_posix()]["sha256"])
+        with TemporaryDirectory() as work:
+            target = Path(work) / relative
+            target.parent.mkdir(parents=True)
+            target.write_bytes(source.read_bytes())
+            land, sea = masks(Path(work))
         points = np.argwhere(land)[::60, ::-1] * STEP - 500
         pop = np.arange(1, len(points) + 1, dtype=float)
         p = _simulate_sites(self.delta, None, [1, 2], land, sea, points, pop)
