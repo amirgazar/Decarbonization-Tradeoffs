@@ -153,7 +153,7 @@
         "start_year": 2025,
         "hours": 2000
       },
-      "coverage": "The short run provides hourly output and cannot replace full dispatch for the cost modules."
+      "coverage": "Use the 2,000-hour example to check installation. Generator ramp constraints depend on later hours, so a truncated run can differ from the same hours of the full study. Use the full dispatch for costs."
     },
     "full_analysis": {
       "steps": [

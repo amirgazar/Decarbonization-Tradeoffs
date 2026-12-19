@@ -65,7 +65,7 @@ The companion website brings the power-plant database and PHASED resources toget
 
 ### U.S. power-plant data
 
-Find plants, inspect their reports and obtain generation and emissions data.
+The national inventory includes 5,350 units at 1,664 sites. Filter `Source_Category` to `Electric Utility` to identify the 4,633 units at 1,379 plants described in the study. Individual files are available for units with archived reports or datasets.
 
 - [Search power plants and reports](https://amirgazar.github.io/us-powerplants-phased/datalookup.html)
 - [Download state and national datasets](https://amirgazar.github.io/us-powerplants-phased/download.html)
@@ -162,13 +162,15 @@ bash PHASED.command local
 bash PHASED.command costs --check-inputs
 ```
 
-The first command tests emissions, weather sampling and dispatch offline. To cross-check the supplied figures and tables without running dispatch, use `python3 -B -m unittest test_publication`. It creates temporary weather, fleet limits and demand data. The check leaves study files unchanged and does not run the study.
+The first command tests emissions, weather sampling and dispatch offline with temporary weather, fleet limits and demand data. It leaves the study files unchanged. To cross-check the supplied figures and tables without running dispatch, use `python3 -B -m unittest test_publication`.
 
 The other commands require [PHASED_inputs.zip](https://doi.org/10.5281/zenodo.25400426) (605 MB). The command `inputs --verify` downloads the archive from Zenodo and restores 224 input files (1.10 GB) in their original folders. [Prepare_inputs.py](Prepare_inputs.py) verifies the ZIP and the restored files using the SHA-256 checksums in [Input_archive.json](Input_archive.json). Existing files stay in place. Use `--verify` to detect changes to those files.
 
 For offline use, put `PHASED_inputs.zip` in the repository root or set `PHASED_INPUT_ARCHIVE` to the path of a local copy. No Zenodo account or access token is needed for public downloads.
 
 The short run covers the first 2,000 hours of 2025 for B1 in Simulation 1. Look for `Hourly_Results_NE.csv` and `Facility_Level_Results.csv` in a new timestamped folder under `../Results/PHASED/Local/`. The final command checks cost inputs and R packages. Calculating costs requires the full dispatch.
+
+Use the short run to test the installation. The model looks ahead to meet generator ramp limits. Ending the run at hour 2,000 can change earlier dispatch decisions, even with identical random draws. For the study’s hourly values, open the [Simulation 1 files](https://amirgazar.github.io/us-powerplants-phased/model-outputs.html#simulation-1) or run the full study.
 
 #### 3. Run the full study
 
@@ -196,7 +198,7 @@ The full run keeps the B1 hourly system data for Figure 4 and summarizes the oth
 | `Ecology/` | Physical impacts, proximity estimates and the input record. |
 | `../Results/Cost runs/` relative to the repository | Detailed cost calculations used by the table generator. `Last_output.txt` gives the latest run path. |
 
-The final two commands update the [figures](6%20Figures/) and [supplemental tables](7%20Supplemental%20tables/) in the repository. Keep the detailed costs with the corresponding dispatch and cost summaries.
+The cost runner stops if its output folder already exists. This prevents a new run from leaving earlier summaries in place for the later stages. The final two commands update the [figures](6%20Figures/) and [supplemental tables](7%20Supplemental%20tables/) in the repository. Keep the detailed costs with the corresponding dispatch and cost summaries.
 
 ### Option 2: Using an AI Agent
 
