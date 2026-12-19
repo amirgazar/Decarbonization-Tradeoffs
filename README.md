@@ -32,7 +32,7 @@ Decarbonization planning requires comparing electricity pathways across economic
 
 decarbonization, energy system modeling, cost-benefit analysis, uncertainty quantification, electricity dispatch, energy transition, environmental impacts
 
-[Preprint and DOI](https://doi.org/10.31224/4684) · [BibTeX citation](citation.bib)
+This abstract describes the revised New England study. The [engrXiv preprint](https://doi.org/10.31224/4684) describes an earlier analysis. Cite the [preprint](citation.bib) and the specific data records you use. For the revised estimates, see [Tables G1–G7](7%20Supplemental%20tables/).
 
 <p align="center">
   <img src="assets/toc-art.png" width="1000" alt="PHASED graphical abstract: stakeholder priorities inform regional decarbonization scenarios and environmental impacts, while hourly dispatch and shared uncertainty draws support pathway comparisons.">
@@ -89,6 +89,21 @@ Follow the analysis from source inputs to model components and available results
 
 GitHub hosts the model, publication figures and Tables G1–G7. The [data catalogue](https://amirgazar.github.io/us-powerplants-phased/model-inputs.html) lists the large inputs archived on Zenodo. The model generates its own results from the inputs.
 
+### Study archives
+
+To run PHASED, start with the code and [New England inputs](https://doi.org/10.5281/zenodo.25400426). The launcher retrieves the inputs automatically. To inspect published results, use the following records.
+
+| Data | Contents |
+| --- | --- |
+| [Annual results](https://doi.org/10.5281/zenodo.25400489) | System and facility results, shortages and coverage for 1,000 paired simulations. |
+| [Hourly results for Simulation 1](https://amirgazar.github.io/us-powerplants-phased/model-outputs.html#simulation-1) | Eight RDS files, one per pathway. Each record has its own DOI. |
+| [Costs](https://doi.org/10.5281/zenodo.25400583) | Monetized costs and comparisons across discount rates. |
+| [Emissions](https://doi.org/10.5281/zenodo.25400586) | Emissions and source-county results. |
+| [Ecological impacts](https://doi.org/10.5281/zenodo.25400593) | Physical impacts and population proximity estimates. |
+| [Figures and supplemental tables](https://doi.org/10.5281/zenodo.25400599) | Figures 4–7 and S1–S5, supporting data and Tables G1–G7. |
+
+The [output catalogue](https://amirgazar.github.io/us-powerplants-phased/model-outputs.html) offers individual annual files, Tables G1–G7 and hourly examples. The archived results omit some intermediate files needed to regenerate the figures and tables. Use the full workflow below for that purpose.
+
 ## What the model does
 
 PHASED follows hourly electricity demand, generation, battery operation and imports in New England from 2025 through 2050. It compares eight prescribed pathways (A, B1, B2, B3, C1, C2, C3 and D). Each of 1,000 simulations shares its random draws across all eight pathways. A common weather year links hourly wind and solar generation within each modeled year.
@@ -109,7 +124,7 @@ The analysis also reports unmet demand, air pollution damages by source county, 
 | [0 Stochastic Power Plant Model](0%20Stochastic%20Power%20Plant%20Model/) | Historical plant-data preparation and probabilistic generation inputs. |
 | [1 Decarbonization Pathways](1%20Decarbonization%20Pathways/) | Pathway definitions and hourly installed-capacity schedules. |
 | [2 Generation Expansion Model](2%20Generation%20Expansion%20Model/) | Demand, generation, imports, random draws, dispatch and validation. |
-| [3 Total Costs](3%20Total%20Costs/) | Thirteen cost components and shared cost-coefficient sampling. |
+| [3 Total Costs](3%20Total%20Costs/) | Thirteen cost modules and shared cost-coefficient sampling. |
 | `4 External Data` | The input archive restores the external datasets here. See the [file inventory](Input_archive.json). |
 | [5 Ecological impacts](5%20Ecological%20impacts/) | Land, mortality, water and population proximity calculations. |
 | [6 Figures](6%20Figures/) | Figures 4–7 and S1–S5, source data and verification scripts. |
@@ -123,9 +138,13 @@ Choose a [manual run](#option-1-manual-run) or [work with a coding assistant](#o
 
 #### 1. Set up the software
 
-Run the commands below in Bash from the repository root on macOS or Linux. Use a writable working copy with space in the parent directory for results. Install Git, R, Python and a C compiler available as `cc`. The [source checks](.github/workflows/source-checks.yml) use R 4.4.2 and Python 3.12.
+Use Bash on macOS or Linux. Install Git, R, Python 3.12 and a C compiler available as `cc`. Start in a new, writable parent directory. Two clones in the same parent share the same `Results` folder. The [source checks](.github/workflows/source-checks.yml) use R 4.4.2 and Python 3.12.
+
+If you already have the code, start at the Python setup step in the repository root.
 
 ```bash
+git clone --depth 1 https://github.com/amirgazar/Decarbonization-Tradeoffs.git
+cd Decarbonization-Tradeoffs
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -143,17 +162,17 @@ bash PHASED.command local
 bash PHASED.command costs --check-inputs
 ```
 
-The first command tests emissions, weather sampling and dispatch offline. It creates temporary weather, fleet limits and demand data. The check leaves study files unchanged and does not run the study.
+The first command tests emissions, weather sampling and dispatch offline. To cross-check the supplied figures and tables without running dispatch, use `python3 -B -m unittest test_publication`. It creates temporary weather, fleet limits and demand data. The check leaves study files unchanged and does not run the study.
 
 The other commands require [PHASED_inputs.zip](https://doi.org/10.5281/zenodo.25400426) (605 MB). The command `inputs --verify` downloads the archive from Zenodo and restores 224 input files (1.10 GB) in their original folders. [Prepare_inputs.py](Prepare_inputs.py) verifies the ZIP and the restored files using the SHA-256 checksums in [Input_archive.json](Input_archive.json). Existing files stay in place. Use `--verify` to detect changes to those files.
 
 For offline use, put `PHASED_inputs.zip` in the repository root or set `PHASED_INPUT_ARCHIVE` to the path of a local copy. No Zenodo account or access token is needed for public downloads.
 
-The last two commands run the first 2,000 hours of 2025 for B1 in simulation 1, then check the cost inputs. Hourly files go to `../Results/PHASED/Local/`. A complete dispatch is required for costs.
+The short run covers the first 2,000 hours of 2025 for B1 in Simulation 1. Look for `Hourly_Results_NE.csv` and `Facility_Level_Results.csv` in a new timestamped folder under `../Results/PHASED/Local/`. The final command checks cost inputs and R packages. Calculating costs requires the full dispatch.
 
 #### 3. Run the full study
 
-The full run covers 227,904 hours for each of 8,000 simulation and pathway pairs. Check storage, memory and runtime before starting. Use a fresh working directory if you need to preserve an earlier run or the supplied figure and table files.
+The launcher processes 8,000 simulation and pathway pairs in sequence, each covering 227,904 hours. Plan for a long run. The reference results and detailed cost calculations occupy about 15 GiB. Allow additional space for the inputs, software and temporary files. Use a fresh parent directory for each independent study. The final two steps replace the working copy’s figure and table files.
 
 ```bash
 bash PHASED.command local --full
@@ -167,12 +186,13 @@ Run each command after the preceding stage succeeds. The [dispatch script](2%20G
 
 #### 4. Find the results
 
-The launcher writes full results to `../Results/PHASED/Full_1000_05/` beside the repository.
+The full run keeps the B1 hourly system data for Figure 4 and summarizes the other pathways as it runs. The eight published hourly examples are separate downloads. The launcher writes full results to `../Results/PHASED/Full_1000_05/` beside the repository.
 
 | Location | Contents |
 | --- | --- |
 | `Final/` | Annual system and facility results, checksums, paired draws and the B1 hourly example for Figure 4. |
-| `Costs/` and `Emissions/` | Cost summaries, simulation results, air pollution damages and county data. |
+| `Costs/` | Cost summaries, simulation results and air pollution damages. |
+| `Emissions/` | Emissions and county results generated during the figures step. |
 | `Ecology/` | Physical impacts, proximity estimates and the input record. |
 | `../Results/Cost runs/` relative to the repository | Detailed cost calculations used by the table generator. `Last_output.txt` gives the latest run path. |
 

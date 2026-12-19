@@ -164,6 +164,9 @@ if (sys.nframe()==0L) {
     }
     # 10. We preserve the dispatch archive's naming convention for its sibling cost folder.
     output <- option("--output",file.path(results,if(historical)"Historical_costs_1000" else sub("^Final","Costs",basename(final))))
+    # We keep existing costs and prevent later stages from reading a previous run.
+    if (file.exists(output)) stop("Cost output already exists at ", output,
+      ". Use a fresh study directory or specify a new --output for a separate export.")
     Sys.setenv(PHASED_FINAL=final)
   } else {
     # 11. We check the input files and R packages without running the cost modules.
@@ -174,10 +177,7 @@ if (sys.nframe()==0L) {
   }
   source(file.path(home,"Support/1 Prepare ATB and run modules.R"))
   if(!check_only) {
-    if(dir.exists(output)) {
-      # 12. We keep earlier results and put this export beside the new cost tables.
-      output <- file.path(cost_run,"Figure CSVs")
-    }
+    # 12. We write the new summaries to the selected cost directory.
     export_cost_csvs(cost_run,final,output)
     message("Cost CSVs saved in ",output)
   }

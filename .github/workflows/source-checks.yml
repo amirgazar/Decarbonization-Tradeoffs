@@ -33,6 +33,10 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Test input retrieval and checksum handling offline
         run: python -B -m unittest test_prepare_inputs
+      - name: Check published tables, figures and ecological calculations
+        run: |
+          python -B -m unittest test_publication
+          python -B -m unittest discover -s '5 Ecological impacts' -p 'test_figure7.py'
       - name: Check dispatch and pricing with temporary inputs
         run: bash PHASED.command check
       - name: Check tracked file sizes

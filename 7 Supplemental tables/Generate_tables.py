@@ -135,7 +135,11 @@ for rate,k in [(1.5,14),(2,15),(2.5,16)]:
     assert len(reg)==8000 and reg.index.equals(sim.index) and reg.index.equals(act.index)
     print(rate,'max abs errors in USD',(reg-sim).abs().max(),(reg-act).abs().max())
     assert (reg-sim).abs().max()<.001 and (reg-act).abs().max()<.001
-    check=pd.read_csv(R/f'Publication tables/Table_S{k}.csv').set_index(keys[:3],verify_integrity=True)
+    county_summary=R/f'Publication tables/County_damages_{rate:g}pct.csv'
+    if not county_summary.is_file():
+        # We also accept the original numbered files from earlier cost runs.
+        county_summary=R/f'Publication tables/Table_S{k}.csv'
+    check=pd.read_csv(county_summary).set_index(keys[:3],verify_integrity=True)
     assert check.shape[0]==200
     for (county,state,pathway),g in wides.iterrows():
         fips=look.at[(county,state),'GEOID'].zfill(5)

@@ -66,8 +66,8 @@ export_tables <- function(output) {
   components <- setdiff(grep("_mean_bUSD$",names(d),value=TRUE),c("Total_Costs_mean_bUSD","B1_Diff_mean_bUSD"))
   long <- melt(d,id.vars=c("Simulation","Pathway"),measure.vars=c(components,"Total_Costs_mean_bUSD"),variable.name="Component",value.name="Cost_bUSD")
   summary <- long[,.(N=.N,Mean=mean(Cost_bUSD),SD=sd(Cost_bUSD),P05=quantile(Cost_bUSD,.05),P95=quantile(Cost_bUSD,.95)),by=.(Pathway,Component)]
-  num <- switch(as.character(rate),"0.015"=10,"0.02"=11,"0.025"=12)
-  fwrite(summary,file.path(dest,paste0("Table_S",num,".csv")))
+  rate_label <- paste0(100*rate,"pct")
+  fwrite(summary,file.path(dest,paste0("Cost_components_",rate_label,".csv")))
   county <- fread(file.path(folder,"Components/County_costs_per_simulation.csv"))
   # 9. We check that county damages sum to each pathway’s total in every simulation.
   total_air <- d[,.(Simulation,Dispatch_Pathway=sub("\\(.*","",Pathway),Air=Air_emissions_mean_bUSD)]
@@ -77,36 +77,31 @@ export_tables <- function(output) {
   if(anyNA(check_air)||max(abs(check_air$Air-check_air$County_air))>1e-8)stop("County and total air costs differ")
   if(any(county[,.(N=uniqueN(Simulation)),by=.(County,State,Pathway)]$N!=uniqueN(d$Simulation)))stop("Incomplete county simulation group")
   cs <- county[,.(N=.N,Mean_mUSD=mean(npv_total_air_emission_USD)/1e6,P05_mUSD=quantile(npv_total_air_emission_USD,.05)/1e6,P95_mUSD=quantile(npv_total_air_emission_USD,.95)/1e6),by=.(County,State,Pathway)]
-  fwrite(cs,file.path(dest,paste0("Table_S",num+4,".csv")))
+  fwrite(cs,file.path(dest,paste0("County_damages_",rate_label,".csv")))
   if(rate==.02) {
    s8 <- fread(file.path(folder,"Components/AP4_source_mapping.csv"))
    # 10. We report AP3 rates for coarse particles and the published CO cost estimates separately.
    supplementary <- fread(file.path(folder,"Components/AP3_reference_coefficients.csv"))[,.(Facility_Unit.ID,AP3_PM10=PM10,Published_CO=CO)]
    s8 <- merge(s8,supplementary,by="Facility_Unit.ID",all.x=TRUE)
-   fwrite(s8,file.path(dest,"Table_S8_existing_AP4_coefficients.csv"))
+   fwrite(s8,file.path(dest,"Table_S10_existing_unit_damage_coefficients.csv"))
    # 11. We identify the existing units that supply proxy rates for new gas plants.
    new <- fread(file.path(folder,"Components/Facility_Level_Results_New.csv"))
    donor <- unique(new[,.(Facility_ID,Donor_unit=Facility_Unit.ID,State,County,NOx,SO2,PM2.5,VOC,AP3_PM10=PM10,CO)])
    donor[,Mapping:="Existing-location donor proxy for hypothetical new plant"]
-   fwrite(donor,file.path(dest,"Table_S8_new_source_proxies.csv"))
+   fwrite(donor,file.path(dest,"Table_S11_new_gas_reference_facilities.csv"))
    display_long <- melt(display,id.vars=c("Simulation","Pathway"),variable.name="Component",value.name="Cost_bUSD")
    s18 <- display_long[,.(N=.N,Mean=mean(Cost_bUSD),SD=sd(Cost_bUSD),P05=quantile(Cost_bUSD,.05),P95=quantile(Cost_bUSD,.95)),by=.(Pathway,Component)]
-   fwrite(s18,file.path(dest,"Table_S18.csv"))
+   fwrite(s18,file.path(dest,"Cost_components_by_intertie_2pct.csv"))
    pairs <- fread(file.path(output,"Paired_B1_summary.csv"))[Rate==.02]
-   fwrite(pairs,file.path(dest,"Table_S19.csv"))
-   # 12. We report unmet demand as a separate social cost and exclude it from direct costs.
-   direct <- c("CAPEX_mean_bUSD","FOM_mean_bUSD","VOM_mean_bUSD","Fuel_mean_bUSD","Imports_mean_bUSD")
-   t13 <- summary[Pathway=="B1"&Component %in% direct]
-   t13[,Roadmap_mapping:="Pending category, price-year and cash-flow harmonization"]
-   fwrite(t13,file.path(dest,"Table_S13_PHased_categories_PENDING_crosswalk.csv"))
+   fwrite(pairs,file.path(dest,"Table_S13_paired_costs_with_B1_reference.csv"))
    share_data <- merge(display,d[,.(Simulation=as.character(Simulation),Pathway,Total=Total_Costs_mean_bUSD)],by=c("Simulation","Pathway"))
    display_cols <- setdiff(names(display),c("Simulation","Pathway"))
-   # 13. We divide each component’s covariance with total cost by the variance of total cost.
+   # 12. We divide each component’s covariance with total cost by the variance of total cost.
    shares <- share_data[,lapply(.SD,function(v)100*cov(v,Total)/var(Total)),by=Pathway,.SDcols=display_cols]
    if(uniqueN(d$Simulation)>1 && any(abs(rowSums(shares[,-1])-100)>1e-8))stop("Cost covariance identity failed")
-   fwrite(shares,file.path(dest,"Figure_S6_covariance_shares.csv"))
+   fwrite(shares,file.path(dest,"Figure_S4_covariance_shares.csv"))
    fig <- file.path(output,"Figure inputs");dir.create(fig,showWarnings=FALSE)
-   # 14. We save the air pollution model, sampling method and simulation count with the figure inputs.
+   # 13. We save the air pollution model, sampling method and simulation count with the figure inputs.
    meta <- list(n_simulations=uniqueN(d$Simulation),air_model=settings$Air_model[1],
     cost_sampling=if(file.exists(file.path(folder,"Totals/Cost_sampling_settings.csv")))"bounded_coefficients_v1" else "generation_CAPEX_FOM_only",
     data_status=if(uniqueN(d$Simulation)==1000L)"Final cost run; scientific review remains separate" else "Interim cost run")

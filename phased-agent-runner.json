@@ -21,7 +21,7 @@
   ],
   "study_modes": {
     "reproduce_new_england": {
-      "purpose": "Reproduce the reference analysis with the bundled inputs, shared draws and existing validation thresholds."
+      "purpose": "Reproduce the reference analysis with the verified Zenodo inputs, shared draws and existing validation thresholds."
     },
     "modify_new_england": {
       "purpose": "Compare an agreed change with the New England reference study in a separate working copy."
@@ -114,7 +114,7 @@
     "setup": "Follow README.md for the Python virtual environment and R packages. Check for a compiler and symbolic link support. The launcher uses PHASED_PYTHON, .venv/bin/python3 or python3 in that order."
   },
   "inputs": [
-    "We store the large model inputs in PHASED_inputs.zip on Zenodo. The launcher checks for the extracted files before each stage.",
+    "The launcher restores missing inputs from PHASED_inputs.zip (https://doi.org/10.5281/zenodo.25400426). Existing inputs are checked with --verify.",
     "Use bash PHASED.command inputs --verify to restore and verify all 224 inputs against Input_archive.json. For offline operation set PHASED_INPUT_ARCHIVE to the local ZIP path.",
     "The dispatch folder includes streams.py and streams.csv. The model regenerates reproducible draws and shares them across all eight pathways within each simulation.",
     "For a changed fleet, check the fitted operating emissions model and calibration inputs before dispatch."
@@ -143,6 +143,7 @@
     "small_local_check": {
       "steps": [
         "check",
+        "inputs",
         "local_dispatch",
         "check_cost_inputs"
       ],
@@ -157,6 +158,7 @@
     "full_analysis": {
       "steps": [
         "check",
+        "inputs",
         "local_dispatch",
         "check_cost_inputs",
         "full_dispatch",
@@ -165,10 +167,11 @@
         "figures",
         "tables"
       ],
-      "before_full_dispatch": "Check resources and scope after the small run. Use a fresh results location. Full dispatch stops if Final already exists."
+      "before_full_dispatch": "Use a fresh parent directory with no existing full results. Check available resources and scope. Dispatch runs the 8,000 pairs in sequence. Allow for about 15 GiB of results plus inputs, software and temporary files."
     },
     "costs_and_figures": {
       "steps": [
+        "inputs",
         "check_cost_inputs",
         "costs",
         "ecology",
@@ -197,6 +200,8 @@
     "paired_streams.csv",
     "draw_audit.csv",
     "stream_map.csv",
+    "task_map.csv",
+    "worker_map.csv",
     "B1_simulation_1_hourly.csv"
   ],
   "verification": {
@@ -221,7 +226,10 @@
     "api_download_guide": "https://amirgazar.github.io/us-powerplants-phased/api_access.html",
     "dataverse_catalogue": "https://amirgazar.github.io/us-powerplants-phased/json/dataverse-public.json",
     "zenodo_download_helper": "https://amirgazar.github.io/us-powerplants-phased/scripts/zenodo_download.py",
-    "dataverse_download_helper": "https://amirgazar.github.io/us-powerplants-phased/scripts/dataverse_download.py"
+    "dataverse_download_helper": "https://amirgazar.github.io/us-powerplants-phased/scripts/dataverse_download.py",
+    "study_inputs": "https://doi.org/10.5281/zenodo.25400426",
+    "hourly_examples": "https://amirgazar.github.io/us-powerplants-phased/model-outputs.html#simulation-1",
+    "published_tables": "https://doi.org/10.5281/zenodo.25400599"
   },
   "api_download_workflow": {
     "guide_url": "https://amirgazar.github.io/us-powerplants-phased/api_access.html",
